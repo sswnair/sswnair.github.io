@@ -6,7 +6,7 @@ window.portfolioProjects = [
     "eyebrow": "Financial statement analysis",
     "company": "NEXT plc and JD Sports Fashion plc",
     "decision": "Which retailer showed stronger profitability, capital efficiency and balance-sheet resilience through 2025?",
-    "short": "Two UK retailers, three years of accounts. Margins, DuPont returns, liquidity, solvency, and by 2025 a fairly clear winner on the numbers.",
+    "short": "Two UK retailers compared over three years of accounts on margins, DuPont returns, liquidity and solvency.",
     "featured": true,
     "verdict": "NEXT led JD Sports on both margin and return on equity in 2025",
     "verdictTone": "positive",
@@ -99,9 +99,9 @@ window.portfolioProjects = [
     "eyebrow": "Integrated financial modeling",
     "company": "Microsoft",
     "decision": "How do segment growth, margins, working capital and capital expenditure flow through the three statements?",
-    "short": "Segment assumptions pushed all the way through the income statement, balance sheet and cash flow. The real question underneath is what happens to cash when the capex line keeps climbing.",
+    "short": "Segment assumptions carried through the income statement, balance sheet and cash flow, to see what happens to cash as capex keeps climbing.",
     "featured": true,
-    "verdict": "The FY2025-vintage case reaches $158.03bn of 2030 free cash flow and ends with net cash",
+    "verdict": "The FY2025 forecast reaches $158.03bn of free cash flow in 2030 and ends with net cash",
     "verdictTone": "positive",
     "conclusion": [
       "In this FY2025-vintage planning case, revenue grows from $281.72bn in FY2025A to $428.36bn in FY2030E. Free cash flow reaches $158.03bn after correcting the scenario drivers and cash-flow assumption references.",
@@ -181,8 +181,8 @@ window.portfolioProjects = [
     "outputsTitle": "Forecast, cash flow and control views",
     "outputsIntro": "Operating assumptions flow through to cash generation, with a separate control view for the statement tie-outs.",
     "limitsKicker": "Forecast limits",
-    "basis": "Self-directed public-data case study",
-    "asOf": "Historical FY2025 reported base with an archived forecast through FY2030E"
+    "basis": "Public data",
+    "asOf": "FY2025 reported base, forecast through FY2030E"
   },
   {
     "id": "budgeting-fpa",
@@ -191,13 +191,13 @@ window.portfolioProjects = [
     "eyebrow": "Budgeting and FP&A",
     "company": "Walmart benchmark case",
     "decision": "Does the annual plan fund operations and maintain liquidity after working-capital movements and capital expenditure?",
-    "short": "A year of Walmart planned out month by month. Budget against scenario, variance explained rather than just flagged, and the cash rolled forward.",
+    "short": "A year of Walmart planned month by month: budget against scenario, each variance explained, and cash rolled forward.",
     "featured": false,
-    "verdict": "Even the downside plan remains cash-positive, ending at $14.98bn",
+    "verdict": "The downside plan still ends with $14.98bn of cash",
     "verdictTone": "positive",
     "conclusion": [
       "The FY2027 base plan produces $734.67bn of revenue, $29.39bn of operating income and $10.90bn of planning free cash flow. Ending cash reaches $21.63bn.",
-      "The downside still generates $4.25bn of planning free cash flow and ends with $14.98bn of cash, while the upside reaches $16.07bn and $26.79bn. The first-half comparison is an illustrative operating scenario, not reported monthly actuals."
+      "The downside still generates $4.25bn of planning free cash flow and ends with $14.98bn of cash, while the upside reaches $16.07bn and $26.79bn. The first-half comparison is a modeled operating scenario, not reported monthly actuals."
     ],
     "metrics": [
       [
@@ -218,7 +218,7 @@ window.portfolioProjects = [
       [
         "Downside ending cash",
         "$14.98bn",
-        "Illustrative case"
+        "Hypothetical plan"
       ]
     ],
     "architecture": [
@@ -237,7 +237,7 @@ window.portfolioProjects = [
     "risks": [
       "The first-half comparison is a modeled reference scenario, not reported monthly actuals.",
       "Working-capital timing and capital expenditure can move monthly cash sharply.",
-      "Public Walmart data anchors the annual case, while monthly planning assumptions are illustrative and are not company guidance."
+      "Public Walmart data anchors the annual case, while the monthly planning assumptions are hypothetical and are not company guidance."
     ],
     "sources": [
       [
@@ -276,8 +276,8 @@ window.portfolioProjects = [
     "outputsTitle": "Budget, variance and cash views",
     "outputsIntro": "The annual plan sits beside the first-half modeled scenario and the monthly cash path.",
     "limitsKicker": "Planning limits",
-    "basis": "Illustrative case using public Walmart anchors",
-    "asOf": "FY2026 reported base with an illustrative FY2027 annual plan"
+    "basis": "Walmart's public figures",
+    "asOf": "FY2026 reported base and a hypothetical FY2027 plan"
   },
   {
     "id": "siemens-corporate-finance",
@@ -286,7 +286,7 @@ window.portfolioProjects = [
     "eyebrow": "Corporate finance",
     "company": "Siemens",
     "decision": "Can Siemens fund strategic investment and shareholder returns while protecting cash generation?",
-    "short": "What Siemens earns, what it hands back, and what's left over to spend on itself.",
+    "short": "How much of what Siemens earns goes back to shareholders, and how much it keeps to spend on itself.",
     "featured": false,
     "verdict": "The base case retains €6.48bn after a 40% distribution",
     "verdictTone": "positive",
@@ -380,7 +380,7 @@ window.portfolioProjects = [
     "eyebrow": "Equity valuation",
     "company": "Apple",
     "decision": "What share value is supported by the model's cash-flow forecast and terminal assumptions?",
-    "short": "Unlevered cash flow forward, two terminal values, then the walk from enterprise value back down to equity. The answer comes out a long way under the tape, and the page says why.",
+    "short": "Unlevered cash flow projected forward, two terminal values, then the walk from enterprise value down to equity, and why the answer lands so far below the market.",
     "featured": true,
     "verdict": "The DCF supports $127.64 per share, well below the July market price",
     "verdictTone": "caution",
@@ -465,7 +465,7 @@ window.portfolioProjects = [
     "outputsTitle": "Cash flow, bridge and sensitivity",
     "outputsIntro": "Forecast cash flow and the equity bridge sit beside the terminal assumptions that drive the valuation range.",
     "limitsKicker": "Valuation limits",
-    "basis": "Self-directed public-data case study",
+    "basis": "Public data",
     "asOf": "FY2025 financial base; July 27, 2026 share price"
   },
   {
@@ -475,7 +475,7 @@ window.portfolioProjects = [
     "eyebrow": "Trading comparables",
     "company": "Microsoft peer valuation",
     "decision": "What valuation range is supported by selected software, cloud and large-cap technology peers?",
-    "short": "Nine software, cloud and large-cap technology peers, five ways of measuring them. Where Microsoft trades rich, where it doesn't, and what the middle of the range implies.",
+    "short": "Nine software, cloud and large-cap technology peers on five multiples: where Microsoft trades rich, where it doesn't, and what the middle of the range implies.",
     "featured": false,
     "verdict": "The selected 16.22x EV/EBITDA multiple implies $360.24 per share",
     "verdictTone": "neutral",
@@ -596,8 +596,8 @@ window.portfolioProjects = [
     "outputsTitle": "Peer multiples and implied valuation",
     "outputsIntro": "The peer table shows the operating differences behind the multiples before those references are applied to Microsoft.",
     "limitsKicker": "Peer-set limits",
-    "basis": "Self-directed public-data case study",
-    "asOf": "All market prices as of June 26, 2026; financial inputs span FY2024 and FY2025"
+    "basis": "Public data",
+    "asOf": "Market prices as of June 26, 2026; financials from FY2024 and FY2025"
   },
   {
     "id": "precedent-transactions",
@@ -606,12 +606,12 @@ window.portfolioProjects = [
     "eyebrow": "Transaction valuation",
     "company": "Software and infrastructure M&A",
     "decision": "How should completed control transactions inform the value of a profitable software target?",
-    "short": "Most of the deal set didn't survive the screen for status, profitability and data quality. Four did, and those four carry the whole valuation.",
+    "short": "Most of the deal set failed the screen for status, profitability and data quality. The four deals that passed carry the whole valuation.",
     "featured": false,
     "verdict": "The selected four-deal set supports $43.54 per share",
     "verdictTone": "neutral",
     "conclusion": [
-      "Four profitable completed transactions support a 25.90x median EV/EBITDA and a $43.54 implied share price for the illustrative target. Missing equity values display as not meaningful instead of false zero P/E multiples.",
+      "Four profitable completed transactions support a 25.90x median EV/EBITDA and a $43.54 implied share price for the hypothetical target. Missing equity values display as not meaningful instead of false zero P/E multiples.",
       "The selected EV/EBITDA range is 14.68x to 37.04x. Exact unaffected-price dates were not recorded, so the reference premium table is excluded from the conclusion."
     ],
     "metrics": [
@@ -649,7 +649,7 @@ window.portfolioProjects = [
       "Revenue and EBITDA valuation cross-checks"
     ],
     "risks": [
-      "The target and its financials are illustrative.",
+      "The target and its financials are hypothetical.",
       "Several deal metrics are normalized reference inputs because completion releases do not disclose every trailing figure.",
       "Control-premium inputs are excluded from the conclusion because their exact unaffected-price dates are not documented.",
       "The small selected set makes the valuation sensitive to screening choices."
@@ -715,8 +715,8 @@ window.portfolioProjects = [
     "outputsTitle": "Deal universe and implied value",
     "outputsIntro": "The deal universe stays visible so the four retained valuation observations can be traced to the selected multiples.",
     "limitsKicker": "Deal-set limits",
-    "basis": "Illustrative target using public transaction data",
-    "asOf": "Transaction set through July 17, 2025 with an illustrative target profile"
+    "basis": "Hypothetical target, real deals",
+    "asOf": "Deals through July 17, 2025"
   },
   {
     "id": "option-pricing",
@@ -725,9 +725,9 @@ window.portfolioProjects = [
     "eyebrow": "Derivatives valuation",
     "company": "Apple option case",
     "decision": "What are the Black-Scholes values and risk exposures for the selected Apple call and put assumptions?",
-    "short": "One call, one put, Black-Scholes on both. Parity holds, and the Greeks show what moves when you push on the inputs.",
+    "short": "One call and one put, both priced with Black-Scholes. Put-call parity holds, and the Greeks show what moves when the inputs change.",
     "featured": false,
-    "verdict": "The pricing checks reconcile, but the market calibration is illustrative",
+    "verdict": "The pricing checks reconcile, but the inputs aren't calibrated to market prices",
     "verdictTone": "neutral",
     "conclusion": [
       "At a $336.91 spot price, $335 strike and 27.68% volatility, Black-Scholes produces a $26.47 call and $19.82 put. The ten-step binomial call is $26.12, and put-call parity reconciles within rounding.",
@@ -768,7 +768,7 @@ window.portfolioProjects = [
       "Parity and implied-volatility checks"
     ],
     "risks": [
-      "No dated option-chain midquote is embedded, so the calibration is illustrative.",
+      "No dated option-chain midquote is embedded, so the inputs are not calibrated to market prices.",
       "The European-style framework does not model early exercise, volatility skew or discrete dividends.",
       "The ten-step tree is a coarse cross-check rather than a production lattice."
     ],
@@ -809,7 +809,7 @@ window.portfolioProjects = [
     "outputsTitle": "Pricing, parity and volatility",
     "outputsIntro": "Contract inputs lead to the Black-Scholes values, parity check and scenario prices shown here.",
     "limitsKicker": "Pricing limits",
-    "basis": "Self-directed public-data case study",
+    "basis": "Public data",
     "asOf": "Valuation date July 28, 2026; July 27, 2026 share-price close"
   },
   {
@@ -819,9 +819,9 @@ window.portfolioProjects = [
     "eyebrow": "M&A",
     "company": "Cisco acquisition of Splunk",
     "decision": "How do purchase accounting, financing and synergy delivery affect Cisco's pro forma EPS?",
-    "short": "Cisco bought Splunk in March 2024. This rebuilds the deal after the fact, from purchase price and financing through goodwill and synergies, to see where the earnings actually land.",
+    "short": "Cisco bought Splunk in March 2024. This rebuilds the deal after the fact, from the purchase price and financing through goodwill and synergies, to see where the earnings land.",
     "featured": true,
-    "verdict": "Every displayed FY2026 case remains dilutive",
+    "verdict": "Every FY2026 case shown is dilutive",
     "verdictTone": "caution",
     "conclusion": [
       "The $27.09bn consideration reconciles exactly to the $157 offer price through 172.55m implied transaction shares. Splunk's standalone diluted share count is shown separately from the deal share count.",
@@ -905,8 +905,8 @@ window.portfolioProjects = [
     "outputsTitle": "Funding, purchase accounting and dilution",
     "outputsIntro": "Funding and purchase accounting feed directly into goodwill, synergies and the earnings result.",
     "limitsKicker": "Deal limits",
-    "basis": "Retrospective self-directed case study",
-    "asOf": "Transaction completed March 18, 2024; FY2026E to FY2028E historical case forecasts"
+    "basis": "Public data",
+    "asOf": "Deal completed March 18, 2024; forecasts for FY2026E to FY2028E"
   },
   {
     "id": "listed-private-equity-dissertation",
@@ -915,7 +915,7 @@ window.portfolioProjects = [
     "eyebrow": "MSc Finance dissertation",
     "company": "Trinity College Dublin",
     "decision": "Are UK interest-rate changes associated with wider listed private equity discounts, and do public prices lead later NAV marks?",
-    "short": "Do rate shocks widen the discount on listed private equity? Twenty-five London-listed vehicles say yes, and they say it before the valuers do.",
+    "short": "Do rate shocks widen the discount on listed private equity? Across 25 London-listed vehicles they do, and the discount widens before the NAV marks move.",
     "outputsTitle": "Panel results and price-discovery evidence",
     "outputsIntro": "The panel summary, inference checks and discount-quintile results contain the evidence behind the research conclusion.",
     "accessTitle": "Dissertation access",
@@ -1026,7 +1026,7 @@ window.portfolioProjects = [
     "buildTitle": "How I set up the empirical tests",
     "outputsKicker": "Research evidence",
     "limitsKicker": "Interpretation",
-    "basis": "MSc Finance dissertation",
+    "basis": "Trinity College Dublin",
     "asOf": "Submitted July 2026"
   },
   {
@@ -1036,7 +1036,7 @@ window.portfolioProjects = [
     "eyebrow": "Leveraged buyout",
     "company": "Academy Sports and Outdoors",
     "decision": "Does a take-private at 8.5x entry EBITDA produce an acceptable sponsor return?",
-    "short": "A take-private built entirely from public filings. Entry price, two tranches of debt, a cash sweep, an exit, and what the sponsor actually clears at the end of it.",
+    "short": "A take-private built from public filings: the entry price, two tranches of debt, a cash sweep, the exit, and what the sponsor clears at the end.",
     "featured": true,
     "verdict": "A 12.4% IRR does not justify the modeled entry price",
     "verdictTone": "caution",
@@ -1122,23 +1122,23 @@ window.portfolioProjects = [
     "outputsTitle": "Returns, debt paydown and sensitivity",
     "outputsIntro": "Entry capitalization and the cash sweep lead to debt at exit and sponsor returns under each operating case.",
     "limitsKicker": "Underwriting limits",
-    "basis": "Self-directed public-data case study",
-    "asOf": "FY2024 sources with 2025E to 2029E historical case forecasts"
+    "basis": "Public data",
+    "asOf": "FY2024 filings; forecasts for 2025E to 2029E"
   },
   {
     "id": "private-equity-fund",
     "group": "private-markets",
     "title": "Private Equity Fund Cash Flow and Waterfall",
     "eyebrow": "Private equity fund modeling",
-    "company": "Illustrative $750m fund",
+    "company": "Hypothetical $750m fund",
     "decision": "Do the call, distribution, fee and carry assumptions produce an acceptable outcome for limited partners?",
-    "short": "A closed-end fund followed from first close to final distribution. Commitments go out, exits come back, and the waterfall decides who keeps what.",
+    "short": "A closed-end fund followed from first close to final distribution, with the waterfall deciding who keeps what.",
     "featured": false,
-    "verdict": "The corrected whole-fund waterfall delivers 8.3% net IRR and $77.9m of carry",
+    "verdict": "The whole-fund waterfall gives LPs an 8.3% net IRR and the GP $77.9m of carry",
     "verdictTone": "caution",
     "conclusion": [
       "The detailed schedule produces a 13.3% gross IRR and an 8.3% net IRR after $93.9m of management fees and $77.9m of carried interest. LP distributions are $953.1m and TVPI is 1.49x.",
-      "The waterfall now uses a period-end cash-flow convention, so a capital call does not earn a full year of preferred return on the date it is funded. Distribution, GP-entitlement and ending-preference checks reconcile."
+      "The waterfall uses a period-end cash-flow convention, so a capital call does not earn a full year of preferred return on the date it is funded. Distribution, GP-entitlement and ending-preference checks reconcile."
     ],
     "metrics": [
       [
@@ -1177,7 +1177,7 @@ window.portfolioProjects = [
       "Downside and upside cases"
     ],
     "risks": [
-      "The investments and exit multiples are illustrative rather than manager-reported fund data.",
+      "The investments and exit multiples are assumptions, not data reported by a fund manager.",
       "Fund IRR is sensitive to the timing of calls and distributions.",
       "The simplified scenario table should not be confused with the detailed whole-fund waterfall."
     ],
@@ -1218,17 +1218,17 @@ window.portfolioProjects = [
     "outputsTitle": "Fund cash flows, waterfall and return cases",
     "outputsIntro": "Capital calls and realizations feed fees, the waterfall and the LP return profile.",
     "limitsKicker": "Fund limits",
-    "basis": "Illustrative case",
-    "asOf": "Illustrative 2026 to 2037 fund schedule"
+    "basis": "Hypothetical fund",
+    "asOf": "Fund schedule from 2026 to 2037"
   },
   {
     "id": "startup-venture-capital",
     "group": "private-markets",
     "title": "SaaS Funding and Cap Table Mechanics",
     "eyebrow": "Startup and venture capital",
-    "company": "Illustrative SaaS company",
+    "company": "Hypothetical SaaS company",
     "decision": "How do the planned rounds and seed top-up affect runway and founder ownership?",
-    "short": "Seed to Series C, priced round by round. The cash need keeps growing and the founders keep shrinking.",
+    "short": "Seed to Series C, priced round by round, while the cash need grows and the founders' share shrinks.",
     "featured": false,
     "verdict": "The plan needs a $38.61m top-up and leaves founders at 24.03%",
     "verdictTone": "caution",
@@ -1272,7 +1272,7 @@ window.portfolioProjects = [
       "Ownership dilution"
     ],
     "risks": [
-      "Operating, financing and exit assumptions are illustrative.",
+      "The company and its operating, financing and exit assumptions are hypothetical.",
       "The cap table omits liquidation preferences, convertibles, option-pool refreshes and follow-on rights.",
       "Scenario ownership stays fixed, so operating outcomes do not trigger additional funding rounds."
     ],
@@ -1313,7 +1313,7 @@ window.portfolioProjects = [
     "outputsTitle": "Funding rounds, runway and dilution",
     "outputsIntro": "Cash needs set the round size, sequential pricing sets new-investor ownership and the cap table carries that dilution through exit.",
     "limitsKicker": "Cap-table limits",
-    "basis": "Illustrative case using public SaaS benchmarks",
+    "basis": "Hypothetical company, public SaaS benchmarks",
     "asOf": "Model date August 25, 2026; forecast through 2031E"
   },
   {
@@ -1323,7 +1323,7 @@ window.portfolioProjects = [
     "eyebrow": "M&A screening",
     "company": "Thales, Rheinmetall and RENK",
     "decision": "Do the modeled Rheinmetall or RENK acquisition cases create value for Thales?",
-    "short": "Two German defense names run through the full kit. DCF, trading comps, precedents, synergies, financing, leverage, accretion. Neither one clears at the price on the table.",
+    "short": "Two German defense companies run through DCF, trading comps, precedents, synergies, financing, leverage and accretion.",
     "featured": false,
     "verdict": "Neither target clears the modeled screen at the stated terms",
     "verdictTone": "caution",
@@ -1419,7 +1419,7 @@ window.portfolioProjects = [
     "outputsTitle": "Target valuation and transaction impact",
     "outputsIntro": "Both targets face the same valuation, financing and earnings-impact tests before the terms are compared.",
     "limitsKicker": "Screening limits",
-    "basis": "Academic transaction case study",
+    "basis": "Academic case study",
     "asOf": "Valuation date July 20, 2026 using FY2025 reporting and FY2026 guidance"
   },
   {
@@ -1429,7 +1429,7 @@ window.portfolioProjects = [
     "eyebrow": "Corporate credit",
     "company": "Verizon Communications",
     "decision": "Does recurring cash generation provide enough capacity to reduce leverage and preserve coverage?",
-    "short": "Cash flow, leverage, coverage and debt capacity, all measured against thresholds written out in the open rather than buried somewhere in the model.",
+    "short": "Cash flow, leverage, coverage and debt capacity, each measured against thresholds set out on the page.",
     "featured": true,
     "verdict": "The base and downside cases stay inside all three internal credit thresholds",
     "verdictTone": "positive",
@@ -1514,8 +1514,8 @@ window.portfolioProjects = [
     "outputsTitle": "Leverage, coverage and downside",
     "outputsIntro": "Debt and cash flow reconcile before leverage, coverage and the internal downside thresholds are tested.",
     "limitsKicker": "Credit limits",
-    "basis": "Self-directed public-data case study",
-    "asOf": "FY2025 reported base with analytical forecasts through 2030E"
+    "basis": "Public data",
+    "asOf": "FY2025 reported base, forecasts through 2030E"
   },
   {
     "id": "rolls-royce-credit-treasury",
@@ -1524,7 +1524,7 @@ window.portfolioProjects = [
     "eyebrow": "Credit and treasury",
     "company": "Rolls-Royce Holdings",
     "decision": "Are liquidity and leverage strong enough to support the current refinancing and distribution plans?",
-    "short": "Rolls-Royce is paying out again. This follows the cash, the debt, the liquidity and the maturity wall to work out how much room is left if the downside turns up.",
+    "short": "Rolls-Royce is paying shareholders again. This follows the cash, debt, liquidity and maturity wall to see how much room is left if the downside case arrives.",
     "featured": true,
     "verdict": "Cash-floor coverage is 1.43x, below the 1.50x guardrail",
     "verdictTone": "caution",
@@ -1613,23 +1613,23 @@ window.portfolioProjects = [
     "outputsTitle": "Liquidity, distributions and downside",
     "outputsIntro": "The maturity schedule and scenario cash flow show how distributions change liquidity headroom.",
     "limitsKicker": "Treasury limits",
-    "basis": "Self-directed public-data case study",
-    "asOf": "Public information through August 25, 2026, including H1 FY2026 results"
+    "basis": "Public data",
+    "asOf": "Information through August 25, 2026, including H1 FY2026 results"
   },
   {
     "id": "portfolio-management",
     "group": "portfolio-risk",
-    "title": "Illustrative Multi-Asset Portfolio and Risk",
+    "title": "Multi-Asset Portfolio and Risk",
     "eyebrow": "Portfolio management",
     "company": "Synthetic six-asset policy portfolio",
     "decision": "How do policy weights feed modeled return, volatility, drawdown and contribution to risk?",
-    "short": "Six synthetic proxies standing in for real asset classes. Return, drawdown, tracking risk, correlation and contribution. The point here is the method, and the page is explicit that the numbers aren't a track record.",
+    "short": "Six synthetic proxies stand in for real asset classes to work through return, drawdown, tracking risk, correlation and contribution.",
     "featured": false,
-    "verdict": "Synthetic asset-proxy method case, not a performance record",
+    "verdict": "A method case on synthetic data, not a track record",
     "verdictTone": "caution",
     "conclusion": [
       "The embedded six-asset proxy series produces a modeled 12.82% annualized return, 7.32% volatility, 1.22 Sharpe ratio and 4.40% maximum drawdown.",
-      "Every exposure and benchmark is an illustrative proxy. The workbook demonstrates portfolio mechanics and must be rerun with dated market data before any historical-performance claim."
+      "Every exposure and benchmark is a synthetic proxy. The workbook demonstrates portfolio mechanics and must be rerun with dated market data before any historical-performance claim."
     ],
     "metrics": [
       [
@@ -1692,19 +1692,19 @@ window.portfolioProjects = [
     "outputsTitle": "Modeled return, risk and contribution",
     "outputsIntro": "The synthetic-series outputs show how weights feed modeled return, drawdown, benchmark risk and contribution to risk.",
     "limitsKicker": "Method limits",
-    "basis": "Illustrative method case using synthetic asset-proxy index levels",
-    "asOf": "Synthetic monthly series dated January 31, 2021 to June 30, 2026",
+    "basis": "Synthetic index levels",
+    "asOf": "Monthly, January 31, 2021 to June 30, 2026",
     "accessTitle": "Data basis",
-    "accessNote": "All asset names and index levels are internal illustrative proxies. No external security series, fund return history or benchmark record is embedded."
+    "accessNote": "All asset names and index levels are synthetic proxies made for this case. No external security series, fund return history or benchmark record is embedded."
   },
   {
     "id": "sustainable-finance",
     "group": "portfolio-risk",
     "title": "Sustainable Portfolio and ALM Review",
     "eyebrow": "Sustainable finance and investment management",
-    "company": "Illustrative €1.0bn pension portfolio",
+    "company": "Hypothetical €1.0bn pension portfolio",
     "decision": "Can the portfolio improve risk-adjusted return and funded-ratio resilience while meeting its climate objectives?",
-    "short": "A pension scheme reaching for return. This puts the expected gain next to the volatility, the downside, the carbon it picks up along the way, and where the funded ratio ends up.",
+    "short": "A pension scheme reaching for return, with the expected gain set against volatility, downside risk, the carbon it picks up and where the funded ratio ends up.",
     "featured": false,
     "verdict": "The return-seeking mix raises the carbon-intensity proxy",
     "verdictTone": "caution",
@@ -1789,8 +1789,8 @@ window.portfolioProjects = [
     "outputsTitle": "Allocation, stress and funded-ratio views",
     "outputsIntro": "Climate proxies and the funded-ratio distribution show the trade-off between the two allocations.",
     "limitsKicker": "Mandate limits",
-    "basis": "Illustrative case using public capital-market assumptions",
-    "asOf": "2026 long-term assumptions; source register through July 20, 2026"
+    "basis": "Hypothetical pension scheme",
+    "asOf": "2026 long-term capital-market assumptions; sources through July 20, 2026"
   },
   {
     "id": "multifamily-acquisition-the-louisa",
@@ -1799,7 +1799,7 @@ window.portfolioProjects = [
     "eyebrow": "Multifamily acquisition",
     "company": "The Louisa, Portland, Oregon",
     "decision": "Does the operating recovery support the 2024 acquisition basis and modeled exit?",
-    "short": "Bought in 2024, and by Q1 2026 the operations had recovered. The equity had not. This one tests whether the second thing follows from the first.",
+    "short": "Bought in 2024, and by Q1 2026 the operations had recovered. The model tests whether that is enough to get the equity back.",
     "featured": true,
     "verdict": "Operating recovery does not restore the modeled equity basis",
     "verdictTone": "caution",
@@ -1888,7 +1888,7 @@ window.portfolioProjects = [
     "outputsTitle": "Operating recovery and exit returns",
     "outputsIntro": "The acquisition basis and recent operations feed debt service, exit proceeds and the equity recovery test.",
     "limitsKicker": "Property limits",
-    "basis": "Self-directed public-source case study",
+    "basis": "Public sources",
     "asOf": "Prepared through Q1 2026"
   },
   {
@@ -1898,9 +1898,9 @@ window.portfolioProjects = [
     "eyebrow": "Real estate debt",
     "company": "Five-property West Palm Beach portfolio",
     "decision": "Does the $50.0m loan remain within the model's leverage, coverage and debt-yield screens?",
-    "short": "Five properties seen the way a lender would see them. FY2025 NOI against current debt service, a 2024 appraisal, and three sizing screens to find out which one bites first.",
+    "short": "Five properties seen the way a lender sees them: FY2025 NOI against current debt service, a 2024 appraisal, and three sizing screens to find which one bites first.",
     "featured": true,
-    "verdict": "The loan remains within the modeled credit screens",
+    "verdict": "The loan stays within the modeled credit screens",
     "verdictTone": "positive",
     "conclusion": [
       "FY2025 NOI supports 1.66x NOI DSCR, 1.62x NCF DSCR and 10.9% NOI debt yield.",
@@ -1983,7 +1983,7 @@ window.portfolioProjects = [
     "outputsTitle": "Lender package and sizing screens",
     "outputsIntro": "Underwritten NOI and NCF feed coverage, debt yield, LTV and refinance proceeds.",
     "limitsKicker": "Refinancing limits",
-    "basis": "Self-directed public-source case study",
+    "basis": "Public sources",
     "asOf": "Prepared through June 2026"
   },
   {
@@ -1993,7 +1993,7 @@ window.portfolioProjects = [
     "eyebrow": "Portfolio asset management",
     "company": "Six-property New Jersey portfolio",
     "decision": "Do modeled hold cash flows and refinance capacity justify retaining the 1,011-unit portfolio?",
-    "short": "Six New Jersey assets sitting under one loan. Hold them or sell them, with the present value of each answer put side by side.",
+    "short": "Six New Jersey assets under one loan, with the present value of holding them set against selling.",
     "featured": true,
     "verdict": "The portfolio-level screen favors a sale review",
     "verdictTone": "caution",
@@ -2078,7 +2078,7 @@ window.portfolioProjects = [
     "outputsTitle": "Dashboard, refinance and hold/sell",
     "outputsIntro": "The operating base and debt position lead to the refinance, hold-value and net-sale-equity comparison.",
     "limitsKicker": "Portfolio limits",
-    "basis": "Self-directed public-source case study",
+    "basis": "Public sources",
     "asOf": "Prepared through April 2026"
   },
   {
@@ -2088,19 +2088,19 @@ window.portfolioProjects = [
     "eyebrow": "Value-add real estate",
     "company": "Five-property West Palm Beach portfolio",
     "decision": "Does the remaining renovation plan generate enough NOI uplift to justify the scheduled capital?",
-    "short": "What's left of the renovation program, counted by the door. Cost per unit, rent lift, NOI uplift, what it does to debt capacity, and what the equity gets for the trouble.",
+    "short": "What's left of the renovation program, counted door by door: cost per unit, rent lift, NOI uplift, the effect on debt capacity, and what the equity gets for the trouble.",
     "featured": true,
-    "verdict": "Positive modeled yield, subject to a current scope refresh",
+    "verdict": "The modeled yield is positive, but the renovation scope needs updating",
     "verdictTone": "neutral",
     "conclusion": [
-      "The illustrative plan schedules $5.19m of remaining capital and $542,000 of annual NOI uplift, producing a 10.4% untrended yield on cost.",
+      "The modeled plan schedules $5.19m of remaining capital and $542,000 of annual NOI uplift, producing a 10.4% untrended yield on cost.",
       "The 252-unit remaining balance is dated August 2024. Renovation progress, achievable rents and construction costs must be refreshed before treating the return as decision-ready."
     ],
     "metrics": [
       [
         "Scheduled capital",
         "$5.19m",
-        "Illustrative remaining plan"
+        "Remaining plan as modeled"
       ],
       [
         "Annual NOI uplift",
@@ -2173,44 +2173,44 @@ window.portfolioProjects = [
     "outputsTitle": "Capital plan, NOI uplift and return",
     "outputsIntro": "Remaining units and cost feed achievable rent, NOI uplift, debt capacity and the projected equity return.",
     "limitsKicker": "Execution limits",
-    "basis": "Self-directed public-source case study",
+    "basis": "Public sources",
     "asOf": "Prepared through June 2026; renovation count dated August 2024"
   }
 ];
 window.portfolioGroups = [
   {
     "id": "private-markets",
-    "title": "Private Equity, Venture Capital and Private Markets",
+    "title": "Private equity, venture capital and private markets",
     "description": "Listed private equity research, LBO returns, fund cash flows, venture financing and ownership."
   },
   {
     "id": "real-estate",
-    "title": "Real Estate and Private Equity Real Estate",
+    "title": "Real estate and private equity real estate",
     "description": "Property cash flows, debt sizing, downside cases and equity returns."
   },
   {
     "id": "investment-banking",
-    "title": "Investment Banking and M&A",
+    "title": "Investment banking and M&A",
     "description": "Merger modeling, transaction valuation and deal screening."
   },
   {
     "id": "credit-treasury",
-    "title": "Credit Analysis and Treasury",
+    "title": "Credit analysis and treasury",
     "description": "Leverage, coverage, liquidity, refinancing and distribution capacity."
   },
   {
     "id": "equity-research",
-    "title": "Equity Research, Valuation and Public Markets",
+    "title": "Equity research, valuation and public markets",
     "description": "DCF, trading comps, option pricing and public-market analysis."
   },
   {
     "id": "corporate-finance",
-    "title": "Corporate Finance and Financial Analysis",
+    "title": "Corporate finance and financial analysis",
     "description": "Financial statements, integrated forecasts, budgets and capital-allocation decisions."
   },
   {
     "id": "portfolio-risk",
-    "title": "Portfolio Management, Risk and Sustainable Investing",
+    "title": "Portfolio management, risk and sustainable investing",
     "description": "Allocation, drawdown, factor, climate and asset-liability analysis."
   }
 ];

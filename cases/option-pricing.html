@@ -52,8 +52,8 @@
           <div>
             <p class="case-eyebrow">Derivatives valuation · Apple option case</p>
             <h1>Apple Option Pricing and Greeks</h1>
-            <p class="case-summary">One call, one put, Black-Scholes on both. Parity holds, and the Greeks show what moves when you push on the inputs.</p>
-            <p class="case-context"><span>Self-directed public-data case study</span><span>Valuation date July 28, 2026; July 27, 2026 share-price close</span></p>
+            <p class="case-summary">One call and one put, both priced with Black-Scholes. Put-call parity holds, and the Greeks show what moves when the inputs change.</p>
+            <p class="case-context"><span>Public data</span><span>Valuation date July 28, 2026; July 27, 2026 share-price close</span></p>
           </div>
           <aside class="decision-card" aria-label="Valuation question">
             <span>Valuation question</span>
@@ -92,7 +92,7 @@
       <div class="container case-layout">
         <article class="case-main">
           <section class="verdict-box">
-            <span class="verdict-label neutral">The pricing checks reconcile, but the market calibration is illustrative</span>
+            <span class="verdict-label neutral">The pricing checks reconcile, but the inputs aren't calibrated to market prices</span>
             <h2>Pricing result</h2>
             <p>At a $336.91 spot price, $335 strike and 27.68% volatility, Black-Scholes produces a $26.47 call and $19.82 put. The ten-step binomial call is $26.12, and put-call parity reconciles within rounding.</p><p>The downside, base and upside call values are $10.37, $26.47 and $60.96. No dated option-chain midquote is embedded, so these are model outputs under the stated inputs rather than a claim about a live quoted option.</p>
           </section>
@@ -128,7 +128,7 @@
           <section>
             <p class="section-kicker">Pricing limits</p>
             <h2>Limits of the pricing framework</h2>
-            <ul class="clean-list"><li>No dated option-chain midquote is embedded, so the calibration is illustrative.</li><li>The European-style framework does not model early exercise, volatility skew or discrete dividends.</li><li>The ten-step tree is a coarse cross-check rather than a production lattice.</li></ul>
+            <ul class="clean-list"><li>No dated option-chain midquote is embedded, so the inputs are not calibrated to market prices.</li><li>The European-style framework does not model early exercise, volatility skew or discrete dividends.</li><li>The ten-step tree is a coarse cross-check rather than a production lattice.</li></ul>
           </section>
 
           <section class="case-actions">
