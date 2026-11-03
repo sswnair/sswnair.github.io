@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a Python quarterly review of a pension fund: GIPS returns, Brinson-Fachler and currency attribution, the managers, private equity against public markets, and a pacing plan.">
+  <meta name="theme-color" content="#0b1f33">
+  <meta property="og:title" content="Total Portfolio Performance and Attribution | Sanjay Nair, CFA">
+  <meta property="og:description" content="I built a Python quarterly review of a pension fund: GIPS returns, Brinson-Fachler and currency attribution, the managers, private equity against public markets, and a pacing plan.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sswnair.github.io/code/portfolio-performance.html">
+  <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Total Portfolio Performance and Attribution | Sanjay Nair, CFA">
+  <meta name="twitter:description" content="I built a Python quarterly review of a pension fund: GIPS returns, Brinson-Fachler and currency attribution, the managers, private equity against public markets, and a pacing plan.">
+  <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <title>Total Portfolio Performance and Attribution | Sanjay Nair, CFA</title>
+  <link rel="canonical" href="https://sswnair.github.io/code/portfolio-performance.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
+  <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Total Portfolio Performance and Attribution", "description": "I built a Python quarterly review of a pension fund: GIPS returns, Brinson-Fachler and currency attribution, the managers, private equity against public markets, and a pacing plan.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/portfolio-performance", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/portfolio-performance.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Sanjay Nair home">
+        <span class="brand-mark">SN</span>
+        <span>Sanjay Nair, CFA</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-button>Menu</button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Case studies</a>
+        <a href="../index.html#code">Code</a>
+        <a href="../index.html#approach">How I work</a>
+        <a class="nav-contact" href="mailto:sswnair@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../index.html#code">← Back to the code projects</a>
+        <div class="case-title-grid">
+          <div>
+            <p class="case-eyebrow">Python project · Performance and attribution</p>
+            <h1>Total Portfolio Performance and Attribution</h1>
+            <p class="case-summary">How a pension portfolio performed across public and private markets, what drove it, and what to do next. A quarterly review built on public data and the GIPS 2020 rules, ending in answers to five questions.</p>
+            <p class="case-context"><span>Self-directed Python project</span><span>101 tests</span><span>Quarterly review to September 30, 2026</span></p>
+          </div>
+          <aside class="decision-card" aria-label="The question">
+            <span>The question</span>
+            <p>Did the fund beat its policy benchmark, and did private equity beat public markets once the timing of its cash flows is counted?</p>
+          </aside>
+        </div>
+        <div class="case-metrics">
+    <div class="case-metric">
+      <strong>7.6%</strong>
+      <span>A year since 2006</span>
+      <em>Policy benchmark 6.7%</em>
+    </div>
+
+    <div class="case-metric">
+      <strong>(2.0)</strong>
+      <span>Points against policy</span>
+      <em>Last four quarters</em>
+    </div>
+
+    <div class="case-metric">
+      <strong>0.85</strong>
+      <span>Private equity PME</span>
+      <em>Kaplan-Schoar, MSCI ACWI</em>
+    </div>
+
+    <div class="case-metric">
+      <strong>19.0%</strong>
+      <span>Private equity after a 30% fall</span>
+      <em>Target 15%</em>
+    </div>
+  </div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="container case-layout">
+        <article class="case-main">
+          <section class="verdict-box">
+            <span class="verdict-label caution">Ahead since 2006, behind over the last year</span>
+            <h2>What the review shows</h2>
+            <p>A euro pension fund invests through three real US mutual funds against a policy benchmark: The Growth Fund of America, EUPAC Fund and PIMCO Total Return. Since March 2006 it returned 7.6% a year against 6.7%, with manager selection adding 0.92 points a year. Over the last four quarters it returned 10.2% against 12.2%, and selection took off 2.4 points. PIMCO Total Return is the only manager whose alpha is unlikely to be luck, with a t-statistic of 2.36. Currency cost 0.20 points a year: the dollar&#x27;s moves added 0.18 and hedging the bonds cost 0.38.</p><p>The Washington State Investment Board&#x27;s private equity program earned an IRR of 8.6% from March 2023 to March 2026. The same cash flows in the MSCI ACWI would have earned 17.1%, a Kaplan-Schoar PME of 0.85. Of the 288 funds that could be ranked against Oregon&#x27;s funds of the same vintage, 143 sit in the top half by IRR.</p><p>For the pension itself, a private equity program built from nothing reaches 15% of the fund in about eleven years by committing 2.8% of assets a year. A 30% fall in public markets that year takes it to 19.0%. Pausing new commitments for two years brings it back to target by year 14 instead of year 20, but it then falls to 12.8%.</p>
+          </section>
+
+          <section>
+            <p class="section-kicker">Work completed</p>
+            <h2>What the review covers</h2>
+            <div class="two-col-lists"><div><h3>Public markets</h3><ul class="clean-list"><li>Time-weighted and Modified Dietz returns under GIPS 2020</li><li>Brinson-Fachler allocation, selection and interaction</li><li>Currency split out the Karnosky-Singer way</li><li>Quarters linked with Carino&#x27;s method</li><li>Tracking error, information ratio, capture and alpha for each manager</li><li>Returns-based style analysis</li></ul></div><div><h3>Private markets</h3><ul class="clean-list"><li>13 WSIB fund-by-fund reports, each checked against its own total</li><li>Renamed funds matched across reports</li><li>IRR, TVPI, DPI and RVPI by window, strategy and vintage</li><li>Kaplan-Schoar PME, Long-Nickels, PME+ and direct alpha</li><li>Vintage quartiles against Oregon&#x27;s funds</li><li>A Takahashi-Alexander pacing plan and the denominator effect</li></ul></div></div>
+          </section>
+
+          <section>
+            <p class="section-kicker">Output</p>
+            <h2>The report</h2>
+            <p>Each run writes one self-contained HTML review, with a CSV file for every table in it. These two charts come from the sample review.</p>
+            <div class="gallery">
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-performance-attribution.svg?v=20261027-1" data-lightbox-alt="Excess return over the last four quarters, by source">
+      <img src="../assets/code/portfolio-performance-attribution.svg?v=20261027-1" alt="Excess return over the last four quarters, by source" loading="lazy">
+      <span>01 &nbsp; Excess return over the last four quarters, by source. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-performance-pacing.svg?v=20261027-1" data-lightbox-alt="Private equity as a share of the fund, with and without a 30% fall">
+      <img src="../assets/code/portfolio-performance-pacing.svg?v=20261027-1" alt="Private equity as a share of the fund, with and without a 30% fall" loading="lazy">
+      <span>02 &nbsp; Private equity as a share of the fund, with and without a 30% fall. View full size</span>
+    </button>
+  </div>
+            <a class="report-link" href="reports/portfolio-performance.html" target="_blank" rel="noopener">Open the sample review</a>
+          </section>
+
+          <section>
+            <p class="section-kicker">Code</p>
+            <h2>How the code is organized</h2>
+            <dl class="module-list"><div><dt>data.py</dt><dd>Parsers for each source and checks on the parsed reports</dd></div><div><dt>returns.py</dt><dd>Time-weighted, Modified Dietz, linking, annualizing, IRR, fees and composites</dd></div><div><dt>attribution.py</dt><dd>Brinson-Fachler, Carino linking, Karnosky-Singer and hedged returns</dd></div><div><dt>risk.py</dt><dd>Tracking error, information ratio, Sharpe, Sortino, drawdown, capture and alpha</dd></div><div><dt>style.py</dt><dd>Returns-based style analysis</dd></div><div><dt>totalfund.py</dt><dd>The euro pension fund, quarter by quarter</dd></div><div><dt>private.py</dt><dd>Private equity cash flows, multiples, IRRs, PMEs, J-curve and quartiles</dd></div><div><dt>privatemarkets.py</dt><dd>The WSIB program by window, strategy and vintage</dd></div><div><dt>pacing.py</dt><dd>The Takahashi-Alexander model and the commitment plan</dd></div><div><dt>report.py</dt><dd>The HTML review and CSV files</dd></div></dl>
+          </section>
+
+          <section>
+            <p class="section-kicker">Limits</p>
+            <h2>What it leaves out</h2>
+            <ul class="clean-list"><li>The pension&#x27;s size, flows, policy weights and rebalancing rule are made up. Every return, exchange rate and interest rate is real.</li><li>The three mutual funds were chosen today, so they are survivors.</li><li>Hedges assume covered interest parity, with no cross-currency basis.</li><li>The WSIB keeps about three years of reports online, so the private equity windows stop at three years.</li><li>The peers are Oregon&#x27;s funds. Oregon and WSIB invest in many of the same funds, which pulls the comparison toward the middle.</li><li>The pacing model is deterministic, with one growth rate, one public market return and one shock.</li></ul>
+          </section>
+
+          <section class="case-actions">
+            <a class="button" href="https://github.com/sswnair/portfolio-performance" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+            <a class="button secondary" href="mailto:sswnair@gmail.com?subject=Total%20Portfolio%20Performance%20and%20Attribution%20discussion">Email about this project</a>
+          </section>
+        </article>
+
+        <aside class="case-sidebar" aria-label="Project resources">
+          <div class="sidebar-inner">
+            <div class="side-card"><h3>Code</h3><ul class="source-list">
+    <li><a href="https://github.com/sswnair/portfolio-performance" target="_blank" rel="noopener noreferrer">github.com/sswnair/portfolio-performance</a></li>
+    <li><a href="reports/portfolio-performance.html" target="_blank" rel="noopener">Sample review</a></li>
+  </ul></div>
+            <div class="side-card"><h3>Run it</h3><pre class="run-block">portfolio-performance run --sample
+portfolio-performance download
+portfolio-performance run</pre></div>
+            <div class="side-card"><h3>Rules and data</h3><ul class="source-list">
+    <li><a href="https://sib.wa.gov/reports.html" target="_blank" rel="noopener noreferrer">WSIB private equity reports</a></li>
+    <li><a href="https://www.oregon.gov/treasury/invested-for-oregon/pages/performance-holdings.aspx" target="_blank" rel="noopener noreferrer">Oregon private equity portfolio</a></li>
+    <li><a href="https://data.ecb.europa.eu" target="_blank" rel="noopener noreferrer">ECB Data Portal</a></li>
+    <li><a href="https://rpc.cfainstitute.org/gips-standards" target="_blank" rel="noopener noreferrer">GIPS standards</a></li>
+  </ul></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size report" hidden data-lightbox>
+      <div class="lightbox-content">
+        <div class="lightbox-controls">
+          <button class="lightbox-zoom" type="button" aria-pressed="false" data-lightbox-zoom>View actual size</button>
+          <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+        </div>
+        <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
+          <img src="../assets/code/portfolio-performance-attribution.svg?v=20261027-1" alt="" data-lightbox-image>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© <span data-year></span> Sanjay Nair. Finance portfolio.</span>
+      <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
+    </div>
+  </footer>
+</body>
+</html>

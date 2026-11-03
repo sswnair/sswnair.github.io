@@ -537,9 +537,9 @@
         <div class="section-head">
           <div>
             <p class="section-kicker">Code</p>
-            <h2>Three Python projects from fund operations and risk.</h2>
+            <h2>Six Python projects from fund operations, risk and portfolio management.</h2>
           </div>
-          <p class="section-intro">The case studies are spreadsheet models. These three are code: each comes with sample data, tests that pin down the numbers, and a report it writes on every run.</p>
+          <p class="section-intro">The case studies are spreadsheet models. These six are code: each comes with tests that pin down the numbers, and a report it writes on every run.</p>
         </div>
 
         <div class="code-grid">
@@ -587,6 +587,51 @@
               <div class="card-metric"><strong>(€39.2m)</strong><span>Rates up 225bp</span></div>
             </div>
             <a class="code-link" href="https://github.com/sswnair/euro-curve-risk" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+          </article>
+          <article class="code-card" data-reveal>
+            <div class="project-topline">
+              <span class="project-category">Portfolio management</span>
+              <span class="verdict-pill caution">Equal weight beat maximum Sharpe</span>
+            </div>
+            <h3><a href="code/portfolio-backtest.html">Portfolio Construction Backtest</a></h3>
+            <p class="project-context"><span>Self-directed Python project</span><span>110 tests</span></p>
+            <p class="project-short">Weights the 20 largest US stocks of 2009 four ways, rebalances monthly after costs, and tests each against the S&amp;P 500 and the Fama-French factors on data it was not built on.</p>
+            <div class="card-metrics" role="group" aria-label="Backtest results">
+              <div class="card-metric"><strong>0.91</strong><span>Sharpe, equal weight</span></div>
+              <div class="card-metric"><strong>0.86</strong><span>Sharpe, maximum Sharpe</span></div>
+              <div class="card-metric"><strong>0.04</strong><span>Forecast rank correlation</span></div>
+            </div>
+            <a class="code-link" href="https://github.com/sswnair/portfolio-backtest" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+          </article>
+          <article class="code-card" data-reveal>
+            <div class="project-topline">
+              <span class="project-category">Private credit</span>
+              <span class="verdict-pill neutral">Interest was more than the whole return</span>
+            </div>
+            <h3><a href="code/private-credit-valuation.html">Private Credit Valuation</a></h3>
+            <p class="project-context"><span>Self-directed Python project</span><span>64 tests</span></p>
+            <p class="project-short">Values a book of private credit loans at every quarter end by the yield method, on real SOFR, Treasury and high yield spread data, and explains every change in value.</p>
+            <div class="card-metrics" role="group" aria-label="Loan book results">
+              <div class="card-metric"><strong>$255.0m</strong><span>Fair value, 94.6% of par</span></div>
+              <div class="card-metric"><strong>8.0%</strong><span>IRR since the first loan</span></div>
+              <div class="card-metric"><strong>1 of 11</strong><span>Loans on non-accrual</span></div>
+            </div>
+            <a class="code-link" href="https://github.com/sswnair/private-credit-valuation" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+          </article>
+          <article class="code-card" data-reveal>
+            <div class="project-topline">
+              <span class="project-category">Performance</span>
+              <span class="verdict-pill caution">Ahead since 2006, behind over the last year</span>
+            </div>
+            <h3><a href="code/portfolio-performance.html">Total Portfolio Performance and Attribution</a></h3>
+            <p class="project-context"><span>Self-directed Python project</span><span>101 tests</span></p>
+            <p class="project-short">A quarterly review of a pension fund across public and private markets: GIPS returns, attribution, the managers, private equity against public markets and a pacing plan.</p>
+            <div class="card-metrics" role="group" aria-label="Review results">
+              <div class="card-metric"><strong>7.6%</strong><span>A year since 2006, policy 6.7%</span></div>
+              <div class="card-metric"><strong>(2.0)</strong><span>Points against policy, last year</span></div>
+              <div class="card-metric"><strong>0.85</strong><span>Private equity PME</span></div>
+            </div>
+            <a class="code-link" href="https://github.com/sswnair/portfolio-performance" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
           </article>
         </div>
       </div>

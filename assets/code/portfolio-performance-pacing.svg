@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="808" height="380" viewBox="0 0 808 380" role="img" aria-label="Private equity as a share of the fund, by year of the program">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.title { font-size: 15px; font-weight: 600; fill: #0b0b0b; }
+.legend-text { font-size: 13px; fill: #52514e; }
+.note { font-size: 12px; fill: #52514e; }
+.chart text { font-size: 12px; }
+.chart .axis { fill: #52514e; }
+.chart .value, .chart .direct { fill: #0b0b0b; }
+.chart .grid { stroke: #ecebe7; stroke-width: 1; }
+.chart .baseline { stroke: #7a7974; stroke-width: 1; }
+.chart .step { stroke: #7a7974; stroke-width: 1; stroke-dasharray: 2 2; }
+.chart .band { opacity: 0.35; }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.chart .dot { stroke: #fcfcfb; stroke-width: 2; }
+.chart .leader { fill: none; stroke-width: 1; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="38" class="title">Private equity as a share of the fund, by year of the program</text>
+<line x1="24.0" x2="44.0" y1="63.0" y2="63.0" stroke="#2a78d6" stroke-width="2"/>
+<text x="50.0" y="67.0" class="legend-text">Plan</text>
+<line x1="95.6" x2="115.6" y1="63.0" y2="63.0" stroke="#eb6834" stroke-width="2"/>
+<text x="121.6" y="67.0" class="legend-text">30% fall, same pace</text>
+<line x1="270.7" x2="290.7" y1="63.0" y2="63.0" stroke="#1baf7a" stroke-width="2"/>
+<text x="296.7" y="67.0" class="legend-text">30% fall, two-year pause</text>
+<line x1="480.3" x2="500.3" y1="63.0" y2="63.0" stroke="#7a7974" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="506.3" y="67.0" class="legend-text">Target</text>
+<svg x="24" y="76.0" width="760" height="280" viewBox="0 0 760 280" class="chart" overflow="visible">
+<line x1="56" x2="650" y1="238.1" y2="238.1" class="grid"/>
+<text x="48" y="242.1" class="axis" text-anchor="end">0%</text>
+<line x1="56" x2="650" y1="184.4" y2="184.4" class="grid"/>
+<text x="48" y="188.4" class="axis" text-anchor="end">5%</text>
+<line x1="56" x2="650" y1="130.8" y2="130.8" class="grid"/>
+<text x="48" y="134.8" class="axis" text-anchor="end">10%</text>
+<line x1="56" x2="650" y1="77.1" y2="77.1" class="grid"/>
+<text x="48" y="81.1" class="axis" text-anchor="end">15%</text>
+<line x1="56" x2="650" y1="23.5" y2="23.5" class="grid"/>
+<text x="48" y="27.5" class="axis" text-anchor="end">20%</text>
+<text x="56.0" y="270" class="axis" text-anchor="middle">1</text>
+<text x="137.9" y="270" class="axis" text-anchor="middle">5</text>
+<text x="240.3" y="270" class="axis" text-anchor="middle">10</text>
+<text x="342.8" y="270" class="axis" text-anchor="middle">15</text>
+<text x="445.2" y="270" class="axis" text-anchor="middle">20</text>
+<text x="547.6" y="270" class="axis" text-anchor="middle">25</text>
+<text x="650.0" y="270" class="axis" text-anchor="middle">30</text>
+<polyline points="56.0,232.0 76.5,217.4 97.0,198.1 117.4,176.9 137.9,155.7 158.4,135.8 178.9,118.5 199.4,104.3 219.9,93.5 240.3,86.1 260.8,81.4 281.3,78.8 301.8,77.6 322.3,77.1 342.8,77.0 363.2,77.0 383.7,77.1 404.2,77.1 424.7,77.1 445.2,77.1 465.7,77.1 486.1,77.1 506.6,77.1 527.1,77.1 547.6,77.1 568.1,77.1 588.6,77.1 609.0,77.1 629.5,77.1 650.0,77.1" class="line" style="stroke:#2a78d6"/>
+<polyline points="56.0,232.0 76.5,217.4 97.0,198.1 117.4,176.9 137.9,155.7 158.4,135.8 178.9,118.5 199.4,104.3 219.9,93.5 240.3,86.1 260.8,34.5 281.3,32.0 301.8,34.4 322.3,39.4 342.8,45.7 363.2,52.2 383.7,58.4 404.2,63.9 424.7,68.4 445.2,71.8 465.7,74.2 486.1,75.8 506.6,76.6 527.1,77.0 547.6,77.2 568.1,77.2 588.6,77.2 609.0,77.2 629.5,77.2 650.0,77.2" class="line" style="stroke:#eb6834"/>
+<polyline points="56.0,232.0 76.5,217.4 97.0,198.1 117.4,176.9 137.9,155.7 158.4,135.8 178.9,118.5 199.4,104.3 219.9,93.5 240.3,86.1 260.8,34.5 281.3,38.1 301.8,55.0 322.3,73.0 342.8,85.6 363.2,94.0 383.7,98.8 404.2,100.4 424.7,99.3 445.2,96.3 465.7,92.1 486.1,87.7 506.6,83.8 527.1,80.7 547.6,78.8 568.1,77.7 588.6,77.3 609.0,77.1 629.5,77.1 650.0,77.1" class="line" style="stroke:#1baf7a"/>
+<polyline points="56.0,77.1 76.5,77.1 97.0,77.1 117.4,77.1 137.9,77.1 158.4,77.1 178.9,77.1 199.4,77.1 219.9,77.1 240.3,77.1 260.8,77.1 281.3,77.1 301.8,77.1 322.3,77.1 342.8,77.1 363.2,77.1 383.7,77.1 404.2,77.1 424.7,77.1 445.2,77.1 465.7,77.1 486.1,77.1 506.6,77.1 527.1,77.1 547.6,77.1 568.1,77.1 588.6,77.1 609.0,77.1 629.5,77.1 650.0,77.1" class="line" style="stroke:#7a7974" stroke-dasharray="5 4"/>
+
+
+</svg>
+</svg>

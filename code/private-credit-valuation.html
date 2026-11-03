@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a Python model that values a book of private credit loans at every quarter end by the yield method, on real SOFR, Treasury and high yield spread data, and explains every change in value.">
+  <meta name="theme-color" content="#0b1f33">
+  <meta property="og:title" content="Private Credit Valuation | Sanjay Nair, CFA">
+  <meta property="og:description" content="I built a Python model that values a book of private credit loans at every quarter end by the yield method, on real SOFR, Treasury and high yield spread data, and explains every change in value.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sswnair.github.io/code/private-credit-valuation.html">
+  <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Private Credit Valuation | Sanjay Nair, CFA">
+  <meta name="twitter:description" content="I built a Python model that values a book of private credit loans at every quarter end by the yield method, on real SOFR, Treasury and high yield spread data, and explains every change in value.">
+  <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <title>Private Credit Valuation | Sanjay Nair, CFA</title>
+  <link rel="canonical" href="https://sswnair.github.io/code/private-credit-valuation.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
+  <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Private Credit Valuation", "description": "I built a Python model that values a book of private credit loans at every quarter end by the yield method, on real SOFR, Treasury and high yield spread data, and explains every change in value.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/private-credit-valuation", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/private-credit-valuation.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Sanjay Nair home">
+        <span class="brand-mark">SN</span>
+        <span>Sanjay Nair, CFA</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-button>Menu</button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Case studies</a>
+        <a href="../index.html#code">Code</a>
+        <a href="../index.html#approach">How I work</a>
+        <a class="nav-contact" href="mailto:sswnair@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../index.html#code">← Back to the code projects</a>
+        <div class="case-title-grid">
+          <div>
+            <p class="case-eyebrow">Python project · Private credit</p>
+            <h1>Private Credit Valuation</h1>
+            <p class="case-summary">Values a book of 12 private credit loans at every quarter end by the yield method, the way a valuation firm marks a direct lending fund, and explains every change in value. The loans are made up. SOFR, US Treasury yields and the ICE BofA high yield spreads are real.</p>
+            <p class="case-context"><span>Self-directed Python project</span><span>64 tests</span><span>11 quarter ends to September 30, 2026</span></p>
+          </div>
+          <aside class="decision-card" aria-label="The question">
+            <span>The question</span>
+            <p>What is each loan worth at the quarter end, and what moved its value since the last one?</p>
+          </aside>
+        </div>
+        <div class="case-metrics">
+    <div class="case-metric">
+      <strong>$255.0m</strong>
+      <span>Fair value</span>
+      <em>11 loans, 94.6% of par</em>
+    </div>
+
+    <div class="case-metric">
+      <strong>8.0%</strong>
+      <span>IRR since the first loan</span>
+      <em>After the Fernhill loss</em>
+    </div>
+
+    <div class="case-metric">
+      <strong>$55.2m</strong>
+      <span>Interest earned</span>
+      <em>Total return $44.4m</em>
+    </div>
+
+    <div class="case-metric">
+      <strong>1 of 11</strong>
+      <span>On non-accrual</span>
+      <em>Valued at 57.5 on recovery</em>
+    </div>
+  </div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="container case-layout">
+        <article class="case-main">
+          <section class="verdict-box">
+            <span class="verdict-label neutral">Interest was more than the whole return</span>
+            <h2>What the run shows</h2>
+            <p>Twelve made-up first lien loans, bought between January 2024 and June 2025, are valued at 11 quarter ends on real market data. On September 30, 2026, the 11 loans still held were worth $255.0m, 94.6% of the $269.4m owed on them, and the book&#x27;s IRR since the first loan is 8.0%. They were bought at discount margins 2.3 points above public high yield bonds of the same implied rating, and that premium for lending privately stays in every later mark.</p><p>Interest of $55.2m was more than the whole $44.4m return. Changes in the borrowers&#x27; own credit took off $7.8m net, the Fernhill Home Goods impairment $2.0m and wider market spreads $1.5m. The 90-day average SOFR fell from 5.35% to 3.68%, but values hardly moved with it, because the coupons float. Fernhill went on non-accrual in the third quarter of 2025 and is valued at 57.5 on its recovery.</p><p>Quarter-end marks can miss a sell-off that comes and goes inside a quarter. On August 5, 2024 and April 7, 2025, the days high yield spreads were widest, the loans held would have been worth 3.0% and 4.3% less than at the start of the quarter. Those two quarters ended at -0.3% and +0.8%.</p>
+          </section>
+
+          <section>
+            <p class="section-kicker">Work completed</p>
+            <h2>What happens each quarter</h2>
+            <div class="two-col-lists"><div><h3>Valuing each loan</h3><ul class="clean-list"><li>A zero curve from Treasury yields, shifted to match SOFR</li><li>Coupons projected from forward rates</li><li>A discount margin calibrated to the price paid</li><li>Margins moved with the BB, single-B and CCC spread indices</li><li>A credit score from leverage and interest coverage</li><li>Price to worst across the call dates</li><li>Recovery value and non-accrual for impaired loans</li></ul></div><div><h3>Reporting the fund</h3><ul class="clean-list"><li>A bridge of every change in value</li><li>Fair value, returns and IRR</li><li>The Level 3 table of unobservable inputs</li><li>A 50 basis point sensitivity</li><li>Marks on the day spreads were widest in each quarter</li></ul></div></div>
+          </section>
+
+          <section>
+            <p class="section-kicker">Output</p>
+            <h2>The report</h2>
+            <p>Each run writes one self-contained HTML report, with a CSV file for every table in it. These two charts come from the report of a run on real market data.</p>
+            <div class="gallery">
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/private-credit-valuation-bridge.svg?v=20261027-1" data-lightbox-alt="The value bridge, from income to total return">
+      <img src="../assets/code/private-credit-valuation-bridge.svg?v=20261027-1" alt="The value bridge, from income to total return" loading="lazy">
+      <span>01 &nbsp; The value bridge, from income to total return. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/private-credit-valuation-stress.svg?v=20261027-1" data-lightbox-alt="Quarter-end marks against the day spreads were widest">
+      <img src="../assets/code/private-credit-valuation-stress.svg?v=20261027-1" alt="Quarter-end marks against the day spreads were widest" loading="lazy">
+      <span>02 &nbsp; Quarter-end marks against the day spreads were widest. View full size</span>
+    </button>
+  </div>
+            <a class="report-link" href="reports/private-credit-valuation.html" target="_blank" rel="noopener">Open the full report</a>
+          </section>
+
+          <section>
+            <p class="section-kicker">Code</p>
+            <h2>How the code is organized</h2>
+            <dl class="module-list"><div><dt>sources.py</dt><dd>Downloads the FRED series, with a local cache</dd></div><div><dt>data.py</dt><dd>Reads the FRED files and the loan book, with checks</dd></div><div><dt>curve.py</dt><dd>Treasury zero curve, forward rates and the SOFR basis</dd></div><div><dt>loans.py</dt><dd>Loan terms, payment dates, amortization, calls and payments made</dd></div><div><dt>valuation.py</dt><dd>Price to worst, calibration, credit score, discount margin and recovery</dd></div><div><dt>pipeline.py</dt><dd>Every loan at every quarter end, the bridge, fund totals, returns and stress days</dd></div><div><dt>report.py</dt><dd>The HTML report and CSV files</dd></div></dl>
+          </section>
+
+          <section>
+            <p class="section-kicker">Limits</p>
+            <h2>What it leaves out</h2>
+            <ul class="clean-list"><li>The repository holds no market data. ICE does not allow its index data to be republished, so each run downloads the spreads from FRED.</li><li>The Treasury curve shifted to SOFR stands in for SOFR swap rates.</li><li>Floors are valued at their intrinsic value, with no allowance for rate volatility.</li><li>The credit score uses two ratios. A valuation firm would also weigh size, sector, sponsor support, covenants and yields on comparable new loans.</li><li>No PIK interest, delayed draw tranches or revolvers.</li><li>Impaired loans are valued on one enterprise value multiple, with a fixed cost of sale and one year to recovery.</li></ul>
+          </section>
+
+          <section class="case-actions">
+            <a class="button" href="https://github.com/sswnair/private-credit-valuation" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+            <a class="button secondary" href="mailto:sswnair@gmail.com?subject=Private%20Credit%20Valuation%20discussion">Email about this project</a>
+          </section>
+        </article>
+
+        <aside class="case-sidebar" aria-label="Project resources">
+          <div class="sidebar-inner">
+            <div class="side-card"><h3>Code</h3><ul class="source-list">
+    <li><a href="https://github.com/sswnair/private-credit-valuation" target="_blank" rel="noopener noreferrer">github.com/sswnair/private-credit-valuation</a></li>
+    <li><a href="reports/private-credit-valuation.html" target="_blank" rel="noopener">Full report</a></li>
+  </ul></div>
+            <div class="side-card"><h3>Run it</h3><pre class="run-block">private-credit download
+private-credit run
+private-credit run --beta 0.5</pre></div>
+            <div class="side-card"><h3>Rules and data</h3><ul class="source-list">
+    <li><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener noreferrer">ICE BofA high yield spreads, FRED</a></li>
+    <li><a href="https://fred.stlouisfed.org/series/SOFR" target="_blank" rel="noopener noreferrer">SOFR, FRED</a></li>
+    <li><a href="https://fred.stlouisfed.org/series/DGS2" target="_blank" rel="noopener noreferrer">Treasury constant maturity yields, FRED</a></li>
+    <li><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/" target="_blank" rel="noopener noreferrer">IFRS 13 Fair Value Measurement</a></li>
+  </ul></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size report" hidden data-lightbox>
+      <div class="lightbox-content">
+        <div class="lightbox-controls">
+          <button class="lightbox-zoom" type="button" aria-pressed="false" data-lightbox-zoom>View actual size</button>
+          <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+        </div>
+        <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
+          <img src="../assets/code/private-credit-valuation-bridge.svg?v=20261027-1" alt="" data-lightbox-image>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© <span data-year></span> Sanjay Nair. Finance portfolio.</span>
+      <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a Python backtest that weights the 20 largest US stocks of 2009 four ways, rebalances monthly after costs and tests each one out of sample against the S&amp;P 500 and the Fama-French factors.">
+  <meta name="theme-color" content="#0b1f33">
+  <meta property="og:title" content="Portfolio Construction Backtest | Sanjay Nair, CFA">
+  <meta property="og:description" content="I built a Python backtest that weights the 20 largest US stocks of 2009 four ways, rebalances monthly after costs and tests each one out of sample against the S&amp;P 500 and the Fama-French factors.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sswnair.github.io/code/portfolio-backtest.html">
+  <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Portfolio Construction Backtest | Sanjay Nair, CFA">
+  <meta name="twitter:description" content="I built a Python backtest that weights the 20 largest US stocks of 2009 four ways, rebalances monthly after costs and tests each one out of sample against the S&amp;P 500 and the Fama-French factors.">
+  <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <title>Portfolio Construction Backtest | Sanjay Nair, CFA</title>
+  <link rel="canonical" href="https://sswnair.github.io/code/portfolio-backtest.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
+  <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Portfolio Construction Backtest", "description": "I built a Python backtest that weights the 20 largest US stocks of 2009 four ways, rebalances monthly after costs and tests each one out of sample against the S&P 500 and the Fama-French factors.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/portfolio-backtest", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/portfolio-backtest.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Sanjay Nair home">
+        <span class="brand-mark">SN</span>
+        <span>Sanjay Nair, CFA</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-button>Menu</button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Case studies</a>
+        <a href="../index.html#code">Code</a>
+        <a href="../index.html#approach">How I work</a>
+        <a class="nav-contact" href="mailto:sswnair@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../index.html#code">← Back to the code projects</a>
+        <div class="case-title-grid">
+          <div>
+            <p class="case-eyebrow">Python project · Portfolio management</p>
+            <h1>Portfolio Construction Backtest</h1>
+            <p class="case-summary">Builds a portfolio of the 20 largest US stocks of 2009 four ways: equal weight, minimum variance, maximum Sharpe and risk parity. Each is rebalanced monthly after trading costs, measured against the S&amp;P 500 on data it was not built on, and regressed on the Fama-French factors.</p>
+            <p class="case-context"><span>Self-directed Python project</span><span>110 tests</span><span>Monthly, January 2010 to August 2026</span></p>
+          </div>
+          <aside class="decision-card" aria-label="The question">
+            <span>The question</span>
+            <p>Can an optimizer beat equal weighting when it can only use the data it had at the time?</p>
+          </aside>
+        </div>
+        <div class="case-metrics">
+    <div class="case-metric">
+      <strong>0.91</strong>
+      <span>Sharpe, equal weight</span>
+      <em>Level with the S&amp;P 500</em>
+    </div>
+
+    <div class="case-metric">
+      <strong>0.86</strong>
+      <span>Sharpe, maximum Sharpe</span>
+      <em>Lowest of the four</em>
+    </div>
+
+    <div class="case-metric">
+      <strong>1.45</strong>
+      <span>Sharpe it expected</span>
+      <em>Maximum Sharpe, average forecast</em>
+    </div>
+
+    <div class="case-metric">
+      <strong>0.04</strong>
+      <span>Rank correlation</span>
+      <em>Past returns against the next 12 months</em>
+    </div>
+  </div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="container case-layout">
+        <article class="case-main">
+          <section class="verdict-box">
+            <span class="verdict-label caution">Equal weight beat maximum Sharpe</span>
+            <h2>What the sample run shows</h2>
+            <p>Over the 200 months from January 2010 to August 2026, out of sample and after costs, equal weight returned 14.5% a year with a Sharpe ratio of 0.91, level with the S&amp;P 500. Maximum Sharpe, the only strategy that relies on forecasts of returns, had the lowest Sharpe ratio at 0.86. It trailed equal weight by 1.8 points a year and traded more than four times as much. Minimum variance and risk parity, which use only the covariance matrix, came in at 0.90 and 0.92.</p><p>No strategy has a significant alpha once the five Fama-French factors and momentum are taken into account. The factors explain 83% to 91% of each strategy&#x27;s monthly variation, so the differences come from beta and factor tilts. Equal weight leans to value, and minimum variance to profitable, conservatively investing companies.</p><p>Maximum Sharpe falls short because of its inputs. At each rebalance it expected a Sharpe ratio of 1.45 on average, and it earned 0.86. A stock&#x27;s past 36-month mean return ranked its next 12 months with an average rank correlation of 0.04, and most of those means could not be told apart from zero. The optimizer puts the most weight where the estimates are most wrong.</p>
+          </section>
+
+          <section>
+            <p class="section-kicker">Work completed</p>
+            <h2>How the test works</h2>
+            <div class="two-col-lists"><div><h3>Building the portfolios</h3><ul class="clean-list"><li>The 20 largest holdings of the SPDR S&amp;P 500 ETF Trust on September 30, 2009, from its SEC filing</li><li>Monthly total returns from adjusted daily closes</li><li>36-month mean returns and a Ledoit-Wolf shrunk covariance matrix</li><li>Equal weight, minimum variance, maximum Sharpe and risk parity</li><li>Long only, with at most 10% in one stock</li><li>Weights that drift between rebalances, and 10bp on value traded</li></ul></div><div><h3>Measuring them</h3><ul class="clean-list"><li>CAGR, volatility, Sharpe, Sortino and maximum drawdown</li><li>Beta, tracking error and information ratio against the S&amp;P 500</li><li>Turnover, costs and sector weights</li><li>Fama-French five factors plus momentum, with Newey-West standard errors</li><li>Each strategy in hindsight against the version that could be traded</li><li>How well past mean returns ranked future ones</li></ul></div></div>
+          </section>
+
+          <section>
+            <p class="section-kicker">Output</p>
+            <h2>The report</h2>
+            <p>Each run writes one self-contained HTML report, with a CSV file for every table in it. These two charts come from the sample report.</p>
+            <div class="gallery">
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-backtest-growth.svg?v=20261027-1" data-lightbox-alt="Growth of $1 for the four strategies and the S&amp;P 500">
+      <img src="../assets/code/portfolio-backtest-growth.svg?v=20261027-1" alt="Growth of $1 for the four strategies and the S&amp;P 500" loading="lazy">
+      <span>01 &nbsp; Growth of $1 for the four strategies and the S&amp;P 500. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-backtest-hindsight.svg?v=20261027-1" data-lightbox-alt="Sharpe ratios in hindsight against out of sample">
+      <img src="../assets/code/portfolio-backtest-hindsight.svg?v=20261027-1" alt="Sharpe ratios in hindsight against out of sample" loading="lazy">
+      <span>02 &nbsp; Sharpe ratios in hindsight against out of sample. View full size</span>
+    </button>
+  </div>
+            <a class="report-link" href="reports/portfolio-backtest.html" target="_blank" rel="noopener">Open the sample report</a>
+          </section>
+
+          <section>
+            <p class="section-kicker">Code</p>
+            <h2>How the code is organized</h2>
+            <dl class="module-list"><div><dt>sources.py</dt><dd>Downloads from the SEC, Yahoo Finance, Ken French and Wikipedia, with a local cache</dd></div><div><dt>data.py</dt><dd>Parsers for each source, monthly returns, the stock selection and the data checks</dd></div><div><dt>estimate.py</dt><dd>Mean returns, the sample covariance and Ledoit-Wolf shrinkage</dd></div><div><dt>optimize.py</dt><dd>Equal weight, minimum variance, maximum Sharpe, risk parity and risk contributions</dd></div><div><dt>backtest.py</dt><dd>The monthly loop: estimates, weights, drift and costs, and the comparison in hindsight</dd></div><div><dt>metrics.py</dt><dd>CAGR, volatility, Sharpe, Sortino, drawdown, beta, tracking error and information ratio</dd></div><div><dt>factors.py</dt><dd>Least squares with Newey-West standard errors, and the factor regressions</dd></div><div><dt>diagnostics.py</dt><dd>How well past returns forecast future ones</dd></div><div><dt>report.py</dt><dd>The HTML report and CSV files</dd></div></dl>
+          </section>
+
+          <section>
+            <p class="section-kicker">Limits</p>
+            <h2>What it leaves out</h2>
+            <ul class="clean-list"><li>One stock list for the whole period. An index manager would refresh it each year.</li><li>Yahoo Finance is not an official record. Its adjusted closes treat a spin-off as if the proceeds were reinvested in the parent.</li><li>Sectors are today&#x27;s GICS sectors, not the ones in force in 2009.</li><li>Costs are a flat 10 basis points on value traded, with no market impact, spread, tax or securities lending.</li><li>Expected returns are plain sample means. Shrinking them would help maximum Sharpe.</li></ul>
+          </section>
+
+          <section class="case-actions">
+            <a class="button" href="https://github.com/sswnair/portfolio-backtest" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+            <a class="button secondary" href="mailto:sswnair@gmail.com?subject=Portfolio%20Construction%20Backtest%20discussion">Email about this project</a>
+          </section>
+        </article>
+
+        <aside class="case-sidebar" aria-label="Project resources">
+          <div class="sidebar-inner">
+            <div class="side-card"><h3>Code</h3><ul class="source-list">
+    <li><a href="https://github.com/sswnair/portfolio-backtest" target="_blank" rel="noopener noreferrer">github.com/sswnair/portfolio-backtest</a></li>
+    <li><a href="reports/portfolio-backtest.html" target="_blank" rel="noopener">Sample report</a></li>
+  </ul></div>
+            <div class="side-card"><h3>Run it</h3><pre class="run-block">portfolio-backtest run --sample
+portfolio-backtest run --sample --no-shrink
+portfolio-backtest run --sample --cost-bp 25</pre></div>
+            <div class="side-card"><h3>Data</h3><ul class="source-list">
+    <li><a href="https://www.sec.gov/Archives/edgar/data/884394/000095012309066888/b77788a1nv30d.txt" target="_blank" rel="noopener noreferrer">SPDR S&amp;P 500 ETF Trust, Form N-30D, 2009</a></li>
+    <li><a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html" target="_blank" rel="noopener noreferrer">Kenneth R. French Data Library</a></li>
+    <li><a href="https://finance.yahoo.com" target="_blank" rel="noopener noreferrer">Yahoo Finance daily prices</a></li>
+  </ul></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size report" hidden data-lightbox>
+      <div class="lightbox-content">
+        <div class="lightbox-controls">
+          <button class="lightbox-zoom" type="button" aria-pressed="false" data-lightbox-zoom>View actual size</button>
+          <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+        </div>
+        <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
+          <img src="../assets/code/portfolio-backtest-growth.svg?v=20261027-1" alt="" data-lightbox-image>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© <span data-year></span> Sanjay Nair. Finance portfolio.</span>
+      <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
+    </div>
+  </footer>
+</body>
+</html>
