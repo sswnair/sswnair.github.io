@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="808" height="338" viewBox="0 0 808 338" role="img" aria-label="Coverage tests on the Determination Date, April 3, 2025">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.title { font-size: 15px; font-weight: 600; fill: #0b0b0b; }
+.legend-text { font-size: 13px; fill: #52514e; }
+.chart text { font-size: 12px; }
+.chart .small { font-size: 11px; fill: #52514e; }
+.chart .axis { fill: #52514e; }
+.chart .value { fill: #0b0b0b; }
+.chart .grid { stroke: #ecebe7; stroke-width: 1; }
+.chart .req { stroke-width: 3; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="38" class="title">Coverage tests on the Determination Date, April 3, 2025</text>
+<rect x="24.0" y="57.0" width="12" height="12" rx="3" fill="#b9cbe3"/>
+<text x="42.0" y="67.0" class="legend-text">Ratio</text>
+<line x1="98.8" x2="118.8" y1="63.0" y2="63.0" stroke="#1baf7a" stroke-width="3"/>
+<text x="124.8" y="67.0" class="legend-text">Required level, passed</text>
+<svg x="24" y="76.0" width="760" height="242" viewBox="0 0 760 242" class="chart" overflow="visible">
+<line x1="200.0" x2="200.0" y1="8" y2="220" class="grid"/>
+<text x="200.0" y="236" class="axis" text-anchor="middle">100%</text>
+<line x1="290.0" x2="290.0" y1="8" y2="220" class="grid"/>
+<text x="290.0" y="236" class="axis" text-anchor="middle">120%</text>
+<line x1="380.0" x2="380.0" y1="8" y2="220" class="grid"/>
+<text x="380.0" y="236" class="axis" text-anchor="middle">140%</text>
+<line x1="470.0" x2="470.0" y1="8" y2="220" class="grid"/>
+<text x="470.0" y="236" class="axis" text-anchor="middle">160%</text>
+<line x1="560.0" x2="560.0" y1="8" y2="220" class="grid"/>
+<text x="560.0" y="236" class="axis" text-anchor="middle">180%</text>
+<line x1="650.0" x2="650.0" y1="8" y2="220" class="grid"/>
+<text x="650.0" y="236" class="axis" text-anchor="middle">200%</text>
+<text x="190" y="25.0" class="axis" text-anchor="end">Class A/B par value</text>
+<rect x="200" y="15" width="183.3" height="12" rx="2" style="fill:#b9cbe3"/>
+<line x1="338.8" x2="338.8" y1="11" y2="31" class="req" style="stroke:#1baf7a"/>
+<text x="389.3" y="25.0" class="value">140.74%</text>
+<text x="190" y="51.0" class="axis" text-anchor="end">Class C par value</text>
+<rect x="200" y="41" width="131.1" height="12" rx="2" style="fill:#b9cbe3"/>
+<line x1="297.8" x2="297.8" y1="37" y2="57" class="req" style="stroke:#1baf7a"/>
+<text x="337.1" y="51.0" class="value">129.14%</text>
+<text x="190" y="77.0" class="axis" text-anchor="end">Class D par value</text>
+<rect x="200" y="67" width="90.9" height="12" rx="2" style="fill:#b9cbe3"/>
+<line x1="264.4" x2="264.4" y1="63" y2="83" class="req" style="stroke:#1baf7a"/>
+<text x="296.9" y="77.0" class="value">120.21%</text>
+<text x="190" y="103.0" class="axis" text-anchor="end">Class E par value</text>
+<rect x="200" y="93" width="55.2" height="12" rx="2" style="fill:#b9cbe3"/>
+<line x1="235.4" x2="235.4" y1="89" y2="109" class="req" style="stroke:#1baf7a"/>
+<text x="261.2" y="103.0" class="value">112.27%</text>
+<text x="190" y="129.0" class="axis" text-anchor="end">Class A/B interest coverage</text>
+<rect x="200" y="119" width="453.8" height="12" rx="2" style="fill:#b9cbe3"/>
+<line x1="290.0" x2="290.0" y1="115" y2="135" class="req" style="stroke:#1baf7a"/>
+<text x="659.8" y="129.0" class="value">200.85%</text>
+<text x="190" y="155.0" class="axis" text-anchor="end">Class C interest coverage</text>
+<rect x="200" y="145" width="346.3" height="12" rx="2" style="fill:#b9cbe3"/>
+<line x1="245.0" x2="245.0" y1="141" y2="161" class="req" style="stroke:#1baf7a"/>
+<text x="552.3" y="155.0" class="value">176.95%</text>
+<text x="190" y="181.0" class="axis" text-anchor="end">Class D interest coverage</text>
+<rect x="200" y="171" width="248.3" height="12" rx="2" style="fill:#b9cbe3"/>
+<line x1="222.5" x2="222.5" y1="167" y2="187" class="req" style="stroke:#1baf7a"/>
+<text x="454.3" y="181.0" class="value">155.19%</text>
+<text x="190" y="207.0" class="axis" text-anchor="end">Reinvestment Test</text>
+<rect x="200" y="197" width="44.1" height="12" rx="2" style="fill:#b9cbe3"/>
+<line x1="226.5" x2="226.5" y1="193" y2="213" class="req" style="stroke:#1baf7a"/>
+<text x="250.1" y="207.0" class="value">109.81%</text>
+</svg>
+</svg>

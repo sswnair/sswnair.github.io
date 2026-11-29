@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="808" height="280" viewBox="0 0 808 280" role="img" aria-label="Payments on April 15, 2025, as reported and under the stress">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.title { font-size: 15px; font-weight: 600; fill: #0b0b0b; }
+.legend-text { font-size: 13px; fill: #52514e; }
+.chart text { font-size: 12px; }
+.chart .small { font-size: 11px; fill: #52514e; }
+.chart .axis { fill: #52514e; }
+.chart .value { fill: #0b0b0b; }
+.chart .grid { stroke: #ecebe7; stroke-width: 1; }
+.chart .req { stroke-width: 3; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="38" class="title">Payments on April 15, 2025, as reported and under the stress</text>
+<rect x="24.0" y="57.0" width="12" height="12" rx="3" fill="#2a78d6"/>
+<text x="42.0" y="67.0" class="legend-text">As reported</text>
+<rect x="138.1" y="57.0" width="12" height="12" rx="3" fill="#eb6834"/>
+<text x="156.1" y="67.0" class="legend-text">Stress</text>
+<svg x="24" y="76.0" width="760" height="184" viewBox="0 0 760 184" class="chart" overflow="visible">
+<line x1="190.0" x2="190.0" y1="8" y2="162" class="grid"/>
+<text x="190.0" y="178" class="axis" text-anchor="middle">€0.0m</text>
+<line x1="369.5" x2="369.5" y1="8" y2="162" class="grid"/>
+<text x="369.5" y="178" class="axis" text-anchor="middle">€2.0m</text>
+<line x1="549.0" x2="549.0" y1="8" y2="162" class="grid"/>
+<text x="549.0" y="178" class="axis" text-anchor="middle">€4.0m</text>
+<text x="180" y="27.0" class="axis" text-anchor="end">Fees and expenses</text>
+<rect x="190" y="13" width="44.4" height="9" rx="2" style="fill:#2a78d6"/>
+<rect x="190" y="23" width="20.4" height="9" rx="2" style="fill:#eb6834"/>
+<text x="240.4" y="27.0" class="small">€0.50m / €0.23m</text>
+<text x="180" y="57.0" class="axis" text-anchor="end">Class A to E interest</text>
+<rect x="190" y="43" width="336.4" height="9" rx="2" style="fill:#2a78d6"/>
+<rect x="190" y="53" width="336.4" height="9" rx="2" style="fill:#eb6834"/>
+<text x="532.4" y="57.0" class="small">€3.75m / €3.75m</text>
+<text x="180" y="87.0" class="axis" text-anchor="end">Class F interest</text>
+<rect x="190" y="73" width="17.6" height="9" rx="2" style="fill:#2a78d6"/>
+<rect x="190" y="83" width="0.5" height="9" rx="2" style="fill:#eb6834"/>
+<text x="213.6" y="87.0" class="small">€0.20m / €0.00m</text>
+<text x="180" y="117.0" class="axis" text-anchor="end">Class A paid down</text>
+<rect x="190" y="103" width="0.5" height="9" rx="2" style="fill:#2a78d6"/>
+<rect x="190" y="113" width="463.0" height="9" rx="2" style="fill:#eb6834"/>
+<text x="659.0" y="117.0" class="small">€0.00m / €5.16m</text>
+<text x="180" y="147.0" class="axis" text-anchor="end">Subordinated Notes</text>
+<rect x="190" y="133" width="80.1" height="9" rx="2" style="fill:#2a78d6"/>
+<rect x="190" y="143" width="0.5" height="9" rx="2" style="fill:#eb6834"/>
+<text x="276.1" y="147.0" class="small">€0.89m / €0.00m</text>
+</svg>
+</svg>
