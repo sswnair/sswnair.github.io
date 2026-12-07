@@ -3,8 +3,9 @@ name: Live data
 # Every weekday evening (UTC), rerun the code projects that have daily public
 # data and put their latest results on the site: the euro curve project with
 # that day's ECB curves and iShares holdings, the UCITS monitor with the two
-# funds' latest holdings and NAVs, and the private credit project with that
-# day's FRED rates and spreads. "Run workflow" on the Actions tab runs it by
+# funds' latest holdings and NAVs, the private credit project with that
+# day's FRED rates and spreads, and the portfolio backtest with the latest
+# stock prices. "Run workflow" on the Actions tab runs it by
 # hand.
 
 on:
@@ -63,6 +64,16 @@ jobs:
           private-credit run --cache data/cache --out "$RUNNER_TEMP/live/private-credit-valuation"
           python scripts/make_figures.py --run "$RUNNER_TEMP/live/private-credit-valuation" --out "$RUNNER_TEMP/live/private-credit-valuation/figures"
 
+      - name: Portfolio construction backtest
+        id: backtest
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/sswnair/portfolio-backtest.git "$RUNNER_TEMP/portfolio-backtest"
+          cd "$RUNNER_TEMP/portfolio-backtest"
+          pip install --quiet -e .
+          portfolio-backtest run --live --out "$RUNNER_TEMP/live/portfolio-backtest"
+          python scripts/make_figures.py --run "$RUNNER_TEMP/live/portfolio-backtest" --out "$RUNNER_TEMP/live/portfolio-backtest/figures"
+
       - name: Update the site
         run: python live/refresh.py "$RUNNER_TEMP/live"
 
@@ -79,7 +90,7 @@ jobs:
           git push || (git pull --rebase && git push)
 
       - name: Say which project didn't update
-        if: steps.euro_curve.outcome == 'failure' || steps.ucits.outcome == 'failure' || steps.private_credit.outcome == 'failure'
+        if: steps.euro_curve.outcome == 'failure' || steps.ucits.outcome == 'failure' || steps.private_credit.outcome == 'failure' || steps.backtest.outcome == 'failure'
         run: |
-          echo "::error::Not updated today: euro curve ${{ steps.euro_curve.outcome }}, UCITS monitor ${{ steps.ucits.outcome }}, private credit ${{ steps.private_credit.outcome }}. The site keeps the last good run."
+          echo "::error::Not updated today: euro curve ${{ steps.euro_curve.outcome }}, UCITS monitor ${{ steps.ucits.outcome }}, private credit ${{ steps.private_credit.outcome }}, backtest ${{ steps.backtest.outcome }}. The site keeps the last good run."
           exit 1

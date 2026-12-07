@@ -55,49 +55,52 @@
             <p class="case-eyebrow">Python project · Portfolio management</p>
             <h1>Portfolio Construction Backtest</h1>
             <p class="case-summary">Builds a portfolio of the 20 largest US stocks of 2009 four ways: equal weight, minimum variance, maximum Sharpe and risk parity. Each is rebalanced monthly after trading costs, measured against the S&amp;P 500 on data it was not built on, and regressed on the Fama-French factors.</p>
-            <p class="case-context"><span>110 tests</span><span>Monthly, January 2010 to August 2026</span></p>
+            <p class="case-context"><span>116 tests</span><!-- live:pbt-asof --><span>Monthly from January 2010 to September 2026, tracked daily since September 30, 2026</span><!-- /live:pbt-asof --></p>
           </div>
           <aside class="decision-card" aria-label="The question">
             <span>The question</span>
             <p>Can an optimizer beat equal weighting when it can only use the data it had at the time?</p>
           </aside>
         </div>
-        <div class="case-metrics">
+        <div class="case-metrics"><!-- live:pbt-metrics -->
     <div class="case-metric">
-      <strong>0.91</strong>
+      <strong>−0.4%</strong>
+      <span>Equal weight, live</span>
+      <em>Since September 30, 2026</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>+0.1%</strong>
+      <span>Maximum Sharpe, live</span>
+      <em>To December 4, 2026</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>−4.4%</strong>
+      <span>S&amp;P 500, live</span>
+      <em>Total return, same days</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>0.90</strong>
       <span>Sharpe, equal weight</span>
-      <em>Level with the S&amp;P 500</em>
+      <em>Backtest to September 2026, S&amp;P 500 0.91</em>
     </div>
-
-    <div class="case-metric">
-      <strong>0.86</strong>
-      <span>Sharpe, maximum Sharpe</span>
-      <em>Lowest of the four</em>
-    </div>
-
-    <div class="case-metric">
-      <strong>1.45</strong>
-      <span>Sharpe it expected</span>
-      <em>Maximum Sharpe, average forecast</em>
-    </div>
-
-    <div class="case-metric">
-      <strong>0.04</strong>
-      <span>Rank correlation</span>
-      <em>Past returns against the next 12 months</em>
-    </div>
-  </div>
+  <!-- /live:pbt-metrics --></div>
       </div>
     </section>
 
     <div class="case-body">
       <div class="container case-layout">
         <article class="case-main">
-          <section class="verdict-box">
+          <section class="verdict-box"><!-- live:pbt-verdict -->
             <span class="verdict-label caution">Equal weight beat maximum Sharpe</span>
-            <h2>What the sample run shows</h2>
-            <p>Over the 200 months from January 2010 to August 2026, out of sample and after costs, equal weight returned 14.5% a year with a Sharpe ratio of 0.91, level with the S&amp;P 500. Maximum Sharpe, the only strategy that relies on forecasts of returns, had the lowest Sharpe ratio at 0.86. It trailed equal weight by 1.8 points a year and traded more than four times as much. Minimum variance and risk parity, which use only the covariance matrix, came in at 0.90 and 0.92.</p><p>No strategy has a significant alpha once the five Fama-French factors and momentum are taken into account. The factors explain 83% to 91% of each strategy&#x27;s monthly variation, so the differences come from beta and factor tilts. Equal weight leans to value, and minimum variance to profitable, conservatively investing companies.</p><p>Maximum Sharpe falls short because of its inputs. At each rebalance it expected a Sharpe ratio of 1.45 on average, and it earned 0.86. A stock&#x27;s past 36-month mean return ranked its next 12 months with an average rank correlation of 0.04, and most of those means could not be told apart from zero. The optimizer puts the most weight where the estimates are most wrong.</p>
-          </section>
+            <h2>What the latest data shows</h2>
+            <p>Over the 201 months from January 2010 to September 2026, out of sample and after costs, equal weight returned 14.4% a year with a Sharpe ratio of 0.90, against 14.3% and 0.91 for the S&amp;P 500. Maximum Sharpe, the only strategy that relies on forecasts of returns, returned 12.3% with a Sharpe ratio of 0.83. At each rebalance it expected a Sharpe ratio of 1.46 on average, and past returns ranked the next 12 months with a rank correlation of 0.04.</p><p>Since the close on September 30, 2026 the four portfolios have kept running on new prices. To December 4, 2026: Minimum variance +4.7%, risk parity +2.5%, maximum Sharpe +0.1%, equal weight −0.4%, against −4.4% for the S&amp;P 500.</p>
+          <!-- /live:pbt-verdict --></section>
 
           <section>
             <p class="section-kicker">Work completed</p>
@@ -108,19 +111,24 @@
           <section>
             <p class="section-kicker">Output</p>
             <h2>The report</h2>
-            <p>Each run writes one self-contained HTML report, with a CSV file for every table in it. These two charts come from the sample report.</p>
-            <div class="gallery">
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-backtest-growth.svg?v=20261027-1" data-lightbox-alt="Growth of $1 for the four strategies and the S&amp;P 500">
-      <img src="../assets/code/portfolio-backtest-growth.svg?v=20261027-1" alt="Growth of $1 for the four strategies and the S&amp;P 500" loading="lazy">
-      <span>01 &nbsp; Growth of $1 for the four strategies and the S&amp;P 500. View full size</span>
+            <p>Each run writes one self-contained HTML report, with a CSV file for every table in it. These charts come from the latest run, redrawn every weekday evening with that day's prices.</p>
+            <div class="gallery"><!-- live:pbt-gallery -->
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-backtest-live.svg?v=20261204" data-lightbox-alt="Return of the four portfolios and the S&amp;P 500 since September 30, 2026">
+      <img src="../assets/code/portfolio-backtest-live.svg?v=20261204" alt="Return of the four portfolios and the S&amp;P 500 since September 30, 2026" loading="lazy">
+      <span>01 &nbsp; Return of the four portfolios and the S&amp;P 500 since September 30, 2026. View full size</span>
     </button>
 
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-backtest-hindsight.svg?v=20261027-1" data-lightbox-alt="Sharpe ratios in hindsight against out of sample">
-      <img src="../assets/code/portfolio-backtest-hindsight.svg?v=20261027-1" alt="Sharpe ratios in hindsight against out of sample" loading="lazy">
-      <span>02 &nbsp; Sharpe ratios in hindsight against out of sample. View full size</span>
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-backtest-growth.svg?v=20261204" data-lightbox-alt="Growth of $1, January 2010 to September 2026, after costs">
+      <img src="../assets/code/portfolio-backtest-growth.svg?v=20261204" alt="Growth of $1, January 2010 to September 2026, after costs" loading="lazy">
+      <span>02 &nbsp; Growth of $1, January 2010 to September 2026, after costs. View full size</span>
     </button>
-  </div>
-            <a class="report-link" href="reports/portfolio-backtest.html" target="_blank" rel="noopener">Open the sample report</a>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-backtest-hindsight.svg?v=20261204" data-lightbox-alt="Sharpe ratios out of sample against the same rules with hindsight">
+      <img src="../assets/code/portfolio-backtest-hindsight.svg?v=20261204" alt="Sharpe ratios out of sample against the same rules with hindsight" loading="lazy">
+      <span>03 &nbsp; Sharpe ratios out of sample against the same rules with hindsight. View full size</span>
+    </button>
+  <!-- /live:pbt-gallery --></div>
+            <a class="report-link" href="reports/portfolio-backtest.html" target="_blank" rel="noopener">Open the latest report</a>
           </section>
 
           <section>
@@ -145,9 +153,10 @@
           <div class="sidebar-inner">
             <div class="side-card"><h3>Code</h3><ul class="source-list">
     <li><a href="https://github.com/sswnair/portfolio-backtest" target="_blank" rel="noopener noreferrer">github.com/sswnair/portfolio-backtest</a></li>
-    <li><a href="reports/portfolio-backtest.html" target="_blank" rel="noopener">Sample report</a></li>
+    <!-- live:pbt-report --><li><a href="reports/portfolio-backtest.html" target="_blank" rel="noopener">Report to December 4, 2026</a></li><!-- /live:pbt-report -->
   </ul></div>
             <div class="side-card"><h3>Run it</h3><pre class="run-block">portfolio-backtest run --sample
+portfolio-backtest run --live
 portfolio-backtest run --sample --no-shrink
 portfolio-backtest run --sample --cost-bp 25</pre></div>
             <div class="side-card"><h3>Data</h3><ul class="source-list">
@@ -167,7 +176,7 @@ portfolio-backtest run --sample --cost-bp 25</pre></div>
           <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
         </div>
         <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
-          <img src="../assets/code/portfolio-backtest-growth.svg?v=20261027-1" alt="" data-lightbox-image>
+          <!-- live:pbt-lightbox --><img src="../assets/code/portfolio-backtest-live.svg?v=20261204" alt="" data-lightbox-image><!-- /live:pbt-lightbox -->
         </div>
       </div>
     </div>

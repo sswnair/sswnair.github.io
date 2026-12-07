@@ -468,7 +468,112 @@ def private_credit(out: pathlib.Path) -> dict[str, dict[str, str]]:
     }
 
 
-PROJECTS = {"euro-curve-risk": euro_curve, "ucits-limit-monitor": ucits, "private-credit-valuation": private_credit}
+# ---------------------------------------------------------------------------
+# Portfolio construction backtest
+# ---------------------------------------------------------------------------
+
+PBT_LABELS = {"equal_weight": "Equal weight", "min_variance": "Minimum variance", "max_sharpe": "Maximum Sharpe", "risk_parity": "Risk parity", "S&P 500": "S&P 500"}
+
+
+def signed_pct(value: float) -> str:
+    return minus(f"{value * 100:+.1f}%")
+
+
+def month_year(iso: str) -> str:
+    d = dt.date.fromisoformat(iso)
+    return f"{d:%B %Y}"
+
+
+def portfolio_backtest(out: pathlib.Path) -> dict[str, dict[str, str]]:
+    """The blocks for the backtest page and its card, and the files to copy."""
+    s = json.loads((out / "summary.json").read_text())
+    lv = s.get("live")
+    if not lv or not s["months"]:
+        raise ValueError("the run has no live tracking")
+    report = out / "report.html"
+    figures = {name: out / "figures" / f"{name}.svg" for name in ("live", "growth", "hindsight")}
+    missing = [str(p) for p in (report, *figures.values()) if not p.exists()]
+    if missing:
+        raise ValueError(f"the run is missing {', '.join(missing)}")
+
+    summary, live_returns = s["summary"], lv["returns"]
+    ew, ms, sp = summary["equal_weight"], summary["max_sharpe"], summary["S&P 500"]
+    start, end = lv["start"], lv["end"]
+    version = end.replace("-", "")
+    first, last = month_year(s["first_month"]), month_year(s["last_month"])
+    since = {PBT_LABELS[k]: v for k, v in live_returns.items()}
+    leader = max((k for k in since if k != "S&P 500"), key=lambda k: since[k])
+
+    metrics = (
+        metric(signed_pct(since["Equal weight"]), "Equal weight, live", f"Since {day(start)}")
+        + "\n"
+        + metric(signed_pct(since["Maximum Sharpe"]), "Maximum Sharpe, live", f"To {day(end)}")
+        + "\n"
+        + metric(signed_pct(since["S&P 500"]), "S&P 500, live", "Total return, same days")
+        + "\n"
+        + metric(f"{ew['sharpe']:.2f}", "Sharpe, equal weight", f"Backtest to {last}, S&P 500 {sp['sharpe']:.2f}")
+        + "  "
+    )
+    verdict_label = "Equal weight beat maximum Sharpe" if ew["cagr"] > ms["cagr"] else "Maximum Sharpe beat equal weight"
+    p1 = (
+        f"Over the {s['months']} months from {first} to {last}, out of sample and after costs, equal weight returned "
+        f"{ew['cagr'] * 100:.1f}% a year with a Sharpe ratio of {ew['sharpe']:.2f}, against {sp['cagr'] * 100:.1f}% and "
+        f"{sp['sharpe']:.2f} for the S&P 500. Maximum Sharpe, the only strategy that relies on forecasts of returns, returned "
+        f"{ms['cagr'] * 100:.1f}% with a Sharpe ratio of {ms['sharpe']:.2f}. At each rebalance it expected a Sharpe ratio of {s['expected_sharpe']:.2f} "
+        f"on average, and past returns ranked the next 12 months with a rank correlation of {s['rank_correlation']:.2f}."
+    )
+    order = sorted((k for k in since if k != "S&P 500"), key=lambda k: -since[k])
+    listed = ", ".join(f"{k if k == order[0] else k[0].lower() + k[1:]} {signed_pct(since[k])}" for k in order)
+    p2 = (
+        f"Since the close on {day(start)} the four portfolios have kept running on new prices. To {day(end)}: {listed}, "
+        f"against {signed_pct(since['S&P 500'])} for the S&P 500."
+    )
+    verdict = (
+        f'\n            <span class="verdict-label caution">{esc(verdict_label)}</span>\n'
+        "            <h2>What the latest data shows</h2>\n"
+        f"            <p>{esc(p1)}</p><p>{esc(p2)}</p>\n          "
+    )
+    src = {name: f"../assets/code/portfolio-backtest-{name}.svg?v={version}" for name in figures}
+    gallery = (
+        gallery_button(1, src["live"], f"Return of the four portfolios and the S&P 500 since {day(start)}")
+        + gallery_button(2, src["growth"], f"Growth of $1, {first} to {last}, after costs")
+        + gallery_button(3, src["hindsight"], "Sharpe ratios out of sample against the same rules with hindsight")
+        + "  "
+    )
+    pill = f'<span class="verdict-pill caution">{esc(verdict_label)}</span>'
+    card = (
+        "\n              "
+        + card_metric(f"{ew['sharpe']:.2f}", "Sharpe, equal weight")
+        + "\n              "
+        + card_metric(f"{ms['sharpe']:.2f}", "Sharpe, maximum Sharpe")
+        + "\n              "
+        + card_metric(signed_pct(since[leader]), f"{leader} since {dt.date.fromisoformat(start):%b} {dt.date.fromisoformat(start).day}")
+        + "\n            "
+    )
+    return {
+        "page": {
+            "pbt-asof": f"<span>Monthly from {first} to {last}, tracked daily since {day(start)}</span>",
+            "pbt-metrics": metrics,
+            "pbt-verdict": verdict,
+            "pbt-gallery": gallery,
+            "pbt-lightbox": f'<img src="{src["live"]}" alt="" data-lightbox-image>',
+            "pbt-report": f'<li><a href="reports/portfolio-backtest.html" target="_blank" rel="noopener">Report to {day(end)}</a></li>',
+        },
+        "index": {"pbt-card-pill": pill, "pbt-card-metrics": card},
+        "copy": {
+            report: ROOT / "code" / "reports" / "portfolio-backtest.html",
+            **{p: ROOT / "assets" / "code" / f"portfolio-backtest-{name}.svg" for name, p in figures.items()},
+        },
+        "summary": s,
+    }
+
+
+PROJECTS = {
+    "euro-curve-risk": euro_curve,
+    "ucits-limit-monitor": ucits,
+    "private-credit-valuation": private_credit,
+    "portfolio-backtest": portfolio_backtest,
+}
 
 
 def refresh(outdir: pathlib.Path, root: pathlib.Path = ROOT) -> list[str]:

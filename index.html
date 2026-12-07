@@ -591,16 +591,16 @@
           <article class="code-card" data-reveal>
             <div class="project-topline">
               <span class="project-category">Portfolio management</span>
-              <span class="verdict-pill caution">Equal weight beat maximum Sharpe</span>
+              <!-- live:pbt-card-pill --><span class="verdict-pill caution">Equal weight beat maximum Sharpe</span><!-- /live:pbt-card-pill -->
             </div>
             <h3><a href="code/portfolio-backtest.html">Portfolio Construction Backtest</a></h3>
-            <p class="project-context"><span>110 tests</span></p>
-            <p class="project-short">Weights the 20 largest US stocks of 2009 four ways, rebalances monthly after costs, and tests each against the S&amp;P 500 and the Fama-French factors on data it was not built on.</p>
-            <div class="card-metrics" role="group" aria-label="Backtest results">
-              <div class="card-metric"><strong>0.91</strong><span>Sharpe, equal weight</span></div>
-              <div class="card-metric"><strong>0.86</strong><span>Sharpe, maximum Sharpe</span></div>
-              <div class="card-metric"><strong>0.04</strong><span>Forecast rank correlation</span></div>
-            </div>
+            <p class="project-context"><span>116 tests</span></p>
+            <p class="project-short">Weights the 20 largest US stocks of 2009 four ways, rebalances monthly after costs, and tests each against the S&amp;P 500 and the Fama-French factors on data it was not built on. The four portfolios are now tracked daily on new prices.</p>
+            <div class="card-metrics" role="group" aria-label="Latest backtest results"><!-- live:pbt-card-metrics -->
+              <div class="card-metric"><strong>0.90</strong><span>Sharpe, equal weight</span></div>
+              <div class="card-metric"><strong>0.83</strong><span>Sharpe, maximum Sharpe</span></div>
+              <div class="card-metric"><strong>+4.7%</strong><span>Minimum variance since Sep 30</span></div>
+            <!-- /live:pbt-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/portfolio-backtest" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
           </article>
           <article class="code-card" data-reveal>
