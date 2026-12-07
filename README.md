@@ -16,4 +16,8 @@ Project metadata and case pages are maintained as static site files.
 - Corporate Finance and Financial Analysis
 - Portfolio Management, Risk and Sustainable Investing
 
+## Live data
+
+Two of the code projects update themselves. Every weekday evening, `.github/workflows/live.yml` reruns the euro curve and UCITS projects with that day's public data, the ECB's curves and iShares' holdings and NAVs, and `live/refresh.py` puts the new reports, figures and headline numbers on their pages. If a source doesn't answer, the page keeps its last good run.
+
 View the live portfolio at [sswnair.github.io](https://sswnair.github.io/).

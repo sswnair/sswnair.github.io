@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="808" height="354" viewBox="0 0 808 354" role="img" aria-label="Change in market value under the six Basel rate shocks, in euros, Dec 3, 2026">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.title { font-size: 15px; font-weight: 600; fill: #0b0b0b; }
+.legend-text { font-size: 13px; fill: #52514e; }
+.chart text { font-size: 12px; }
+.chart .axis { fill: #52514e; }
+.chart .value { fill: #0b0b0b; }
+.chart .grid { stroke: #ecebe7; stroke-width: 1; }
+.chart .base { stroke: #c9c5b9; stroke-width: 1; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="38" class="title">Change in market value under the six Basel rate shocks, in euros, Dec 3, 2026</text>
+<rect x="24.0" y="57" width="12" height="12" rx="3" fill="#eb6834"/>
+<text x="42.0" y="67" class="legend-text">Loss</text>
+<rect x="93.6" y="57" width="12" height="12" rx="3" fill="#2a78d6"/>
+<text x="111.6" y="67" class="legend-text">Gain</text>
+<line x1="167.2" x2="167.2" y1="56" y2="70" stroke="#0b0b0b" stroke-width="2"/>
+<text x="177.2" y="67" class="legend-text">Key-rate estimate</text>
+<svg x="24" y="76" width="760" height="258" viewBox="0 0 760 258" class="chart" overflow="visible">
+<line x1="200.0" x2="200.0" y1="4" y2="232" class="grid"/>
+<text x="200.0" y="250" class="axis" text-anchor="middle">−40m</text>
+<line x1="302.0" x2="302.0" y1="4" y2="232" class="grid"/>
+<text x="302.0" y="250" class="axis" text-anchor="middle">−20m</text>
+<line x1="404.0" x2="404.0" y1="4" y2="232" class="grid"/>
+<text x="404.0" y="250" class="axis" text-anchor="middle">0m</text>
+<line x1="506.0" x2="506.0" y1="4" y2="232" class="grid"/>
+<text x="506.0" y="250" class="axis" text-anchor="middle">20m</text>
+<line x1="608.0" x2="608.0" y1="4" y2="232" class="grid"/>
+<text x="608.0" y="250" class="axis" text-anchor="middle">40m</text>
+<text x="128" y="27.0" class="value" text-anchor="end">Parallel up</text>
+<rect x="222.6" y="13.0" width="181.4" height="20" rx="2" fill="#eb6834"/>
+<line x1="195.5" x2="195.5" y1="9.0" y2="37.0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="754" y="27.0" class="value" text-anchor="end">−35.57m</text>
+<text x="128" y="65.0" class="value" text-anchor="end">Parallel down</text>
+<rect x="404.0" y="51.0" width="244.4" height="20" rx="2" fill="#2a78d6"/>
+<line x1="612.5" x2="612.5" y1="47.0" y2="75.0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="754" y="65.0" class="value" text-anchor="end">+47.94m</text>
+<text x="128" y="103.0" class="value" text-anchor="end">Steepener</text>
+<rect x="306.7" y="89.0" width="97.3" height="20" rx="2" fill="#eb6834"/>
+<line x1="293.7" x2="293.7" y1="85.0" y2="113.0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="754" y="103.0" class="value" text-anchor="end">−19.08m</text>
+<text x="128" y="141.0" class="value" text-anchor="end">Flattener</text>
+<rect x="404.0" y="127.0" width="64.9" height="20" rx="2" fill="#2a78d6"/>
+<line x1="459.8" x2="459.8" y1="123.0" y2="151.0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="754" y="141.0" class="value" text-anchor="end">+12.72m</text>
+<text x="128" y="179.0" class="value" text-anchor="end">Short rates up</text>
+<rect x="357.8" y="165.0" width="46.2" height="20" rx="2" fill="#eb6834"/>
+<line x1="355.5" x2="355.5" y1="161.0" y2="189.0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="754" y="179.0" class="value" text-anchor="end">−9.06m</text>
+<text x="128" y="217.0" class="value" text-anchor="end">Short rates down</text>
+<rect x="404.0" y="203.0" width="48.2" height="20" rx="2" fill="#2a78d6"/>
+<line x1="452.5" x2="452.5" y1="199.0" y2="227.0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="754" y="217.0" class="value" text-anchor="end">+9.45m</text>
+<line x1="404.0" x2="404.0" y1="2" y2="234" class="base"/>
+</svg></svg>

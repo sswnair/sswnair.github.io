@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I built a Python tool that rebuilds the ECB&#x27;s euro government yield curve, prices a bond portfolio off it, and measures DV01, key-rate risk and the six Basel rate shocks.">
+  <meta name="description" content="I built a Python tool that prices a real German government bond fund off the ECB&#x27;s euro area yield curve, checks every bond against the fund&#x27;s own price, and measures DV01, key-rate risk and the six Basel rate shocks.">
   <meta name="theme-color" content="#0b1f33">
   <meta property="og:title" content="Euro Curve and Rate Risk | Sanjay Nair, CFA">
-  <meta property="og:description" content="I built a Python tool that rebuilds the ECB&#x27;s euro government yield curve, prices a bond portfolio off it, and measures DV01, key-rate risk and the six Basel rate shocks.">
+  <meta property="og:description" content="I built a Python tool that prices a real German government bond fund off the ECB&#x27;s euro area yield curve, checks every bond against the fund&#x27;s own price, and measures DV01, key-rate risk and the six Basel rate shocks.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sswnair.github.io/code/euro-curve-risk.html">
   <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Euro Curve and Rate Risk | Sanjay Nair, CFA">
-  <meta name="twitter:description" content="I built a Python tool that rebuilds the ECB&#x27;s euro government yield curve, prices a bond portfolio off it, and measures DV01, key-rate risk and the six Basel rate shocks.">
+  <meta name="twitter:description" content="I built a Python tool that prices a real German government bond fund off the ECB&#x27;s euro area yield curve, checks every bond against the fund&#x27;s own price, and measures DV01, key-rate risk and the six Basel rate shocks.">
   <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
   <title>Euro Curve and Rate Risk | Sanjay Nair, CFA</title>
   <link rel="canonical" href="https://sswnair.github.io/code/euro-curve-risk.html">
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
   <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Euro Curve and Rate Risk", "description": "I built a Python tool that rebuilds the ECB's euro government yield curve, prices a bond portfolio off it, and measures DV01, key-rate risk and the six Basel rate shocks.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/euro-curve-risk", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/euro-curve-risk.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Euro Curve and Rate Risk", "description": "I built a Python tool that prices a real German government bond fund off the ECB's euro area yield curve, checks every bond against the fund's own price, and measures DV01, key-rate risk and the six Basel rate shocks.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/euro-curve-risk", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/euro-curve-risk.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -54,85 +54,93 @@
           <div>
             <p class="case-eyebrow">Python project · Fixed income and rate risk</p>
             <h1>Euro Curve and Rate Risk</h1>
-            <p class="case-summary">Rebuilds the euro area government yield curve from the six numbers the ECB publishes for it every business day, prices a bond portfolio off that curve, and measures its interest rate risk: DV01, key-rate DV01s and the six standard Basel rate shocks.</p>
-            <p class="case-context"><span>225 tests</span><span>Valuation date September 30, 2026</span></p>
+            <p class="case-summary">Prices the iShares Germany Govt Bond UCITS ETF, bond by bond, off the euro area AAA yield curve the ECB publishes every business day. Each price is checked against the one the fund publishes, and the tool measures the fund&#x27;s interest rate risk: DV01, key-rate DV01s and the six standard Basel rate shocks.</p>
+            <p class="case-context"><span>288 tests</span><!-- live:ecr-asof --><span>Holdings for December 3, 2026</span><!-- /live:ecr-asof --></p>
           </div>
           <aside class="decision-card" aria-label="The question">
             <span>The question</span>
-            <p>How much does this portfolio lose when rates move, and where on the curve does the risk sit?</p>
+            <p>How well does the ECB&#x27;s curve price a real Bund fund, and how much does the fund lose when rates move?</p>
           </aside>
         </div>
-        <div class="case-metrics">
+        <div class="case-metrics"><!-- live:ecr-metrics -->
     <div class="case-metric">
-      <strong>€238.98m</strong>
+      <strong>€255.78m</strong>
       <span>Market value</span>
-      <em>10 bonds, €250m nominal</em>
+      <em>66 German government bonds</em>
     </div>
 
+
     <div class="case-metric">
-      <strong>€203,163</strong>
+      <strong>€181,711</strong>
       <span>DV01</span>
       <em>Per basis point</em>
     </div>
 
-    <div class="case-metric">
-      <strong>8.50</strong>
-      <span>Duration</span>
-      <em>Years, on the zero curve</em>
-    </div>
 
     <div class="case-metric">
-      <strong>(16.4%)</strong>
+      <strong>−5.7 to +4.4bp</strong>
+      <span>Spread to the curve</span>
+      <em>Every bond, December 3, 2026</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>(13.9%)</strong>
       <span>Rates up 225bp</span>
       <em>Worst of the six shocks</em>
     </div>
-  </div>
+  <!-- /live:ecr-metrics --></div>
       </div>
     </section>
 
     <div class="case-body">
       <div class="container case-layout">
         <article class="case-main">
-          <section class="verdict-box">
-            <span class="verdict-label caution">A 225bp rise costs €39.17m</span>
-            <h2>What the sample run shows</h2>
-            <p>Ten made-up euro government bonds, maturing between 2027 and 2056, priced off a made-up year of daily curves in the ECB&#x27;s format. On September 30, 2026 the portfolio is worth €238.98m, yields 2.90% on average and has a DV01 of €203,163.</p><p>A 225bp fall in rates gains €15.36m more than the same rise loses. That&#x27;s convexity, and the first-order estimate from the key-rate DV01s, which comes out the same size both ways, misses it. The steepener loses money even though it cuts short rates, because it only cuts them out to about three years, and over 90% of the portfolio&#x27;s DV01 sits at five years and beyond.</p>
-          </section>
+          <section class="verdict-box"><!-- live:ecr-verdict -->
+            <span class="verdict-label caution">The curve prices all 66 bonds within 6bp</span>
+            <h2>What the latest data shows</h2>
+            <p>The fund&#x27;s holdings for December 3, 2026, as iShares published them: 66 German government bonds, €280.78m nominal, worth €255.78m. Priced off the ECB&#x27;s AAA curve for the same day, the bonds come to €15,767 less than at the fund&#x27;s own prices. Bond by bond, the spreads to the curve run from −5.7bp to +4.4bp. In seven of the eight green twin pairs, the green bond trades richer than its conventional twin.</p><p>The accrued interest inside iShares&#x27; market values matches the model to within 0.007 per 100 on every bond, including 11 new issues with a long first coupon still to come, and the fund&#x27;s published durations match to 0.004 years on average. With the spreads held fixed, a 225bp rise in rates costs €35.57m, 13.9% of the fund, while the same fall gains €47.94m.</p>
+          <!-- /live:ecr-verdict --></section>
 
           <section>
             <p class="section-kicker">Work completed</p>
             <h2>From the curve to the risk</h2>
-            <div class="two-col-lists"><div><h3>The curve</h3><ul class="clean-list"><li>Zero, forward and par rates from the Svensson parameters</li><li>A check against the ECB&#x27;s published zero rates</li><li>A fresh fit to those rates on a grid of taus</li><li>Gaps in the history and one-day moves over 15bp</li></ul></div><div><h3>The bonds and the risk</h3><ul class="clean-list"><li>Actual/actual (ICMA) accrued interest and yields</li><li>Macaulay and modified duration, convexity</li><li>DV01 for a parallel move in the zero curve</li><li>Key-rate DV01s at nine tenors</li><li>The six Basel shocks, every bond repriced in full</li><li>A key-rate estimate next to each result</li></ul></div></div>
+            <div class="two-col-lists"><div><h3>The curve and the data</h3><ul class="clean-list"><li>Zero, forward and par rates from the Svensson parameters</li><li>A check against the ECB&#x27;s published zero rates</li><li>A fresh fit to those rates on a grid of taus</li><li>Gaps in the history and one-day moves over 15bp</li><li>The fund&#x27;s holdings file read as published, with long first coupons and green twins</li></ul></div><div><h3>The bonds and the risk</h3><ul class="clean-list"><li>Actual/actual (ICMA) accrued interest and yields</li><li>Each bond&#x27;s spread to the curve</li><li>Accrued interest and durations checked against the fund&#x27;s</li><li>DV01 and key-rate DV01s at nine tenors, spreads held fixed</li><li>The six Basel shocks, every bond repriced in full</li><li>A key-rate estimate next to each result</li></ul></div></div>
           </section>
 
           <section>
             <p class="section-kicker">Output</p>
             <h2>The report</h2>
-            <p>Each run writes one self-contained HTML page and CSV files of the bonds, key rates, shocks and curve. The sample report below is the real output, charts and tooltips included.</p>
-            <div class="gallery">
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-report.png?v=20261020-1" data-lightbox-alt="Zero and forward rates on the valuation date">
-      <img src="../assets/code/euro-curve-risk-report.png?v=20261020-1" alt="Zero and forward rates on the valuation date" loading="lazy">
-      <span>01 &nbsp; Zero and forward rates on the valuation date. View full size</span>
+            <p>Each run writes one self-contained HTML page and CSV files of the bonds, the comparison with the market, the key rates, the shocks and the curve. The site reruns it every weekday evening with that day's curve and holdings, so the report linked below and the figures on this page are the latest run, charts and tooltips included.</p>
+            <div class="gallery"><!-- live:ecr-gallery -->
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-spreads.svg?v=20261203" data-lightbox-alt="Spread of each bond to the ECB&#x27;s AAA curve, by years to maturity">
+      <img src="../assets/code/euro-curve-risk-spreads.svg?v=20261203" alt="Spread of each bond to the ECB&#x27;s AAA curve, by years to maturity" loading="lazy">
+      <span>01 &nbsp; Spread of each bond to the ECB&#x27;s AAA curve, by years to maturity. View full size</span>
     </button>
 
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-shocks.png?v=20261020-1" data-lightbox-alt="The six rate shocks, full revaluation against the key-rate estimate">
-      <img src="../assets/code/euro-curve-risk-shocks.png?v=20261020-1" alt="The six rate shocks, full revaluation against the key-rate estimate" loading="lazy">
-      <span>02 &nbsp; The six rate shocks, full revaluation against the key-rate estimate. View full size</span>
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-curve.svg?v=20261203" data-lightbox-alt="The AAA zero curve on December 3, 2026 and a year earlier">
+      <img src="../assets/code/euro-curve-risk-curve.svg?v=20261203" alt="The AAA zero curve on December 3, 2026 and a year earlier" loading="lazy">
+      <span>02 &nbsp; The AAA zero curve on December 3, 2026 and a year earlier. View full size</span>
     </button>
-  </div>
-            <a class="report-link" href="reports/euro-curve-risk.html" target="_blank" rel="noopener">Open the sample report</a>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-shocks.svg?v=20261203" data-lightbox-alt="The six rate shocks, full revaluation against the key-rate estimate">
+      <img src="../assets/code/euro-curve-risk-shocks.svg?v=20261203" alt="The six rate shocks, full revaluation against the key-rate estimate" loading="lazy">
+      <span>03 &nbsp; The six rate shocks, full revaluation against the key-rate estimate. View full size</span>
+    </button>
+  <!-- /live:ecr-gallery --></div>
+            <a class="report-link" href="reports/euro-curve-risk.html" target="_blank" rel="noopener">Open the latest report</a>
           </section>
 
           <section>
             <p class="section-kicker">Code</p>
             <h2>How the code is organized</h2>
-            <dl class="module-list"><div><dt>ecb.py</dt><dd>Downloads the ECB&#x27;s curve data and reads its CSV format</dd></div><div><dt>svensson.py</dt><dd>Zero and forward rates, discount factors and par yields; fitting the curve</dd></div><div><dt>curve.py</dt><dd>One day&#x27;s curve, and shifted copies of it for bumps and shocks</dd></div><div><dt>bonds.py</dt><dd>Coupon dates, accrued interest, prices, yields, duration and convexity</dd></div><div><dt>risk.py</dt><dd>DV01 and key-rate DV01s</dd></div><div><dt>scenarios.py</dt><dd>The six rate shocks, full revaluation and the key-rate estimate</dd></div><div><dt>portfolio.py</dt><dd>The analysis for one valuation date</dd></div><div><dt>checks.py</dt><dd>The curve against the published rates, the refit, gaps and big moves</dd></div></dl>
+            <dl class="module-list"><div><dt>ecb.py</dt><dd>Downloads the ECB&#x27;s curve data and reads its CSV format</dd></div><div><dt>ishares.py</dt><dd>Downloads and reads the fund&#x27;s holdings file, with the first coupon rules for German bonds</dd></div><div><dt>svensson.py</dt><dd>Zero and forward rates, discount factors and par yields; fitting the curve</dd></div><div><dt>curve.py</dt><dd>One day&#x27;s curve, and shifted copies of it for bumps and shocks</dd></div><div><dt>bonds.py</dt><dd>Coupon dates, odd first coupons, accrued interest, prices, yields, duration and convexity</dd></div><div><dt>market.py</dt><dd>Each bond&#x27;s spread to the curve, and its duration against semi-annual rates</dd></div><div><dt>risk.py</dt><dd>DV01 and key-rate DV01s</dd></div><div><dt>scenarios.py</dt><dd>The six rate shocks, full revaluation and the key-rate estimate</dd></div><div><dt>portfolio.py</dt><dd>The analysis for one valuation date</dd></div><div><dt>checks.py</dt><dd>The curve against the published rates, the refit, gaps, big moves and the holdings file</dd></div></dl>
           </section>
 
           <section>
             <p class="section-kicker">Limits</p>
             <h2>What it leaves out</h2>
-            <ul class="clean-list"><li>Every bond is priced off one curve with no spread, so a bond that trades rich or cheap to the curve gets a model price.</li><li>Prices are for settlement on the curve date rather than two business days later.</li><li>Annual coupons only, with no odd first or last periods.</li><li>Shocked rates have no floor, and the shocks are instantaneous, with no carry or roll-down.</li></ul>
+            <ul class="clean-list"><li>Each bond has one spread, held fixed when rates move, so the shocks carry no spread risk.</li><li>Prices are for settlement on the valuation date rather than two business days later.</li><li>Annual coupons only, with no odd last periods and no ex-coupon period.</li><li>Shocked rates have no floor, and the shocks are instantaneous, with no carry or roll-down.</li></ul>
           </section>
 
           <section class="case-actions">
@@ -145,13 +153,15 @@
           <div class="sidebar-inner">
             <div class="side-card"><h3>Code</h3><ul class="source-list">
     <li><a href="https://github.com/sswnair/euro-curve-risk" target="_blank" rel="noopener noreferrer">github.com/sswnair/euro-curve-risk</a></li>
-    <li><a href="reports/euro-curve-risk.html" target="_blank" rel="noopener">Sample report</a></li>
+    <!-- live:ecr-report --><li><a href="reports/euro-curve-risk.html" target="_blank" rel="noopener">Report for December 3, 2026</a></li><!-- /live:ecr-report -->
   </ul></div>
             <div class="side-card"><h3>Run it</h3><pre class="run-block">eurocurve run --sample
-eurocurve download --start 2025-09-30 --end 2026-09-30 --out ecb-curve.csv
-eurocurve run --sample --curve ecb-curve.csv</pre></div>
+eurocurve download
+eurocurve run --data data/latest</pre></div>
             <div class="side-card"><h3>Rules and data</h3><ul class="source-list">
     <li><a href="https://data.ecb.europa.eu/methodology/yield-curves" target="_blank" rel="noopener noreferrer">ECB euro area yield curves</a></li>
+    <li><a href="https://www.ishares.com/ch/professionals/en/products/251744/ishares-germany-government-bond-ucits-etf" target="_blank" rel="noopener noreferrer">iShares Germany Govt Bond UCITS ETF</a></li>
+    <li><a href="https://www.deutsche-finanzagentur.de/bundeswertpapiere/bundeswertpapierarten/gruene-bundeswertpapiere/zwillingskonzept" target="_blank" rel="noopener noreferrer">Germany&#x27;s green twin bonds</a></li>
     <li><a href="https://www.bis.org/bcbs/publ/d368.htm" target="_blank" rel="noopener noreferrer">Basel IRRBB standards (BCBS 368)</a></li>
     <li><a href="https://www.bis.org/bcbs/publ/d578.htm" target="_blank" rel="noopener noreferrer">Recalibrated IRRBB shocks, July 2024</a></li>
   </ul></div>
@@ -167,7 +177,7 @@ eurocurve run --sample --curve ecb-curve.csv</pre></div>
           <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
         </div>
         <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
-          <img src="../assets/code/euro-curve-risk-report.png?v=20261020-1" alt="" data-lightbox-image>
+          <!-- live:ecr-lightbox --><img src="../assets/code/euro-curve-risk-spreads.svg?v=20261203" alt="" data-lightbox-image><!-- /live:ecr-lightbox -->
         </div>
       </div>
     </div>

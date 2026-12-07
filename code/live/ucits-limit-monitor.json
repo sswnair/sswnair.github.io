@@ -1,0 +1,165 @@
+{
+  "CNDX": {
+    "fund": "CNDX",
+    "limits": {
+      "as_of": "2026-12-04",
+      "regime": "index_tracker",
+      "regime_label": "Index-tracking UCITS",
+      "status": "ok",
+      "counts": {
+        "ok": 100,
+        "warning": 0,
+        "breach": 0
+      },
+      "issuers": 100,
+      "largest_issuer": "APPLE",
+      "largest_weight": 0.0866,
+      "issues": [],
+      "top_issuers": [
+        {
+          "issuer": "APPLE",
+          "weight": 0.0866,
+          "limit": 0.2,
+          "status": "ok"
+        },
+        {
+          "issuer": "NVIDIA",
+          "weight": 0.0574,
+          "limit": 0.2,
+          "status": "ok"
+        },
+        {
+          "issuer": "MICROSOFT",
+          "weight": 0.057300000000000004,
+          "limit": 0.2,
+          "status": "ok"
+        },
+        {
+          "issuer": "ALPHABET INC",
+          "weight": 0.0554,
+          "limit": 0.2,
+          "status": "ok"
+        },
+        {
+          "issuer": "AMAZON COM INC",
+          "weight": 0.0471,
+          "limit": 0.2,
+          "status": "ok"
+        }
+      ],
+      "single_issuer_limit": 0.2,
+      "exceptional_limit": null
+    },
+    "var": {
+      "as_of": "2026-12-04",
+      "approach": "relative",
+      "method": "historical",
+      "var_1d": 0.047576783124205324,
+      "var_horizon": 0.21276984243297586,
+      "alt_var_horizon": 0.15427471364755937,
+      "reference_name": "NASDAQ 100 Index",
+      "reference_var_horizon": 0.2128905938129176,
+      "limit_value": 0.9994328007744303,
+      "limit_status": "ok",
+      "exceptions": 7,
+      "observations": 250,
+      "expected": 2.500000000000002,
+      "zone": "yellow",
+      "notify": true,
+      "kupiec_p": 0.019049230890526528,
+      "independence_p": 0.5245105151246927,
+      "exception_dates": [
+        "2026-06-05",
+        "2026-06-23",
+        "2026-10-16",
+        "2026-10-22",
+        "2026-10-30",
+        "2026-11-05",
+        "2026-11-20"
+      ]
+    },
+    "status": "breach",
+    "title": "iShares NASDAQ 100 UCITS ETF"
+  },
+  "IUIT": {
+    "fund": "IUIT",
+    "limits": {
+      "as_of": "2026-12-04",
+      "regime": "index_tracker_exceptional",
+      "regime_label": "Index-tracking UCITS, 35% exception",
+      "status": "ok",
+      "counts": {
+        "ok": 76,
+        "warning": 0,
+        "breach": 0
+      },
+      "issuers": 76,
+      "largest_issuer": "APPLE",
+      "largest_weight": 0.22920000000000001,
+      "issues": [],
+      "top_issuers": [
+        {
+          "issuer": "APPLE",
+          "weight": 0.22920000000000001,
+          "limit": 0.35,
+          "status": "ok"
+        },
+        {
+          "issuer": "NVIDIA",
+          "weight": 0.1548,
+          "limit": 0.2,
+          "status": "ok"
+        },
+        {
+          "issuer": "MICROSOFT",
+          "weight": 0.1547,
+          "limit": 0.2,
+          "status": "ok"
+        },
+        {
+          "issuer": "BROADCOM INC",
+          "weight": 0.0699,
+          "limit": 0.2,
+          "status": "ok"
+        },
+        {
+          "issuer": "MICRON TECHNOLOGY",
+          "weight": 0.038,
+          "limit": 0.2,
+          "status": "ok"
+        }
+      ],
+      "single_issuer_limit": 0.2,
+      "exceptional_limit": 0.35
+    },
+    "var": {
+      "as_of": "2026-12-04",
+      "approach": "relative",
+      "method": "historical",
+      "var_1d": 0.05869617374375424,
+      "var_horizon": 0.26249726902034565,
+      "alt_var_horizon": 0.18892673034891933,
+      "reference_name": "S&P 500 Capped 35/20 Information Technology Index",
+      "reference_var_horizon": 0.2625233943563199,
+      "limit_value": 0.999900483779595,
+      "limit_status": "ok",
+      "exceptions": 6,
+      "observations": 250,
+      "expected": 2.500000000000002,
+      "zone": "yellow",
+      "notify": true,
+      "kupiec_p": 0.059353618972289114,
+      "independence_p": 0.5861946499866145,
+      "exception_dates": [
+        "2026-06-05",
+        "2026-06-23",
+        "2026-10-22",
+        "2026-10-30",
+        "2026-11-05",
+        "2026-11-20"
+      ]
+    },
+    "status": "breach",
+    "title": "iShares S&P 500 Information Technology Sector UCITS ETF"
+  }
+}

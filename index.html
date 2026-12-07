@@ -546,16 +546,16 @@
           <article class="code-card" data-reveal>
             <div class="project-topline">
               <span class="project-category">Fund compliance</span>
-              <span class="verdict-pill caution">The sample fund breaches three limits</span>
+              <!-- live:ucits-card-pill --><span class="verdict-pill caution">Apple is 22.9% of the technology fund</span><!-- /live:ucits-card-pill -->
             </div>
             <h3><a href="code/ucits-limit-monitor.html">UCITS Limit Monitor</a></h3>
-            <p class="project-context"><span>153 tests</span></p>
-            <p class="project-short">Checks a fund's holdings against the UCITS diversification limits, measures global exposure with VaR and backtests the VaR model, the kind of check a depositary runs every morning.</p>
-            <div class="card-metrics" role="group" aria-label="Sample fund results">
-              <div class="card-metric"><strong>41.9%</strong><span>5/10/40 total, cap 40%</span></div>
-              <div class="card-metric"><strong>20.5%</strong><span>One bank, all exposures</span></div>
+            <p class="project-context"><span>181 tests</span></p>
+            <p class="project-short">Checks two real iShares UCITS ETFs against the diversification limits every business day, measures global exposure with VaR on the fund's NAV and backtests the VaR model, the kind of check a depositary runs every morning.</p>
+            <div class="card-metrics" role="group" aria-label="Latest fund results"><!-- live:ucits-card-metrics -->
+              <div class="card-metric"><strong>8.66%</strong><span>Largest issuer, CNDX, limit 20%</span></div>
+              <div class="card-metric"><strong>22.92%</strong><span>Largest issuer, IUIT, limit 35%</span></div>
               <div class="card-metric"><strong>7</strong><span>VaR exceptions in 250 days</span></div>
-            </div>
+            <!-- /live:ucits-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/ucits-limit-monitor" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
           </article>
           <article class="code-card" data-reveal>
@@ -591,16 +591,16 @@
           <article class="code-card" data-reveal>
             <div class="project-topline">
               <span class="project-category">Fixed income</span>
-              <span class="verdict-pill caution">A 225bp rise costs the portfolio 16.4%</span>
+              <!-- live:ecr-card-pill --><span class="verdict-pill caution">A 225bp rise costs the fund 13.9%</span><!-- /live:ecr-card-pill -->
             </div>
             <h3><a href="code/euro-curve-risk.html">Euro Curve and Rate Risk</a></h3>
-            <p class="project-context"><span>225 tests</span></p>
-            <p class="project-short">Rebuilds the euro government yield curve from the six numbers the ECB publishes each day, prices a bond portfolio off it, and measures DV01, key-rate risk and the six Basel rate shocks.</p>
-            <div class="card-metrics" role="group" aria-label="Sample portfolio results">
-              <div class="card-metric"><strong>€203k</strong><span>DV01 per basis point</span></div>
-              <div class="card-metric"><strong>8.50</strong><span>Duration, zero curve</span></div>
-              <div class="card-metric"><strong>(€39.2m)</strong><span>Rates up 225bp</span></div>
-            </div>
+            <p class="project-context"><span>288 tests</span></p>
+            <p class="project-short">Prices a real German government bond fund off the ECB&#x27;s euro area yield curve, checks every bond against the fund&#x27;s own price, and measures DV01, key-rate risk and the six Basel rate shocks.</p>
+            <div class="card-metrics" role="group" aria-label="Latest fund results"><!-- live:ecr-card-metrics -->
+              <div class="card-metric"><strong>€182k</strong><span>DV01 per basis point</span></div>
+              <div class="card-metric"><strong>7.10</strong><span>Duration, zero curve</span></div>
+              <div class="card-metric"><strong>(€35.6m)</strong><span>Rates up 225bp</span></div>
+            <!-- /live:ecr-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/euro-curve-risk" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
           </article>
           <article class="code-card" data-reveal>

@@ -1,0 +1,417 @@
+"""Put the latest runs of the code projects on the site.
+
+The workflow in .github/workflows/live.yml runs the projects every weekday
+and then this script:
+
+    python live/refresh.py OUTDIR
+
+OUTDIR holds one folder per project with that run's outputs. For each
+project whose outputs are complete, the script copies the report and the
+figures into the site, keeps the run's summary in code/live/, and rewrites
+the parts of the pages marked
+
+    <!-- live:NAME -->...<!-- /live:NAME -->
+
+A project whose outputs are missing or don't look right is left as it was,
+so the site keeps showing its last good run.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import math
+import pathlib
+import re
+import shutil
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+WORDS = ("none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+
+
+# ---------------------------------------------------------------------------
+# Formatting
+# ---------------------------------------------------------------------------
+
+
+def day(iso: str) -> str:
+    """'2026-12-03' is 'December 3, 2026'."""
+    d = dt.date.fromisoformat(iso[:10])
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def esc(text) -> str:
+    return html.escape(str(text), quote=True)
+
+
+def minus(text: str) -> str:
+    return text.replace("-", "−")
+
+
+def words(n: int) -> str:
+    return WORDS[n] if 0 <= n < len(WORDS) else str(n)
+
+
+def eur_m(value: float) -> str:
+    return f"€{abs(value) / 1e6:,.2f}m"
+
+
+def pct(value: float, digits: int = 2) -> str:
+    return f"{value * 100:.{digits}f}%"
+
+
+def bp(value: float) -> str:
+    return minus(f"{value:+.1f}bp")
+
+
+def issuer(name: str) -> str:
+    """Issuer keys are upper case. Show them the way people write them."""
+    special = {"NVIDIA": "NVIDIA", "AMAZON COM INC": "Amazon", "ALPHABET INC": "Alphabet", "META PLATFORMS": "Meta Platforms"}
+    if name in special:
+        return special[name]
+    parts = [w if len(w) <= 3 and w not in {"INC", "CORP"} else w.capitalize() for w in name.split()]
+    return " ".join(p for p in parts if p not in {"INC", "CORP", "CORPORATION", "PLC", "LTD"}).strip() or name
+
+
+# ---------------------------------------------------------------------------
+# Page blocks
+# ---------------------------------------------------------------------------
+
+
+def replace_block(page: str, name: str, content: str) -> str:
+    """Swap what sits between <!-- live:name --> and <!-- /live:name -->."""
+    pattern = re.compile(rf"(<!-- live:{re.escape(name)} -->)(.*?)(<!-- /live:{re.escape(name)} -->)", re.S)
+    if len(pattern.findall(page)) != 1:
+        raise ValueError(f"the page needs exactly one live:{name} block")
+    return pattern.sub(lambda m: m.group(1) + content + m.group(3), page)
+
+
+def metric(value: str, label: str, note: str) -> str:
+    return (
+        '\n    <div class="case-metric">\n'
+        f"      <strong>{esc(value)}</strong>\n      <span>{esc(label)}</span>\n      <em>{esc(note)}</em>\n"
+        "    </div>\n"
+    )
+
+
+def card_metric(value: str, label: str) -> str:
+    return f'<div class="card-metric"><strong>{esc(value)}</strong><span>{esc(label)}</span></div>'
+
+
+def gallery_button(n: int, src: str, alt: str) -> str:
+    return (
+        f'\n    <button class="gallery-button" type="button" data-lightbox-src="{src}" data-lightbox-alt="{esc(alt)}">\n'
+        f'      <img src="{src}" alt="{esc(alt)}" loading="lazy">\n'
+        f"      <span>{n:02d} &nbsp; {esc(alt)}. View full size</span>\n"
+        "    </button>\n"
+    )
+
+
+# ---------------------------------------------------------------------------
+# Euro curve and rate risk
+# ---------------------------------------------------------------------------
+
+
+def euro_curve(out: pathlib.Path) -> dict[str, dict[str, str]]:
+    """The blocks for the euro curve page and its card, and the files to copy."""
+    s = json.loads((out / "summary.json").read_text())
+    m = s["market"]
+    if not s["bonds"] or not m:
+        raise ValueError("the run has no priced bonds")
+    reports = sorted(out.glob("rate_risk_*.html"))
+    figures = {name: out / "figures" / f"{name}.svg" for name in ("spreads", "curve", "shocks")}
+    missing = [str(p) for p in (*figures.values(),) if not p.exists()]
+    if len(reports) != 1 or missing:
+        raise ValueError(f"the run is missing its report or figures: {missing or 'report'}")
+
+    n, held, valued = s["bonds"], s["holdings_date"], s["valuation_date"]
+    version = held.replace("-", "")
+    scenarios = {x["name"]: x for x in s["scenarios"]}
+    up, down, worst = scenarios["parallel up"], scenarios["parallel down"], scenarios[s["worst"]]
+    size = s["shock_sizes_bp"]["parallel"]
+    lo, hi = m["spread_min_bp"], m["spread_max_bp"]
+    widest = max(abs(lo), abs(hi))
+    checks = {c["name"]: c for c in s["checks"]}
+    gap = m["curve_market_value"] - m["quoted_market_value"]
+    worst_label = f"Rates up {size:g}bp" if s["worst"] == "parallel up" else worst["label"]
+
+    metrics = (
+        metric(eur_m(s["market_value"]), "Market value", f"{n} German government bonds")
+        + "\n"
+        + metric(f"€{s['dv01']:,.0f}", "DV01", "Per basis point")
+        + "\n"
+        + metric(minus(f"{lo:.1f}") + " to " + minus(f"{hi:+.1f}") + "bp", "Spread to the curve", f"Every bond, {day(held)}")
+        + "\n"
+        + metric(f"({abs(worst['pnl_pct']) * 100:.1f}%)", worst_label, "Worst of the six shocks")
+        + "  "
+    )
+
+    label = f"The curve prices all {n} bonds within {math.ceil(widest)}bp" if widest <= 10 else f"Spreads to the curve reach {widest:.0f}bp"
+    curve_day = "the same day" if valued == held else f"{day(valued)}, the latest it had published"
+    p1 = (
+        f"The fund's holdings for {day(held)}, as iShares published them: {n} German government bonds, "
+        f"{eur_m(s['nominal'])} nominal, worth {eur_m(s['market_value'])}. Priced off the ECB's AAA curve for {curve_day}, "
+        f"the bonds come to €{abs(gap):,.0f} {'less' if gap < 0 else 'more'} than at the fund's own prices. "
+        f"Bond by bond, the spreads to the curve run from {bp(lo)} to {bp(hi)}."
+    )
+    pairs, richer = m["twin_pairs"], m["twins_green_richer"]
+    if pairs:
+        if richer == 0:
+            p1 += f" In none of the {words(pairs)} green twin pairs does the green bond trade richer than its conventional twin."
+        elif richer == pairs:
+            p1 += f" In all {words(pairs)} green twin pairs, the green bond trades richer than its conventional twin."
+        else:
+            p1 += f" In {words(richer)} of the {words(pairs)} green twin pairs, the green bond trades richer than its conventional twin."
+    accrued_ok = checks.get("Accrued interest matches the holdings file", {}).get("status") == "ok"
+    duration_ok = checks.get("Durations match the holdings file", {}).get("status") == "ok"
+    long_first = m["long_first_coupons"]
+    if accrued_ok:
+        p2 = f"The accrued interest inside iShares' market values matches the model to within {m['accrued_gap_max']:.3f} per 100 on every bond"
+        p2 += f", including {long_first} new issues with a long first coupon still to come," if long_first else ","
+    else:
+        p2 = f"The accrued interest inside iShares' market values is up to {m['accrued_gap_max']:.3f} per 100 from the model's,"
+    if duration_ok:
+        p2 += f" and the fund's published durations match to {m['duration_gap_mean']:.3f} years on average."
+    else:
+        p2 += f" and the fund's published durations are {m['duration_gap_mean']:.3f} years from the model's on average."
+    p2 += (
+        f" With the spreads held fixed, a {size:g}bp rise in rates costs {eur_m(up['pnl'])}, "
+        f"{abs(up['pnl_pct']) * 100:.1f}% of the fund, while the same fall gains {eur_m(down['pnl'])}."
+    )
+    verdict = (
+        f'\n            <span class="verdict-label caution">{esc(label)}</span>\n'
+        "            <h2>What the latest data shows</h2>\n"
+        f"            <p>{esc(p1)}</p><p>{esc(p2)}</p>\n          "
+    )
+
+    src = {name: f"../assets/code/euro-curve-risk-{name}.svg?v={version}" for name in figures}
+    gallery = (
+        gallery_button(1, src["spreads"], "Spread of each bond to the ECB’s AAA curve, by years to maturity".replace("’", "'"))
+        + gallery_button(2, src["curve"], f"The AAA zero curve on {day(valued)} and a year earlier")
+        + gallery_button(3, src["shocks"], "The six rate shocks, full revaluation against the key-rate estimate")
+        + "  "
+    )
+    pill = f'<span class="verdict-pill caution">A {size:g}bp rise costs the fund {abs(up["pnl_pct"]) * 100:.1f}%</span>'
+    card = (
+        "\n              "
+        + card_metric(f"€{s['dv01'] / 1000:,.0f}k", "DV01 per basis point")
+        + "\n              "
+        + card_metric(f"{s['duration']:.2f}", "Duration, zero curve")
+        + "\n              "
+        + card_metric(f"(€{abs(up['pnl']) / 1e6:,.1f}m)", f"Rates up {size:g}bp")
+        + "\n            "
+    )
+    return {
+        "page": {
+            "ecr-asof": f"<span>Holdings for {day(held)}</span>",
+            "ecr-metrics": metrics,
+            "ecr-verdict": verdict,
+            "ecr-gallery": gallery,
+            "ecr-lightbox": f'<img src="{src["spreads"]}" alt="" data-lightbox-image>',
+            "ecr-report": f'<li><a href="reports/euro-curve-risk.html" target="_blank" rel="noopener">Report for {day(held)}</a></li>',
+        },
+        "index": {"ecr-card-pill": pill, "ecr-card-metrics": card},
+        "copy": {
+            reports[0]: ROOT / "code" / "reports" / "euro-curve-risk.html",
+            **{p: ROOT / "assets" / "code" / f"euro-curve-risk-{name}.svg" for name, p in figures.items()},
+        },
+        "summary": s,
+    }
+
+
+# ---------------------------------------------------------------------------
+# UCITS limit monitor
+# ---------------------------------------------------------------------------
+
+UCITS_FUNDS = ("CNDX", "IUIT")
+UCITS_SHORT = {"CNDX": "the NASDAQ 100 fund", "IUIT": "the technology fund"}
+
+
+def ucits(out: pathlib.Path) -> dict[str, dict[str, str]]:
+    """The blocks for the UCITS page and its card, and the files to copy."""
+    runs = {}
+    for ticker in UCITS_FUNDS:
+        summaries = sorted(out.glob(f"{ticker}_*_summary.json"))
+        reports = sorted(out.glob(f"{ticker}_*_report.html"))
+        if not summaries or not reports:
+            raise ValueError(f"no run for {ticker}")
+        s = json.loads(summaries[-1].read_text())
+        if "limits" not in s or "var" not in s:
+            raise ValueError(f"the {ticker} run has no {'limits' if 'limits' not in s else 'VaR'} results")
+        runs[ticker] = (s, reports[-1])
+    figures = {
+        "issuers": out / "figures" / "IUIT-issuers.svg",
+        "backtest": out / "figures" / "CNDX-backtest.svg",
+    }
+    missing = [str(p) for p in figures.values() if not p.exists()]
+    if missing:
+        raise ValueError(f"missing figures: {', '.join(missing)}")
+
+    c, i = runs["CNDX"][0], runs["IUIT"][0]
+    held = c["limits"]["as_of"]
+    navs = c["var"]["as_of"]
+    version = max(held, navs).replace("-", "")
+    c_top, i_top = c["limits"]["top_issuers"][0], i["limits"]["top_issuers"][0]
+    cv, iv = c["var"], i["var"]
+
+    def limit_note(top: dict, limits: dict) -> str:
+        if limits["exceptional_limit"] and top["limit"] == limits["exceptional_limit"]:
+            return f"{issuer(top['issuer'])}, allowed up to {top['limit'] * 100:g}%"
+        return f"{issuer(top['issuer'])}, limit {top['limit'] * 100:g}%"
+
+    metrics = (
+        metric(pct(c_top["weight"]), "Largest issuer, CNDX", limit_note(c_top, c["limits"]))
+        + "\n"
+        + metric(pct(i_top["weight"]), "Largest issuer, IUIT", limit_note(i_top, i["limits"]))
+        + "\n"
+        + metric(f"{cv['limit_value']:.2f}x", "Relative VaR, CNDX", "Limit 2.00x")
+        + "\n"
+        + metric(str(cv["exceptions"]), "VaR exceptions, CNDX", f"250 days, {cv['zone']} zone")
+        + "  "
+    )
+
+    breaches = [(t, s) for t, s in (("CNDX", c), ("IUIT", i)) if s["limits"]["status"] == "breach"]
+    if breaches:
+        label = f"{breaches[0][0]} breaches a diversification limit"
+        tone = "negative"
+    elif any(s["var"]["notify"] for s in (c, i)):
+        label = "Limits pass, but the VaR backtest needs reporting"
+        tone = "caution"
+    else:
+        label = "Both funds pass every check"
+        tone = "positive"
+
+    p1 = f"On {day(held)}, the iShares NASDAQ 100 UCITS ETF "
+    if c["limits"]["status"] == "ok":
+        p1 += (
+            f"passes every diversification limit. Its largest issuer is {issuer(c_top['issuer'])} at {pct(c_top['weight'])}, "
+            f"against {c_top['limit'] * 100:g}% for an index tracker."
+        )
+    else:
+        p1 += f"breaches {len([x for x in c['limits']['issues'] if x['status'] == 'breach'])} diversification limits."
+    top3 = i["limits"]["top_issuers"][:3]
+    listed = ", ".join(f"{pct(t['weight'])} in {issuer(t['issuer'])}" for t in top3[:-1]) + f" and {pct(top3[-1]['weight'])} in {issuer(top3[-1]['issuer'])}"
+    p1 += f" The S&P 500 Information Technology fund holds {listed}."
+    over_10 = sum(1 for t in i["limits"]["top_issuers"] if t["weight"] > 0.10)
+    base = i["limits"]["single_issuer_limit"]
+    if i_top["weight"] > base and i["limits"]["exceptional_limit"]:
+        p1 += (
+            f" {'All three are' if over_10 >= 3 else 'That is'} above the 10% a standard UCITS may hold in one issuer, and "
+            f"{issuer(i_top['issuer'])} is above the {base * 100:g}% limit for index trackers too. The fund passes because its index "
+            f"caps one company at {i['limits']['exceptional_limit'] * 100:g}%, which Article 53(2) allows."
+        )
+    elif i["limits"]["status"] == "ok":
+        p1 += f" Each is within the {base * 100:g}% limit for index trackers."
+
+    reported = [t for t, s in (("CNDX", c), ("IUIT", i)) if s["var"]["notify"]]
+    ratio_c, ratio_i = f"{cv['limit_value']:.2f}x", f"{iv['limit_value']:.2f}x"
+    ratios = f"so both funds come in at {ratio_c}" if ratio_c == ratio_i else f"so the funds come in at {ratio_c} and {ratio_i}"
+    p2 = (
+        "Global exposure uses the relative approach, against each fund's benchmark. A tracker's VaR is its index's VaR, "
+        f"{ratios}, inside the 2x limit. In the backtest over the 250 days to {day(navs)}, the NAV fell "
+        f"by more than that morning's one-day VaR on {cv['exceptions']} days for {UCITS_SHORT['CNDX']} and "
+        f"{iv['exceptions']} for {UCITS_SHORT['IUIT']}, against about 2.5 expected."
+    )
+    if len(reported) == 2:
+        p2 += " Above four, the results have to be reported and the model reviewed, for both funds."
+    elif reported:
+        p2 += f" Above four, the results have to be reported and the model reviewed, as they are for {UCITS_SHORT[reported[0]]}."
+    verdict = (
+        f'\n            <span class="verdict-label {tone}">{esc(label)}</span>\n'
+        "            <h2>What the latest data shows</h2>\n"
+        f"            <p>{esc(p1)}</p><p>{esc(p2)}</p>\n          "
+    )
+
+    src = {
+        "issuers": f"../assets/code/ucits-limit-monitor-issuers.svg?v={version}",
+        "backtest": f"../assets/code/ucits-limit-monitor-backtest.svg?v={version}",
+    }
+    gallery = (
+        gallery_button(1, src["issuers"], f"The technology fund's largest issuers against its limits, {day(held)}")
+        + gallery_button(2, src["backtest"], f"VaR backtest for the NASDAQ 100 fund, the 250 days to {day(navs)}")
+        + "  "
+    )
+    pill_tone = "positive" if tone == "positive" else "caution"
+    pill_text = f"{issuer(i_top['issuer'])} is {pct(i_top['weight'], 1)} of the technology fund"
+    pill = f'<span class="verdict-pill {pill_tone}">{esc(pill_text)}</span>'
+    card = (
+        "\n              "
+        + card_metric(pct(c_top["weight"]), f"Largest issuer, CNDX, limit {c_top['limit'] * 100:g}%")
+        + "\n              "
+        + card_metric(pct(i_top["weight"]), f"Largest issuer, IUIT, limit {i_top['limit'] * 100:g}%")
+        + "\n              "
+        + card_metric(str(cv["exceptions"]), "VaR exceptions in 250 days")
+        + "\n            "
+    )
+    return {
+        "page": {
+            "ucits-asof": f"<span>Holdings and NAVs for {day(held)}</span>" if held == navs else f"<span>Holdings for {day(held)}, NAVs to {day(navs)}</span>",
+            "ucits-metrics": metrics,
+            "ucits-verdict": verdict,
+            "ucits-gallery": gallery,
+            "ucits-lightbox": f'<img src="{src["issuers"]}" alt="" data-lightbox-image>',
+            "ucits-reports": (
+                '<li><a href="reports/ucits-limit-monitor.html" target="_blank" rel="noopener">Report: NASDAQ 100 fund</a></li>\n'
+                '    <li><a href="reports/ucits-limit-monitor-iuit.html" target="_blank" rel="noopener">Report: technology fund</a></li>'
+            ),
+        },
+        "index": {"ucits-card-pill": pill, "ucits-card-metrics": card},
+        "copy": {
+            runs["CNDX"][1]: ROOT / "code" / "reports" / "ucits-limit-monitor.html",
+            runs["IUIT"][1]: ROOT / "code" / "reports" / "ucits-limit-monitor-iuit.html",
+            figures["issuers"]: ROOT / "assets" / "code" / "ucits-limit-monitor-issuers.svg",
+            figures["backtest"]: ROOT / "assets" / "code" / "ucits-limit-monitor-backtest.svg",
+        },
+        "summary": {"CNDX": c, "IUIT": i},
+    }
+
+
+# ---------------------------------------------------------------------------
+# Putting it together
+# ---------------------------------------------------------------------------
+
+PROJECTS = {"euro-curve-risk": euro_curve, "ucits-limit-monitor": ucits}
+
+
+def refresh(outdir: pathlib.Path, root: pathlib.Path = ROOT) -> list[str]:
+    """Update every project with complete outputs in outdir. Returns the ones updated."""
+    done = []
+    index_path = root / "index.html"
+    for name, build in PROJECTS.items():
+        out = outdir / name
+        if not out.is_dir():
+            print(f"{name}: no outputs, left as it was")
+            continue
+        try:
+            update = build(out)
+            page_path = root / "code" / f"{name}.html"
+            page = page_path.read_text(encoding="utf-8")
+            for block, content in update["page"].items():
+                page = replace_block(page, block, content)
+            index = index_path.read_text(encoding="utf-8")
+            for block, content in update["index"].items():
+                index = replace_block(index, block, content)
+        except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+            print(f"{name}: left as it was, {exc}")
+            continue
+        for source, target in update["copy"].items():
+            target = root / target.relative_to(ROOT)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+        live = root / "code" / "live" / f"{name}.json"
+        live.parent.mkdir(parents=True, exist_ok=True)
+        live.write_text(json.dumps(update["summary"], indent=2) + "\n", encoding="utf-8")
+        (root / "code" / f"{name}.html").write_text(page, encoding="utf-8")
+        index_path.write_text(index, encoding="utf-8")
+        print(f"{name}: updated")
+        done.append(name)
+    return done
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print(__doc__)
+        raise SystemExit(1)
+    refresh(pathlib.Path(sys.argv[1]))

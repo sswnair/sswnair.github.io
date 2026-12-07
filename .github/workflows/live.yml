@@ -1,0 +1,73 @@
+name: Live data
+
+# Every weekday evening (UTC), rerun the code projects that have daily public
+# data and put their latest results on the site: the euro curve project with
+# that day's ECB curves and iShares holdings, and the UCITS monitor with the
+# two funds' latest holdings and NAVs. "Run workflow" on the Actions tab runs
+# it by hand.
+
+on:
+  schedule:
+    - cron: "23 18 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Euro curve and rate risk
+        id: euro_curve
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/sswnair/euro-curve-risk.git "$RUNNER_TEMP/euro-curve-risk"
+          cd "$RUNNER_TEMP/euro-curve-risk"
+          pip install --quiet -e .
+          eurocurve download --out data/latest
+          eurocurve run --data data/latest --out "$RUNNER_TEMP/live/euro-curve-risk"
+          python scripts/make_figures.py --data data/latest --out "$RUNNER_TEMP/live/euro-curve-risk/figures"
+
+      - name: UCITS limit monitor
+        id: ucits
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/sswnair/ucits-limit-monitor.git "$RUNNER_TEMP/ucits-limit-monitor"
+          cd "$RUNNER_TEMP/ucits-limit-monitor"
+          pip install --quiet -e .
+          ucits-monitor report --fund CNDX --out "$RUNNER_TEMP/live/ucits-limit-monitor"
+          ucits-monitor report --fund IUIT --out "$RUNNER_TEMP/live/ucits-limit-monitor"
+          python scripts/make_figures.py --live --out "$RUNNER_TEMP/live/ucits-limit-monitor/figures"
+
+      - name: Update the site
+        run: python live/refresh.py "$RUNNER_TEMP/live"
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add code assets/code index.html
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
+            exit 0
+          fi
+          git commit -m "Live data, $(date -u +%Y-%m-%d)"
+          git push || (git pull --rebase && git push)
+
+      - name: Say which project didn't update
+        if: steps.euro_curve.outcome == 'failure' || steps.ucits.outcome == 'failure'
+        run: |
+          echo "::error::Not updated today: euro curve ${{ steps.euro_curve.outcome }}, UCITS monitor ${{ steps.ucits.outcome }}. The site keeps the last good run."
+          exit 1

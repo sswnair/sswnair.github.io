@@ -1,0 +1,150 @@
+{
+  "fund": "iShares Germany Govt Bond UCITS ETF",
+  "curve": "ECB AAA euro area government bond curve",
+  "valuation_date": "2026-12-03",
+  "holdings_date": "2026-12-03",
+  "bonds": 66,
+  "nominal": 280784500.0,
+  "market_value": 255781255.84288597,
+  "other_value": 261167.4,
+  "yield": 0.032503802358004354,
+  "dv01": 181711.15420844604,
+  "duration": 7.104162250265218,
+  "zero_rates": {
+    "2y": 3.044147728262035,
+    "10y": 3.308939330679482,
+    "30y": 3.6313914137408623
+  },
+  "ten_year_change_bp": {
+    "1m": -3.766587573054503,
+    "1y": 48.217656481496675
+  },
+  "key_rate_dv01": {
+    "1Y": 3184.8311896657533,
+    "2Y": 6932.535474216632,
+    "3Y": 14402.990537924768,
+    "5Y": 20033.201479895462,
+    "7Y": 27015.939182613114,
+    "10Y": 30875.30137244405,
+    "15Y": 19705.071082657563,
+    "20Y": 33934.33150472309,
+    "30Y": 25626.91506923413
+  },
+  "scenarios": [
+    {
+      "name": "parallel up",
+      "label": "Parallel up",
+      "pnl": -35565728.369980216,
+      "pnl_pct": -0.1390474382213,
+      "estimate": -40885001.301009275
+    },
+    {
+      "name": "parallel down",
+      "label": "Parallel down",
+      "pnl": 47937920.08033532,
+      "pnl_pct": 0.1874176429479307,
+      "estimate": 40885001.301009275
+    },
+    {
+      "name": "steepener",
+      "label": "Steepener",
+      "pnl": -19084001.807887793,
+      "pnl_pct": -0.0746106345635044,
+      "estimate": -21638854.64617055
+    },
+    {
+      "name": "flattener",
+      "label": "Flattener",
+      "pnl": 12717870.82107154,
+      "pnl_pct": 0.04972166853728919,
+      "estimate": 10939914.253328262
+    },
+    {
+      "name": "short up",
+      "label": "Short rates up",
+      "pnl": -9058125.039929133,
+      "pnl_pct": -0.03541356073993592,
+      "estimate": -9507242.3021421
+    },
+    {
+      "name": "short down",
+      "label": "Short rates down",
+      "pnl": 9452760.229634976,
+      "pnl_pct": 0.03695642277806842,
+      "estimate": 9507242.3021421
+    }
+  ],
+  "worst": "parallel up",
+  "shock_sizes_bp": {
+    "parallel": 225.0,
+    "short": 350.0,
+    "long": 200.0
+  },
+  "checks": [
+    {
+      "name": "Curve matches the published zero rates",
+      "status": "ok",
+      "detail": "Matches to within 0.0001bp at all 12 maturities from 3 months to 30 years."
+    },
+    {
+      "name": "Refit to the published zero rates",
+      "status": "ok",
+      "detail": "Root mean squared error 0.186bp over 12 maturities, with tau1 1 and tau2 15 years against the published 0.958 and 15.050."
+    },
+    {
+      "name": "A curve for every TARGET business day",
+      "status": "ok",
+      "detail": "No gaps from Dec 3, 2025 to Dec 3, 2026."
+    },
+    {
+      "name": "One-day moves over 15bp",
+      "status": "warning",
+      "detail": "Check the source before relying on these: Apr 8, 2026, 2-year rate -21.8bp."
+    },
+    {
+      "name": "Prices and curve are for the same day",
+      "status": "ok",
+      "detail": "Both are for Dec 3, 2026."
+    },
+    {
+      "name": "Accrued interest matches the holdings file",
+      "status": "ok",
+      "detail": "Within 0.0071 per 100 for all 66 bonds, 11 of them with a long first coupon still to come. The largest gap is on DBR 5.63 01/28."
+    },
+    {
+      "name": "Durations match the holdings file",
+      "status": "ok",
+      "detail": "On average 0.004 years apart and never more than 0.014, on DBR 2.5 07/44, with both measured against zero rates compounded twice a year."
+    },
+    {
+      "name": "Every bond within 10bp of the curve",
+      "status": "ok",
+      "detail": "Spreads run from -5.7bp on DBR 0 08/50 (May 2021) to +4.4bp on BKO 2 12/27."
+    },
+    {
+      "name": "Key rates add up",
+      "status": "ok",
+      "detail": "Key-rate DV01s add up to EUR 181,711 against EUR 181,711 for a parallel move, a gap of less than 0.01%."
+    },
+    {
+      "name": "Yields reprice the bonds",
+      "status": "ok",
+      "detail": "The largest difference between a bond's curve price and its price from its yield is 5.38e-11 per 100."
+    }
+  ],
+  "market": {
+    "quoted_market_value": 255781015.39999998,
+    "curve_market_value": 255765248.8457596,
+    "price_gap_rms": 0.20006169510504251,
+    "spread_min_bp": -5.667523083696676,
+    "spread_min_bond": "DBR 0 08/50 (May 2021)",
+    "spread_max_bp": 4.388691148404169,
+    "spread_max_bond": "BKO 2 12/27",
+    "accrued_gap_max": 0.007096694983433238,
+    "duration_gap_mean": 0.0044402824992591065,
+    "duration_gap_max": 0.01422566334589348,
+    "long_first_coupons": 11,
+    "twin_pairs": 8,
+    "twins_green_richer": 7
+  }
+}
