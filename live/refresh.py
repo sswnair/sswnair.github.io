@@ -372,7 +372,103 @@ def ucits(out: pathlib.Path) -> dict[str, dict[str, str]]:
 # Putting it together
 # ---------------------------------------------------------------------------
 
-PROJECTS = {"euro-curve-risk": euro_curve, "ucits-limit-monitor": ucits}
+# ---------------------------------------------------------------------------
+# Private credit valuation
+# ---------------------------------------------------------------------------
+
+
+def usd_m(value: float) -> str:
+    """-181251354.5 is '($181.3m)', 17384437.9 is '$17.4m'."""
+    text = f"${abs(value) / 1e6:,.1f}m"
+    return f"({text})" if value < 0 else text
+
+
+def private_credit(out: pathlib.Path) -> dict[str, dict[str, str]]:
+    """The blocks for the private credit page and its card, and the files to copy."""
+    s = json.loads((out / "summary.json").read_text())
+    if not s["loans"] or not s["quarters"]:
+        raise ValueError("the run has no loans or no backtest")
+    report = out / "report.html"
+    figures = {name: out / "figures" / f"{name}.svg" for name in ("live", "quarters")}
+    missing = [str(p) for p in (report, *figures.values()) if not p.exists()]
+    if missing:
+        raise ValueError(f"the run is missing {', '.join(missing)}")
+
+    held, priced = s["schedule_date"], s["market_date"]
+    version = priced.replace("-", "")
+    n, quarters, beta = s["loans"], s["quarters"], s["beta"]
+    change, share = s["change_usd"], s["change_per_share"]
+    gap = s["market_price"] - s["reported_price"]
+    side = "below" if gap < 0 else "above"
+
+    metrics = (
+        metric(f"{s['reported_price']:.2f}", "Reported mark", f"{n} loans, {day(held)}")
+        + "\n"
+        + metric(f"{s['market_price']:.2f}", "At public spreads", day(priced))
+        + "\n"
+        + metric(usd_m(change), "Against the reported marks", f"${abs(share):.2f} a BXSL share")
+        + "\n"
+        + metric(f"{beta:.0%}", "Spread moves in BXSL's marks", f"Fitted over {words(quarters)} quarters")
+        + "  "
+    )
+    label = f"Public spreads put the loans {abs(gap):.2f} points {side} BXSL's marks"
+    spread_move = "takes off" if s["spread_usd"] < 0 else "adds"
+    carry_move = "adds" if s["carry_usd"] >= 0 else "takes off"
+    p1 = (
+        f"BXSL reported its {n} performing first lien loans at {s['reported_price']:.2f}% of par on {day(held)}. "
+        f"Re-marked to {day(priced)}, with each discount margin moving one for one with the ICE BofA single-B spread, "
+        f"they would be at {s['market_price']:.2f}: ${abs(change) / 1e6:,.1f}m {'less' if change < 0 else 'more'}, "
+        f"or ${abs(share):.2f} a BXSL share. The spread move {spread_move} ${abs(s['spread_usd']) / 1e6:,.1f}m "
+        f"and pull to par {carry_move} ${abs(s['carry_usd']) / 1e6:,.1f}m."
+    )
+    p2 = (
+        f"BXSL's own marks have not moved that way. Over {words(quarters)} quarters they passed on {beta:.0%} "
+        f"of the spread's moves: re-marking with the full move missed BXSL's next marks by {s['error_full']:.2f} "
+        f"points a loan, while assuming no change missed by {s['error_flat']:.2f}. The median loan's mark did not "
+        f"change in {words(s['median_unchanged'])} of the {words(quarters)} quarters, and loan-specific markdowns "
+        f"came to ${abs(s['loan_specific_usd']) / 1e6:,.0f}m."
+    )
+    kind = "caution" if abs(gap) >= 1 else "neutral"
+    verdict = (
+        f'\n            <span class="verdict-label {kind}">{esc(label)}</span>\n'
+        "            <h2>What the latest data shows</h2>\n"
+        f"            <p>{esc(p1)}</p><p>{esc(p2)}</p>\n          "
+    )
+    src = {name: f"../assets/code/private-credit-valuation-{name}.svg?v={version}" for name in figures}
+    gallery = (
+        gallery_button(1, src["live"], f"BXSL's performing first lien loans since {day(held)}, at public spreads and as BXSL has marked")
+        + gallery_button(2, src["quarters"], "Each quarter's change in BXSL's marks against the change at public spreads")
+        + "  "
+    )
+    pill = f'<span class="verdict-pill {kind}">Public spreads put the loans ${abs(change) / 1e6:,.0f}m {side} BXSL&#x27;s marks</span>'
+    card = (
+        "\n              "
+        + card_metric(f"{s['market_price']:.2f}", f"At public spreads, reported {s['reported_price']:.2f}")
+        + "\n              "
+        + card_metric(usd_m(change), "Against BXSL's marks")
+        + "\n              "
+        + card_metric(f"{beta:.0%}", "Spread moves in BXSL's marks")
+        + "\n            "
+    )
+    return {
+        "page": {
+            "pcv-asof": f"<span>Loans as of {day(held)}, market to {day(priced)}</span>",
+            "pcv-metrics": metrics,
+            "pcv-verdict": verdict,
+            "pcv-gallery": gallery,
+            "pcv-lightbox": f'<img src="{src["live"]}" alt="" data-lightbox-image>',
+            "pcv-report": f'<li><a href="reports/private-credit-valuation.html" target="_blank" rel="noopener">Report for {day(priced)}</a></li>',
+        },
+        "index": {"pcv-card-pill": pill, "pcv-card-metrics": card},
+        "copy": {
+            report: ROOT / "code" / "reports" / "private-credit-valuation.html",
+            **{p: ROOT / "assets" / "code" / f"private-credit-valuation-{name}.svg" for name, p in figures.items()},
+        },
+        "summary": s,
+    }
+
+
+PROJECTS = {"euro-curve-risk": euro_curve, "ucits-limit-monitor": ucits, "private-credit-valuation": private_credit}
 
 
 def refresh(outdir: pathlib.Path, root: pathlib.Path = ROOT) -> list[str]:

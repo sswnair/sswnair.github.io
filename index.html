@@ -606,16 +606,16 @@
           <article class="code-card" data-reveal>
             <div class="project-topline">
               <span class="project-category">Private credit</span>
-              <span class="verdict-pill neutral">Interest was more than the whole return</span>
+              <!-- live:pcv-card-pill --><span class="verdict-pill caution">Public spreads put the loans $181m below BXSL&#x27;s marks</span><!-- /live:pcv-card-pill -->
             </div>
             <h3><a href="code/private-credit-valuation.html">Private Credit Valuation</a></h3>
-            <p class="project-context"><span>64 tests</span></p>
-            <p class="project-short">Values a book of private credit loans at every quarter end by the yield method, on real SOFR, Treasury and high yield spread data, and explains every change in value.</p>
-            <div class="card-metrics" role="group" aria-label="Loan book results">
-              <div class="card-metric"><strong>$255.0m</strong><span>Fair value, 94.6% of par</span></div>
-              <div class="card-metric"><strong>8.0%</strong><span>IRR since the first loan</span></div>
-              <div class="card-metric"><strong>1 of 11</strong><span>Loans on non-accrual</span></div>
-            </div>
+            <p class="project-context"><span>57 tests</span></p>
+            <p class="project-short">Values the first lien loans of a real BDC, Blackstone Secured Lending Fund, from its SEC filings: each loan calibrated to the fund's own mark, re-marked every business day with SOFR, Treasury and high yield spread data, and checked against the next quarter's marks.</p>
+            <div class="card-metrics" role="group" aria-label="Latest loan results"><!-- live:pcv-card-metrics -->
+              <div class="card-metric"><strong>96.10</strong><span>At public spreads, reported 97.70</span></div>
+              <div class="card-metric"><strong>($181.3m)</strong><span>Against BXSL&#x27;s marks</span></div>
+              <div class="card-metric"><strong>0%</strong><span>Spread moves in BXSL&#x27;s marks</span></div>
+            <!-- /live:pcv-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/private-credit-valuation" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
           </article>
           <article class="code-card" data-reveal>

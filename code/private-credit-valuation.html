@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I built a Python model that values a book of private credit loans at every quarter end by the yield method, on real SOFR, Treasury and high yield spread data, and explains every change in value.">
+  <meta name="description" content="I built a Python model that values the first lien loans of a real BDC, Blackstone Secured Lending Fund, by the yield method: each loan calibrated to the fund's own mark from its SEC filings, then re-marked every business day with SOFR, Treasury and high yield spread data.">
   <meta name="theme-color" content="#0b1f33">
   <meta property="og:title" content="Private Credit Valuation | Sanjay Nair, CFA">
-  <meta property="og:description" content="I built a Python model that values a book of private credit loans at every quarter end by the yield method, on real SOFR, Treasury and high yield spread data, and explains every change in value.">
+  <meta property="og:description" content="I built a Python model that values the first lien loans of a real BDC, Blackstone Secured Lending Fund, by the yield method: each loan calibrated to the fund's own mark from its SEC filings, then re-marked every business day with SOFR, Treasury and high yield spread data.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sswnair.github.io/code/private-credit-valuation.html">
   <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Private Credit Valuation | Sanjay Nair, CFA">
-  <meta name="twitter:description" content="I built a Python model that values a book of private credit loans at every quarter end by the yield method, on real SOFR, Treasury and high yield spread data, and explains every change in value.">
+  <meta name="twitter:description" content="I built a Python model that values the first lien loans of a real BDC, Blackstone Secured Lending Fund, by the yield method: each loan calibrated to the fund's own mark from its SEC filings, then re-marked every business day with SOFR, Treasury and high yield spread data.">
   <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
   <title>Private Credit Valuation | Sanjay Nair, CFA</title>
   <link rel="canonical" href="https://sswnair.github.io/code/private-credit-valuation.html">
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
   <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Private Credit Valuation", "description": "I built a Python model that values a book of private credit loans at every quarter end by the yield method, on real SOFR, Treasury and high yield spread data, and explains every change in value.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/private-credit-valuation", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/private-credit-valuation.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Private Credit Valuation", "description": "I built a Python model that values the first lien loans of a real BDC, Blackstone Secured Lending Fund, by the yield method: each loan calibrated to the fund's own mark from its SEC filings, then re-marked every business day with SOFR, Treasury and high yield spread data.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/private-credit-valuation", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/private-credit-valuation.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -54,85 +54,88 @@
           <div>
             <p class="case-eyebrow">Python project · Private credit</p>
             <h1>Private Credit Valuation</h1>
-            <p class="case-summary">Values a book of 12 private credit loans at every quarter end by the yield method, the way a valuation firm marks a direct lending fund, and explains every change in value. The loans are made up. SOFR, US Treasury yields and the ICE BofA high yield spreads are real.</p>
-            <p class="case-context"><span>64 tests</span><span>11 quarter ends to September 30, 2026</span></p>
+            <p class="case-summary">Takes the first lien loans of Blackstone Secured Lending Fund (BXSL), a business development company, from the schedules of investments in its SEC filings, and values them by the yield method. Each loan's discount margin is calibrated to BXSL's own mark, then moved every business day with the Treasury curve, SOFR and the ICE BofA single-B spread, and checked against the marks BXSL reported a quarter later.</p>
+            <p class="case-context"><span>57 tests</span><!-- live:pcv-asof --><span>Loans as of September 30, 2026, market to December 3, 2026</span><!-- /live:pcv-asof --></p>
           </div>
           <aside class="decision-card" aria-label="The question">
             <span>The question</span>
-            <p>What is each loan worth at the quarter end, and what moved its value since the last one?</p>
+            <p>What would BXSL's first lien loans be worth at today's public market spreads, and do its quarterly marks follow the market?</p>
           </aside>
         </div>
-        <div class="case-metrics">
+        <div class="case-metrics"><!-- live:pcv-metrics -->
     <div class="case-metric">
-      <strong>$255.0m</strong>
-      <span>Fair value</span>
-      <em>11 loans, 94.6% of par</em>
+      <strong>97.70</strong>
+      <span>Reported mark</span>
+      <em>305 loans, September 30, 2026</em>
     </div>
 
-    <div class="case-metric">
-      <strong>8.0%</strong>
-      <span>IRR since the first loan</span>
-      <em>After the Fernhill loss</em>
-    </div>
 
     <div class="case-metric">
-      <strong>$55.2m</strong>
-      <span>Interest earned</span>
-      <em>Total return $44.4m</em>
+      <strong>96.10</strong>
+      <span>At public spreads</span>
+      <em>December 3, 2026</em>
     </div>
 
+
     <div class="case-metric">
-      <strong>1 of 11</strong>
-      <span>On non-accrual</span>
-      <em>Valued at 57.5 on recovery</em>
+      <strong>($181.3m)</strong>
+      <span>Against the reported marks</span>
+      <em>$0.78 a BXSL share</em>
     </div>
-  </div>
+
+
+    <div class="case-metric">
+      <strong>0%</strong>
+      <span>Spread moves in BXSL&#x27;s marks</span>
+      <em>Fitted over seven quarters</em>
+    </div>
+  <!-- /live:pcv-metrics --></div>
       </div>
     </section>
 
     <div class="case-body">
       <div class="container case-layout">
         <article class="case-main">
-          <section class="verdict-box">
-            <span class="verdict-label neutral">Interest was more than the whole return</span>
-            <h2>What the run shows</h2>
-            <p>Twelve made-up first lien loans, bought between January 2024 and June 2025, are valued at 11 quarter ends on real market data. On September 30, 2026, the 11 loans still held were worth $255.0m, 94.6% of the $269.4m owed on them, and the book&#x27;s IRR since the first loan is 8.0%. They were bought at discount margins 2.3 points above public high yield bonds of the same implied rating, and that premium for lending privately stays in every later mark.</p><p>Interest of $55.2m was more than the whole $44.4m return. Changes in the borrowers&#x27; own credit took off $7.8m net, the Fernhill Home Goods impairment $2.0m and wider market spreads $1.5m. The 90-day average SOFR fell from 5.35% to 3.68%, but values hardly moved with it, because the coupons float. Fernhill went on non-accrual in the third quarter of 2025 and is valued at 57.5 on its recovery.</p><p>Quarter-end marks can miss a sell-off that comes and goes inside a quarter. On August 5, 2024 and April 7, 2025, the days high yield spreads were widest, the loans held would have been worth 3.0% and 4.3% less than at the start of the quarter. Those two quarters ended at -0.3% and +0.8%.</p>
-          </section>
+          <section class="verdict-box"><!-- live:pcv-verdict -->
+            <span class="verdict-label caution">Public spreads put the loans 1.61 points below BXSL&#x27;s marks</span>
+            <h2>What the latest data shows</h2>
+            <p>BXSL reported its 305 performing first lien loans at 97.70% of par on September 30, 2026. Re-marked to December 3, 2026, with each discount margin moving one for one with the ICE BofA single-B spread, they would be at 96.10: $181.3m less, or $0.78 a BXSL share. The spread move takes off $197.9m and pull to par adds $17.4m.</p><p>BXSL&#x27;s own marks have not moved that way. Over seven quarters they passed on 0% of the spread&#x27;s moves: re-marking with the full move missed BXSL&#x27;s next marks by 1.96 points a loan, while assuming no change missed by 0.80. The median loan&#x27;s mark did not change in six of the seven quarters, and loan-specific markdowns came to $489m.</p>
+          <!-- /live:pcv-verdict --></section>
 
           <section>
             <p class="section-kicker">Work completed</p>
-            <h2>What happens each quarter</h2>
-            <div class="two-col-lists"><div><h3>Valuing each loan</h3><ul class="clean-list"><li>A zero curve from Treasury yields, shifted to match SOFR</li><li>Coupons projected from forward rates</li><li>A discount margin calibrated to the price paid</li><li>Margins moved with the BB, single-B and CCC spread indices</li><li>A credit score from leverage and interest coverage</li><li>Price to worst across the call dates</li><li>Recovery value and non-accrual for impaired loans</li></ul></div><div><h3>Reporting the fund</h3><ul class="clean-list"><li>A bridge of every change in value</li><li>Fair value, returns and IRR</li><li>The Level 3 table of unobservable inputs</li><li>A 50 basis point sensitivity</li><li>Marks on the day spreads were widest in each quarter</li></ul></div></div>
+            <h2>How it works</h2>
+            <div class="two-col-lists"><div><h3>Reading the filings</h3><ul class="clean-list"><li>The schedule of investments read from each 10-Q and 10-K's inline XBRL</li><li>Par, cost, fair value and spread from the tags; dates and reference rate from the same table row</li><li>Floors, non-accrual and unfunded positions from the footnotes</li><li>Positions with the same terms merged into one loan</li></ul></div><div><h3>Valuing the loans</h3><ul class="clean-list"><li>A zero curve from Treasury yields, shifted to match SOFR</li><li>A discount margin calibrated to BXSL's mark for every loan</li><li>Daily re-marks with the curve, SOFR and the single-B spread</li><li>A backtest against the next quarter's marks, and a check against the discount rates BXSL reports</li></ul></div></div>
           </section>
 
           <section>
             <p class="section-kicker">Output</p>
             <h2>The report</h2>
-            <p>Each run writes one self-contained HTML report, with a CSV file for every table in it. These two charts come from the report of a run on real market data.</p>
-            <div class="gallery">
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/private-credit-valuation-bridge.svg?v=20261027-1" data-lightbox-alt="The value bridge, from income to total return">
-      <img src="../assets/code/private-credit-valuation-bridge.svg?v=20261027-1" alt="The value bridge, from income to total return" loading="lazy">
-      <span>01 &nbsp; The value bridge, from income to total return. View full size</span>
+            <p>Each run writes one self-contained HTML report, a summary and a CSV file for every table. The site reruns it every weekday evening with that day's FRED data.</p>
+            <div class="gallery"><!-- live:pcv-gallery -->
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/private-credit-valuation-live.svg?v=20261203" data-lightbox-alt="BXSL&#x27;s performing first lien loans since September 30, 2026, at public spreads and as BXSL has marked">
+      <img src="../assets/code/private-credit-valuation-live.svg?v=20261203" alt="BXSL&#x27;s performing first lien loans since September 30, 2026, at public spreads and as BXSL has marked" loading="lazy">
+      <span>01 &nbsp; BXSL&#x27;s performing first lien loans since September 30, 2026, at public spreads and as BXSL has marked. View full size</span>
     </button>
 
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/private-credit-valuation-stress.svg?v=20261027-1" data-lightbox-alt="Quarter-end marks against the day spreads were widest">
-      <img src="../assets/code/private-credit-valuation-stress.svg?v=20261027-1" alt="Quarter-end marks against the day spreads were widest" loading="lazy">
-      <span>02 &nbsp; Quarter-end marks against the day spreads were widest. View full size</span>
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/private-credit-valuation-quarters.svg?v=20261203" data-lightbox-alt="Each quarter&#x27;s change in BXSL&#x27;s marks against the change at public spreads">
+      <img src="../assets/code/private-credit-valuation-quarters.svg?v=20261203" alt="Each quarter&#x27;s change in BXSL&#x27;s marks against the change at public spreads" loading="lazy">
+      <span>02 &nbsp; Each quarter&#x27;s change in BXSL&#x27;s marks against the change at public spreads. View full size</span>
     </button>
-  </div>
-            <a class="report-link" href="reports/private-credit-valuation.html" target="_blank" rel="noopener">Open the full report</a>
+  <!-- /live:pcv-gallery --></div>
+            <a class="report-link" href="reports/private-credit-valuation.html" target="_blank" rel="noopener">Open the latest report</a>
           </section>
 
           <section>
             <p class="section-kicker">Code</p>
             <h2>How the code is organized</h2>
-            <dl class="module-list"><div><dt>sources.py</dt><dd>Downloads the FRED series, with a local cache</dd></div><div><dt>data.py</dt><dd>Reads the FRED files and the loan book, with checks</dd></div><div><dt>curve.py</dt><dd>Treasury zero curve, forward rates and the SOFR basis</dd></div><div><dt>loans.py</dt><dd>Loan terms, payment dates, amortization, calls and payments made</dd></div><div><dt>valuation.py</dt><dd>Price to worst, calibration, credit score, discount margin and recovery</dd></div><div><dt>pipeline.py</dt><dd>Every loan at every quarter end, the bridge, fund totals, returns and stress days</dd></div><div><dt>report.py</dt><dd>The HTML report and CSV files</dd></div></dl>
+            <dl class="module-list"><div><dt>sources.py</dt><dd>Downloads from FRED and SEC EDGAR, with a local cache</dd></div><div><dt>sec.py</dt><dd>Reads the schedule of investments from a filing's inline XBRL</dd></div><div><dt>data.py</dt><dd>Reads the FRED files and the schedules into one dataset</dd></div><div><dt>curve.py</dt><dd>Treasury zero curve and SOFR forwards</dd></div><div><dt>loans.py</dt><dd>Picks the first lien SOFR loans and merges positions</dd></div><div><dt>valuation.py</dt><dd>The yield method for one loan or a whole book at once</dd></div><div><dt>pipeline.py</dt><dd>Calibration, the daily re-mark and the backtest</dd></div><div><dt>report.py</dt><dd>The HTML report, the summary and the CSV files</dd></div></dl>
           </section>
 
           <section>
             <p class="section-kicker">Limits</p>
             <h2>What it leaves out</h2>
-            <ul class="clean-list"><li>The repository holds no market data. ICE does not allow its index data to be republished, so each run downloads the spreads from FRED.</li><li>The Treasury curve shifted to SOFR stands in for SOFR swap rates.</li><li>Floors are valued at their intrinsic value, with no allowance for rate volatility.</li><li>The credit score uses two ratios. A valuation firm would also weigh size, sector, sponsor support, covenants and yields on comparable new loans.</li><li>No PIK interest, delayed draw tranches or revolvers.</li><li>Impaired loans are valued on one enterprise value multiple, with a fixed cost of sale and one year to recovery.</li></ul>
+            <ul class="clean-list"><li>Payment dates, amortization and call protection, which the schedule does not give. Every loan pays on quarter ends and repays at maturity, which makes it more sensitive to spreads than a loan repaid early.</li><li>Loans in other currencies, second lien and unsecured debt, and equity. Loans on non-accrual are held at their marks.</li><li>Loan spreads. High yield bond spreads stand in for the market for comparable credit.</li><li>BXSL's net asset value, which also moves with income, other investments, debt and distributions.</li><li>The repository holds no market data. ICE does not allow its index data to be republished, so each run downloads the spreads from FRED and shows only values worked out from them.</li></ul>
           </section>
 
           <section class="case-actions">
@@ -145,16 +148,16 @@
           <div class="sidebar-inner">
             <div class="side-card"><h3>Code</h3><ul class="source-list">
     <li><a href="https://github.com/sswnair/private-credit-valuation" target="_blank" rel="noopener noreferrer">github.com/sswnair/private-credit-valuation</a></li>
-    <li><a href="reports/private-credit-valuation.html" target="_blank" rel="noopener">Full report</a></li>
+    <!-- live:pcv-report --><li><a href="reports/private-credit-valuation.html" target="_blank" rel="noopener">Report for December 3, 2026</a></li><!-- /live:pcv-report -->
   </ul></div>
             <div class="side-card"><h3>Run it</h3><pre class="run-block">private-credit download
 private-credit run
-private-credit run --beta 0.5</pre></div>
+private-credit schedules</pre></div>
             <div class="side-card"><h3>Rules and data</h3><ul class="source-list">
-    <li><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener noreferrer">ICE BofA high yield spreads, FRED</a></li>
+    <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001736035&amp;type=10-&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener noreferrer">BXSL's 10-Q and 10-K filings, SEC EDGAR</a></li>
+    <li><a href="https://fred.stlouisfed.org/series/BAMLH0A2HYB" target="_blank" rel="noopener noreferrer">ICE BofA single-B spread, FRED</a></li>
     <li><a href="https://fred.stlouisfed.org/series/SOFR" target="_blank" rel="noopener noreferrer">SOFR, FRED</a></li>
     <li><a href="https://fred.stlouisfed.org/series/DGS2" target="_blank" rel="noopener noreferrer">Treasury constant maturity yields, FRED</a></li>
-    <li><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/" target="_blank" rel="noopener noreferrer">IFRS 13 Fair Value Measurement</a></li>
   </ul></div>
           </div>
         </aside>
@@ -168,7 +171,7 @@ private-credit run --beta 0.5</pre></div>
           <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
         </div>
         <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
-          <img src="../assets/code/private-credit-valuation-bridge.svg?v=20261027-1" alt="" data-lightbox-image>
+          <!-- live:pcv-lightbox --><img src="../assets/code/private-credit-valuation-live.svg?v=20261203" alt="" data-lightbox-image><!-- /live:pcv-lightbox -->
         </div>
       </div>
     </div>
