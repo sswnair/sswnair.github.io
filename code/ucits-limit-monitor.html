@@ -55,7 +55,7 @@
             <p class="case-eyebrow">Python project · Fund compliance</p>
             <h1>UCITS Limit Monitor</h1>
             <p class="case-summary">Checks two real UCITS ETFs against their investment limits every business day, from the holdings and NAVs iShares publishes: issuer concentration, the 5/10/40 rule and the index-tracker exceptions, then global exposure with VaR on the fund&#x27;s NAV and a backtest of the VaR model itself.</p>
-            <p class="case-context"><span>181 tests</span><!-- live:ucits-asof --><span>Holdings and NAVs for December 4, 2026</span><!-- /live:ucits-asof --></p>
+            <p class="case-context"><span>181 tests</span><!-- live:ucits-asof --><span>Holdings for December 4, 2026, NAVs to December 7, 2026</span><!-- /live:ucits-asof --></p>
           </div>
           <aside class="decision-card" aria-label="The question">
             <span>The question</span>
@@ -99,7 +99,7 @@
           <section class="verdict-box"><!-- live:ucits-verdict -->
             <span class="verdict-label caution">Limits pass, but the VaR backtest needs reporting</span>
             <h2>What the latest data shows</h2>
-            <p>On December 4, 2026, the iShares NASDAQ 100 UCITS ETF passes every diversification limit. Its largest issuer is Apple at 8.66%, against 20% for an index tracker. The S&amp;P 500 Information Technology fund holds 22.92% in Apple, 15.48% in NVIDIA and 15.47% in Microsoft. All three are above the 10% a standard UCITS may hold in one issuer, and Apple is above the 20% limit for index trackers too. The fund passes because its index caps one company at 35%, which Article 53(2) allows.</p><p>Global exposure uses the relative approach, against each fund&#x27;s benchmark. A tracker&#x27;s VaR is its index&#x27;s VaR, so both funds come in at 1.00x, inside the 2x limit. In the backtest over the 250 days to December 4, 2026, the NAV fell by more than that morning&#x27;s one-day VaR on 7 days for the NASDAQ 100 fund and 6 for the technology fund, against about 2.5 expected. Above four, the results have to be reported and the model reviewed, for both funds.</p>
+            <p>On December 4, 2026, the iShares NASDAQ 100 UCITS ETF passes every diversification limit. Its largest issuer is Apple at 8.66%, against 20% for an index tracker. The S&amp;P 500 Information Technology fund holds 22.92% in Apple, 15.48% in NVIDIA and 15.47% in Microsoft. All three are above the 10% a standard UCITS may hold in one issuer, and Apple is above the 20% limit for index trackers too. The fund passes because its index caps one company at 35%, which Article 53(2) allows.</p><p>Global exposure uses the relative approach, against each fund&#x27;s benchmark. A tracker&#x27;s VaR is its index&#x27;s VaR, so both funds come in at 1.00x, inside the 2x limit. In the backtest over the 250 days to December 7, 2026, the NAV fell by more than that morning&#x27;s one-day VaR on 7 days for the NASDAQ 100 fund and 6 for the technology fund, against about 2.5 expected. Above four, the results have to be reported and the model reviewed, for both funds.</p>
           <!-- /live:ucits-verdict --></section>
 
           <section>
@@ -113,14 +113,14 @@
             <h2>The report</h2>
             <p>Each run writes one self-contained HTML page per fund, a findings CSV, a JSON summary and a running breach log. The site reruns both funds every weekday evening with that day&#x27;s files from iShares, so the reports linked below and the figures on this page are the latest run.</p>
             <div class="gallery"><!-- live:ucits-gallery -->
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/ucits-limit-monitor-issuers.svg?v=20261204" data-lightbox-alt="The technology fund&#x27;s largest issuers against its limits, December 4, 2026">
-      <img src="../assets/code/ucits-limit-monitor-issuers.svg?v=20261204" alt="The technology fund&#x27;s largest issuers against its limits, December 4, 2026" loading="lazy">
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/ucits-limit-monitor-issuers.svg?v=20261207" data-lightbox-alt="The technology fund&#x27;s largest issuers against its limits, December 4, 2026">
+      <img src="../assets/code/ucits-limit-monitor-issuers.svg?v=20261207" alt="The technology fund&#x27;s largest issuers against its limits, December 4, 2026" loading="lazy">
       <span>01 &nbsp; The technology fund&#x27;s largest issuers against its limits, December 4, 2026. View full size</span>
     </button>
 
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/ucits-limit-monitor-backtest.svg?v=20261204" data-lightbox-alt="VaR backtest for the NASDAQ 100 fund, the 250 days to December 4, 2026">
-      <img src="../assets/code/ucits-limit-monitor-backtest.svg?v=20261204" alt="VaR backtest for the NASDAQ 100 fund, the 250 days to December 4, 2026" loading="lazy">
-      <span>02 &nbsp; VaR backtest for the NASDAQ 100 fund, the 250 days to December 4, 2026. View full size</span>
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/ucits-limit-monitor-backtest.svg?v=20261207" data-lightbox-alt="VaR backtest for the NASDAQ 100 fund, the 250 days to December 7, 2026">
+      <img src="../assets/code/ucits-limit-monitor-backtest.svg?v=20261207" alt="VaR backtest for the NASDAQ 100 fund, the 250 days to December 7, 2026" loading="lazy">
+      <span>02 &nbsp; VaR backtest for the NASDAQ 100 fund, the 250 days to December 7, 2026. View full size</span>
     </button>
   <!-- /live:ucits-gallery --></div>
             <a class="report-link" href="reports/ucits-limit-monitor.html" target="_blank" rel="noopener">Open the latest report for the NASDAQ 100 fund</a><br>
@@ -173,7 +173,7 @@ ucits-monitor report --sample</pre></div>
           <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
         </div>
         <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
-          <!-- live:ucits-lightbox --><img src="../assets/code/ucits-limit-monitor-issuers.svg?v=20261204" alt="" data-lightbox-image><!-- /live:ucits-lightbox -->
+          <!-- live:ucits-lightbox --><img src="../assets/code/ucits-limit-monitor-issuers.svg?v=20261207" alt="" data-lightbox-image><!-- /live:ucits-lightbox -->
         </div>
       </div>
     </div>
