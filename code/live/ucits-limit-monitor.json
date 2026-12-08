@@ -51,12 +51,12 @@
       "exceptional_limit": null
     },
     "var": {
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-07",
       "approach": "relative",
       "method": "historical",
       "var_1d": 0.047576783124205324,
       "var_horizon": 0.21276984243297586,
-      "alt_var_horizon": 0.15427471364755937,
+      "alt_var_horizon": 0.15464372366262308,
       "reference_name": "NASDAQ 100 Index",
       "reference_var_horizon": 0.2128905938129176,
       "limit_value": 0.9994328007744303,
@@ -66,7 +66,7 @@
       "expected": 2.500000000000002,
       "zone": "yellow",
       "notify": true,
-      "kupiec_p": 0.019049230890526528,
+      "kupiec_p": 0.01904923089052653,
       "independence_p": 0.5245105151246927,
       "exception_dates": [
         "2026-06-05",
