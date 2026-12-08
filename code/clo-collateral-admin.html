@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I built a Python engine that does a quarter of a CLO collateral administrator's work on the rules of a real €300m European CLO: it reconciles the cash every day, runs the deal's tests and works out the Payment Date waterfall.">
+  <meta name="description" content="I built a Python engine that does a quarter of a CLO collateral administrator's work on the rules of a real €300m European CLO: it reconciles the cash every day, runs the deal's tests, works out the Payment Date waterfall and checks the trustee's figures against the real portfolio.">
   <meta name="theme-color" content="#0b1f33">
   <meta property="og:title" content="CLO Collateral Administration | Sanjay Nair, CFA">
-  <meta property="og:description" content="I built a Python engine that does a quarter of a CLO collateral administrator's work on the rules of a real €300m European CLO: it reconciles the cash every day, runs the deal's tests and works out the Payment Date waterfall.">
+  <meta property="og:description" content="I built a Python engine that does a quarter of a CLO collateral administrator's work on the rules of a real €300m European CLO: it reconciles the cash every day, runs the deal's tests, works out the Payment Date waterfall and checks the trustee's figures against the real portfolio.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sswnair.github.io/code/clo-collateral-admin.html">
   <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
@@ -15,16 +15,16 @@
   <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CLO Collateral Administration | Sanjay Nair, CFA">
-  <meta name="twitter:description" content="I built a Python engine that does a quarter of a CLO collateral administrator's work on the rules of a real €300m European CLO: it reconciles the cash every day, runs the deal's tests and works out the Payment Date waterfall.">
+  <meta name="twitter:description" content="I built a Python engine that does a quarter of a CLO collateral administrator's work on the rules of a real €300m European CLO: it reconciles the cash every day, runs the deal's tests, works out the Payment Date waterfall and checks the trustee's figures against the real portfolio.">
   <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
   <title>CLO Collateral Administration | Sanjay Nair, CFA</title>
   <link rel="canonical" href="https://sswnair.github.io/code/clo-collateral-admin.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
-  <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
+  <link rel="stylesheet" href="../assets/css/code.css?v=20261208-1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "CLO Collateral Administration", "description": "I built a Python engine that does a quarter of a CLO collateral administrator's work on the rules of a real €300m European CLO: it reconciles the cash every day, runs the deal's tests and works out the Payment Date waterfall.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/clo-collateral-admin", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/clo-collateral-admin.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "CLO Collateral Administration", "description": "I built a Python engine that does a quarter of a CLO collateral administrator's work on the rules of a real €300m European CLO: it reconciles the cash every day, runs the deal's tests, works out the Payment Date waterfall and checks the trustee's figures against the real portfolio.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/clo-collateral-admin", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/clo-collateral-admin.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -54,8 +54,8 @@
           <div>
             <p class="case-eyebrow">Python project · Structured credit</p>
             <h1>CLO Collateral Administration</h1>
-            <p class="case-summary">Does for one quarter what a CLO's collateral administrator does: reconciles the cash, checks the portfolio against the deal's tests and works out the Payment Date waterfall. The rules are transcribed, with page references, from the offering circular of Bosphorus CLO VIII, a €300m European CLO. EURIBOR is real. The loans, agent notices, trades and bank statement are made up.</p>
-            <p class="case-context"><span>96 tests</span><span>Quarter to the April 15, 2025 Payment Date</span></p>
+            <p class="case-summary">Does for one quarter what a CLO's collateral administrator does: reconciles the cash, checks the portfolio against the deal's tests and works out the Payment Date waterfall. The rules are transcribed, with page references, from the offering circular of Bosphorus CLO VIII, a €300m European CLO. EURIBOR is real. The loans, agent notices, trades and bank statement are made up, and a second command checks the code against the real portfolio in BNY&#x27;s trustee report.</p>
+            <p class="case-context"><span>128 tests</span><span>Quarter to the April 15, 2025 Payment Date</span></p>
           </div>
           <aside class="decision-card" aria-label="The question">
             <span>The question</span>
@@ -82,9 +82,9 @@
     </div>
 
     <div class="case-metric">
-      <strong>€5.33m</strong>
-      <span>Interest Proceeds</span>
-      <em>€3.95m to the Notes</em>
+      <strong>20 of 23</strong>
+      <span>BNY figures matched</span>
+      <em>Worked out from the real portfolio</em>
     </div>
   </div>
       </div>
@@ -96,7 +96,49 @@
           <section class="verdict-box">
             <span class="verdict-label caution">The spread test fails, as on the real deal</span>
             <h2>What the run shows</h2>
-            <p>The run covers the Due Period from January 4 to April 3, 2025, paid on April 15, 2025. The daily reconciliation finds all ten errors planted in the bank statement and nothing else. Four are still open on April 3: a €100,000 repayment not yet received, €3,542.01 of delayed compensation a seller did not net, €383.93 an agent short-paid on an Actual/365 day count, and €1,875.00 that came in with no reference and is now 35 business days old. Three of the 484 rate set, payment and fee notices disagree with the code&#x27;s own figures before any cash arrives.</p><p>Every coverage test passes. The tightest is the Reinvestment Test: the Class F par value ratio is 109.81% against 105.89%, a cushion of €10.7m. The spread test fails at 4.25% against 4.30%, as it does on the real deal. It was 4.34% at the end of January, before twelve repricings, the prepayment of a 5.25% loan and purchases at tighter margins. Moody&#x27;s WARF is 2,863 against a limit of 2,921. A proposed trade that would lower the failing spread is blocked, and the same purchase funded by selling a lower-spread loan is allowed.</p><p>Of the €5.33m of Interest Proceeds, €3.95m pays interest on the Notes, €0.50m pays fees and expenses and €0.89m goes to the Subordinated Notes. If the weakest 7.5% of the portfolio defaulted and was marked at 40, the Class E par value test and the Reinvestment Test would fail. Interest and principal would then pay down €5.16m of Class A, Class F&#x27;s interest would be deferred and the Subordinated Notes would get nothing.</p><p>Run on the real deal&#x27;s own figures from its Payment Date Report for April 15, 2025, the code gives back the published interest on all six classes of Notes to the cent, the par value and interest coverage ratios, the Moody&#x27;s WARF limit of 2,921 and both minimum recovery rates.</p>
+            <p>The run covers the Due Period from January 4 to April 3, 2025, paid on April 15, 2025. The daily reconciliation finds all ten errors planted in the bank statement and nothing else. Four are still open on April 3: a €100,000 repayment not yet received, €3,542.01 of delayed compensation a seller did not net, €383.93 an agent short-paid on an Actual/365 day count, and €1,875.00 that came in with no reference and is now 35 business days old. Three of the 484 rate set, payment and fee notices disagree with the code&#x27;s own figures before any cash arrives.</p><p>Every coverage test passes. The tightest is the Reinvestment Test: the Class F par value ratio is 109.81% against 105.89%, a cushion of €10.7m. The spread test fails at 4.25% against 4.30%, as it does on the real deal. It was 4.34% at the end of January, before twelve repricings, the prepayment of a 5.25% loan and purchases at tighter margins. Moody&#x27;s WARF is 2,863 against a limit of 2,921. A proposed trade that would lower the failing spread is blocked, and the same purchase funded by selling a lower-spread loan is allowed.</p><p>Of the €5.33m of Interest Proceeds, €3.95m pays interest on the Notes, €0.50m pays fees and expenses and €0.89m goes to the Subordinated Notes. If the weakest 7.5% of the portfolio defaulted and was marked at 40, the Class E par value test and the Reinvestment Test would fail. Interest and principal would then pay down €5.16m of Class A, Class F&#x27;s interest would be deferred and the Subordinated Notes would get nothing.</p>
+          </section>
+
+          <section>
+            <p class="section-kicker">Real data</p>
+            <h2>Checked against BNY&#x27;s report</h2>
+<!-- trustee:check -->
+<p>A second command, clo-admin trustee, downloads BNY&#x27;s Payment Date Report for April 15, 2025 from Euronext Dublin and reads the real portfolio from its asset tables: 135 asset lines, 125 obligors and €309.6m of par. It works BNY&#x27;s figures out again with the code that tests the made-up book and publishes only totals.</p>
+<p>20 of the 23 figures come out the same as BNY&#x27;s to the printed decimal, including every concentration to the cent, the funded spread and the spread test&#x27;s fail at 4.23% against 4.30%. The other three need ratings the public report masks as &quot;***&quot;, the Moody&#x27;s ratings of 4 assets (€7.5m) and the Fitch ratings of 5 (€14.0m), so they are worked out without those assets. All seven recomputed quality tests reach BNY&#x27;s result.</p>
+<div class="check-table-wrap"><table class="check-table">
+<thead><tr><th scope="col">Measure</th><th scope="col">BNY</th><th scope="col">Recomputed</th><th scope="col">Left out</th></tr></thead>
+<tbody>
+<tr class="check-group"><th colspan="4" scope="colgroup"><span>Portfolio</span></th></tr>
+<tr><th scope="row">Aggregate Principal Balance</th><td>309,643,126.27</td><td>309,643,126.27</td><td></td></tr>
+<tr><th scope="row">Senior secured loans</th><td>300,643,126.27</td><td>300,643,126.27</td><td></td></tr>
+<tr><th scope="row">Fixed rate assets</th><td>4,000,000.00</td><td>4,000,000.00</td><td></td></tr>
+<tr><th scope="row">Delayed drawdown loans, drawn and undrawn</th><td>997,679.84</td><td>997,679.84</td><td></td></tr>
+<tr><th scope="row">Cov-lite loans</th><td>4,000,000.00</td><td>4,000,000.00</td><td></td></tr>
+<tr class="check-group"><th colspan="4" scope="colgroup"><span>Concentrations</span></th></tr>
+<tr><th scope="row">Largest obligor</th><td>6,000,000.00</td><td>6,000,000.00</td><td></td></tr>
+<tr><th scope="row">Fourth largest obligor</th><td>5,895,000.00</td><td>5,895,000.00</td><td></td></tr>
+<tr><th scope="row">Ten largest obligors</th><td>53,894,999.99</td><td>53,894,999.99</td><td></td></tr>
+<tr><th scope="row">Largest Fitch industry</th><td>44,242,499.99</td><td>44,242,499.99</td><td></td></tr>
+<tr><th scope="row">Second largest Fitch industry</th><td>31,416,340.78</td><td>31,416,340.78</td><td></td></tr>
+<tr><th scope="row">Three largest Fitch industries</th><td>102,658,840.77</td><td>102,658,840.77</td><td></td></tr>
+<tr><th scope="row">Moody&#x27;s Caa obligations</th><td>15,900,285.45</td><td>15,900,285.45</td><td>€7.5m</td></tr>
+<tr><th scope="row">Fitch CCC obligations</th><td>16,900,285.45</td><td>16,900,285.45</td><td>€14.0m</td></tr>
+<tr class="check-group"><th colspan="4" scope="colgroup"><span>Spread</span></th></tr>
+<tr><th scope="row">Aggregate Funded Spread</th><td>12,571,800.53</td><td>12,571,800.53</td><td></td></tr>
+<tr><th scope="row">Aggregate Excess Funded Spread</th><td>268,561.07</td><td>268,561.07</td><td></td></tr>
+<tr><th scope="row">Weighted Average Floating Spread</th><td>4.21%</td><td>4.21%</td><td></td></tr>
+<tr class="check-group"><th colspan="4" scope="colgroup"><span>Quality tests</span></th></tr>
+<tr><th scope="row">Spread with the fixed coupon adjustment</th><td>4.23%</td><td>4.23%</td><td></td></tr>
+<tr><th scope="row">Moody&#x27;s WARF</th><td>2,885</td><td class="differs">2,890</td><td>€7.5m</td></tr>
+<tr><th scope="row">Moody&#x27;s WARR</th><td>45.10%</td><td>45.10%</td><td>€7.5m</td></tr>
+<tr><th scope="row">Fitch WARF</th><td>24.78</td><td class="differs">24.77</td><td>€14.0m</td></tr>
+<tr><th scope="row">Fitch WARR</th><td>64.00%</td><td class="differs">64.20%</td><td>€14.0m</td></tr>
+<tr><th scope="row">Diversity Score</th><td>50</td><td>50</td><td></td></tr>
+<tr><th scope="row">Weighted Average Life</th><td>4.59</td><td>4.59</td><td></td></tr>
+</tbody></table></div>
+<p class="check-note">Amounts in euros, printed the way BNY prints them. Left out is the par whose rating the public report masks; the measure is worked out without it.</p>
+<!-- /trustee:check -->
+            <p>The tests also run the code on the figures BNY publishes and get back the interest on all six classes of Notes to the cent, the par value and interest coverage ratios, the Moody&#x27;s WARF limit of 2,921 and both minimum recovery rates.</p>
           </section>
 
           <section>
@@ -131,13 +173,13 @@
           <section>
             <p class="section-kicker">Code</p>
             <h2>How the code is organized</h2>
-            <dl class="module-list"><div><dt>dates.py</dt><dd>Business days for T2, London and Dublin, the deal&#x27;s dates and day counts</dd></div><div><dt>rates.py</dt><dd>EURIBOR from the ECB, with a local cache, and loan and note interest</dd></div><div><dt>terms.py</dt><dd>The deal&#x27;s terms, read from the transcribed circular</dd></div><div><dt>ratings.py</dt><dd>Rating factors, recovery rates, Caa and CCC</dd></div><div><dt>portfolio.py</dt><dd>Positions, what notices and trades do to them, interest periods and average life</dd></div><div><dt>trades.py</dt><dd>LMA settlement, delayed compensation and accrued interest on bonds</dd></div><div><dt>ledger.py</dt><dd>The cash each account should see</dd></div><div><dt>notices.py</dt><dd>Agent notices checked against the code&#x27;s own figures</dd></div><div><dt>recon.py</dt><dd>The daily reconciliation, its breaks, their ages and causes</dd></div><div><dt>compliance.py</dt><dd>Coverage, collateral quality and portfolio profile tests</dd></div><div><dt>waterfall.py</dt><dd>Both Priorities of Payments, cures, diversion and the IRR threshold</dd></div><div><dt>pipeline.py</dt><dd>The quarter end to end, the event effects, the trade check and the stress</dd></div><div><dt>report.py</dt><dd>The HTML report and CSV files</dd></div></dl>
+            <dl class="module-list"><div><dt>dates.py</dt><dd>Business days for T2, London and Dublin, the deal&#x27;s dates and day counts</dd></div><div><dt>rates.py</dt><dd>EURIBOR from the ECB, with a local cache, and loan and note interest</dd></div><div><dt>terms.py</dt><dd>The deal&#x27;s terms, read from the transcribed circular</dd></div><div><dt>ratings.py</dt><dd>Rating factors, recovery rates, Caa and CCC</dd></div><div><dt>portfolio.py</dt><dd>Positions, what notices and trades do to them, interest periods and average life</dd></div><div><dt>trades.py</dt><dd>LMA settlement, delayed compensation and accrued interest on bonds</dd></div><div><dt>ledger.py</dt><dd>The cash each account should see</dd></div><div><dt>notices.py</dt><dd>Agent notices checked against the code&#x27;s own figures</dd></div><div><dt>recon.py</dt><dd>The daily reconciliation, its breaks, their ages and causes</dd></div><div><dt>compliance.py</dt><dd>Coverage, collateral quality and portfolio profile tests</dd></div><div><dt>trustee.py</dt><dd>BNY&#x27;s Payment Date Report, read at run time, and its figures worked out again</dd></div><div><dt>waterfall.py</dt><dd>Both Priorities of Payments, cures, diversion and the IRR threshold</dd></div><div><dt>pipeline.py</dt><dd>The quarter end to end, the event effects, the trade check and the stress</dd></div><div><dt>report.py</dt><dd>The HTML report and CSV files</dd></div></dl>
           </section>
 
           <section>
             <p class="section-kicker">Limits</p>
             <h2>What it leaves out</h2>
-            <ul class="clean-list"><li>Daily EURIBOR fixings are licensed, so each loan&#x27;s rate uses the ECB&#x27;s monthly average for the month it was set. The Notes use the 2.785% fixing printed in the trustee&#x27;s report.</li><li>The real portfolio&#x27;s loans, prices and ratings come from licensed sources and are not republished here. The made-up portfolio matches only its totals: par, rating mix, spread and concentrations.</li><li>No hedges, non-euro assets, participations or workout obligations. The circular has rules for them, but nothing in this portfolio triggers them.</li><li>No interest on cash in the accounts or on Eligible Investments.</li><li>The annual limit on carrying unused Senior Expenses Cap forward is left out.</li></ul>
+            <ul class="clean-list"><li>Daily EURIBOR fixings are licensed, so each loan&#x27;s rate uses the ECB&#x27;s monthly average for the month it was set. The Notes use the 2.785% fixing printed in the trustee&#x27;s report.</li><li>The real portfolio&#x27;s loans, prices and ratings come from licensed sources. The trustee check reads them from BNY&#x27;s report when it runs and publishes totals only. The made-up portfolio matches only those totals: par, rating mix, spread and concentrations.</li><li>Ratings the public report masks are left out of the measures that need them.</li><li>No hedges, non-euro assets, participations or workout obligations. The circular has rules for them, but nothing in this portfolio triggers them.</li><li>No interest on cash in the accounts or on Eligible Investments.</li><li>The annual limit on carrying unused Senior Expenses Cap forward is left out.</li></ul>
           </section>
 
           <section class="case-actions">
@@ -154,7 +196,9 @@
   </ul></div>
             <div class="side-card"><h3>Run it</h3><pre class="run-block">clo-admin download
 clo-admin run
-clo-admin run --sample</pre></div>
+clo-admin run --sample
+pip install -e ".[report]"
+clo-admin trustee</pre></div>
             <div class="side-card"><h3>Rules and data</h3><ul class="source-list">
     <li><a href="https://ise-prodnr-eu-west-1-data-integration.s3-eu-west-1.amazonaws.com/202303/a2e8dd7e-5be0-4b56-9d11-45b88830ba41.pdf" target="_blank" rel="noopener noreferrer">Bosphorus CLO VIII offering circular, Euronext Dublin</a></li>
     <li><a href="https://ise-prodnr-eu-west-1-data-integration.s3-eu-west-1.amazonaws.com/202506/d9ecad75-5dbd-4855-a272-9f461c4d2438.pdf" target="_blank" rel="noopener noreferrer">Payment Date Report, April 15, 2025, Euronext Dublin</a></li>

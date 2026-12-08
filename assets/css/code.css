@@ -117,3 +117,82 @@
   .code-card { min-height: 370px; padding: 24px; }
   .module-list div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+.case-main { min-width: 0; }
+
+.check-table-wrap {
+  max-width: 100%;
+  margin: 24px 0 12px;
+  overflow-x: auto;
+}
+
+.check-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.check-table th,
+.check-table td {
+  padding: 9px 0 9px 18px;
+  border-bottom: 1px solid var(--line);
+  color: #43515a;
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.check-table th:first-child {
+  padding-left: 0;
+  color: var(--navy);
+  text-align: left;
+  white-space: normal;
+}
+
+.check-table thead th,
+.check-table thead th:first-child {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.check-table .check-group th {
+  padding-top: 22px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.check-table td.differs {
+  color: var(--caution);
+  font-weight: 700;
+}
+
+.case-main .check-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .check-table { font-size: 13px; }
+  .check-table th,
+  .check-table td { padding-left: 12px; }
+  .check-table thead th:first-child,
+  .check-table tbody tr:not(.check-group) th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 120px;
+    padding-right: 10px;
+    background: var(--paper);
+  }
+  .check-table .check-group span {
+    display: inline-block;
+    position: sticky;
+    left: 0;
+  }
+}
