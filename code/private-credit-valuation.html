@@ -55,7 +55,7 @@
             <p class="case-eyebrow">Python project · Private credit</p>
             <h1>Private Credit Valuation</h1>
             <p class="case-summary">Takes the first lien loans of Blackstone Secured Lending Fund (BXSL), a business development company, from the schedules of investments in its SEC filings, and values them by the yield method. Each loan's discount margin is calibrated to BXSL's own mark, then moved every business day with the Treasury curve, SOFR and the ICE BofA single-B spread, and checked against the marks BXSL reported a quarter later.</p>
-            <p class="case-context"><span>57 tests</span><!-- live:pcv-asof --><span>Loans as of September 30, 2026, market to December 8, 2026</span><!-- /live:pcv-asof --></p>
+            <p class="case-context"><span>57 tests</span><!-- live:pcv-asof --><span>Loans as of September 30, 2026, market to December 9, 2026</span><!-- /live:pcv-asof --></p>
           </div>
           <aside class="decision-card" aria-label="The question">
             <span>The question</span>
@@ -71,16 +71,16 @@
 
 
     <div class="case-metric">
-      <strong>95.69</strong>
+      <strong>95.51</strong>
       <span>At public spreads</span>
-      <em>December 8, 2026</em>
+      <em>December 9, 2026</em>
     </div>
 
 
     <div class="case-metric">
-      <strong>($227.1m)</strong>
+      <strong>($247.9m)</strong>
       <span>Against the reported marks</span>
-      <em>$0.97 a BXSL share</em>
+      <em>$1.06 a BXSL share</em>
     </div>
 
 
@@ -97,9 +97,9 @@
       <div class="container case-layout">
         <article class="case-main">
           <section class="verdict-box"><!-- live:pcv-verdict -->
-            <span class="verdict-label caution">Public spreads put the loans 2.01 points below BXSL&#x27;s marks</span>
+            <span class="verdict-label caution">Public spreads put the loans 2.20 points below BXSL&#x27;s marks</span>
             <h2>What the latest data shows</h2>
-            <p>BXSL reported its 305 performing first lien loans at 97.70% of par on September 30, 2026. Re-marked to December 8, 2026, with each discount margin moving one for one with the ICE BofA single-B spread, they would be at 95.69: $227.1m less, or $0.97 a BXSL share. The spread move takes off $245.3m and pull to par adds $19.1m.</p><p>BXSL&#x27;s own marks have not moved that way. Over seven quarters they passed on 0% of the spread&#x27;s moves: re-marking with the full move missed BXSL&#x27;s next marks by 1.96 points a loan, while assuming no change missed by 0.80. The median loan&#x27;s mark did not change in six of the seven quarters, and loan-specific markdowns came to $489m.</p>
+            <p>BXSL reported its 305 performing first lien loans at 97.70% of par on September 30, 2026. Re-marked to December 9, 2026, with each discount margin moving one for one with the ICE BofA single-B spread, they would be at 95.51: $247.9m less, or $1.06 a BXSL share. The spread move takes off $266.2m and pull to par adds $19.4m.</p><p>BXSL&#x27;s own marks have not moved that way. Over seven quarters they passed on 0% of the spread&#x27;s moves: re-marking with the full move missed BXSL&#x27;s next marks by 1.96 points a loan, while assuming no change missed by 0.80. The median loan&#x27;s mark did not change in six of the seven quarters, and loan-specific markdowns came to $489m.</p>
           <!-- /live:pcv-verdict --></section>
 
           <section>
@@ -113,13 +113,13 @@
             <h2>The report</h2>
             <p>Each run writes one self-contained HTML report, a summary and a CSV file for every table. The site reruns it every weekday evening with that day's FRED data.</p>
             <div class="gallery"><!-- live:pcv-gallery -->
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/private-credit-valuation-live.svg?v=20261208" data-lightbox-alt="BXSL&#x27;s performing first lien loans since September 30, 2026, at public spreads and as BXSL has marked">
-      <img src="../assets/code/private-credit-valuation-live.svg?v=20261208" alt="BXSL&#x27;s performing first lien loans since September 30, 2026, at public spreads and as BXSL has marked" loading="lazy">
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/private-credit-valuation-live.svg?v=20261209" data-lightbox-alt="BXSL&#x27;s performing first lien loans since September 30, 2026, at public spreads and as BXSL has marked">
+      <img src="../assets/code/private-credit-valuation-live.svg?v=20261209" alt="BXSL&#x27;s performing first lien loans since September 30, 2026, at public spreads and as BXSL has marked" loading="lazy">
       <span>01 &nbsp; BXSL&#x27;s performing first lien loans since September 30, 2026, at public spreads and as BXSL has marked. View full size</span>
     </button>
 
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/private-credit-valuation-quarters.svg?v=20261208" data-lightbox-alt="Each quarter&#x27;s change in BXSL&#x27;s marks against the change at public spreads">
-      <img src="../assets/code/private-credit-valuation-quarters.svg?v=20261208" alt="Each quarter&#x27;s change in BXSL&#x27;s marks against the change at public spreads" loading="lazy">
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/private-credit-valuation-quarters.svg?v=20261209" data-lightbox-alt="Each quarter&#x27;s change in BXSL&#x27;s marks against the change at public spreads">
+      <img src="../assets/code/private-credit-valuation-quarters.svg?v=20261209" alt="Each quarter&#x27;s change in BXSL&#x27;s marks against the change at public spreads" loading="lazy">
       <span>02 &nbsp; Each quarter&#x27;s change in BXSL&#x27;s marks against the change at public spreads. View full size</span>
     </button>
   <!-- /live:pcv-gallery --></div>
@@ -148,7 +148,7 @@
           <div class="sidebar-inner">
             <div class="side-card"><h3>Code</h3><ul class="source-list">
     <li><a href="https://github.com/sswnair/private-credit-valuation" target="_blank" rel="noopener noreferrer">github.com/sswnair/private-credit-valuation</a></li>
-    <!-- live:pcv-report --><li><a href="reports/private-credit-valuation.html" target="_blank" rel="noopener">Report for December 8, 2026</a></li><!-- /live:pcv-report -->
+    <!-- live:pcv-report --><li><a href="reports/private-credit-valuation.html" target="_blank" rel="noopener">Report for December 9, 2026</a></li><!-- /live:pcv-report -->
   </ul></div>
             <div class="side-card"><h3>Run it</h3><pre class="run-block">private-credit download
 private-credit run
@@ -171,7 +171,7 @@ private-credit schedules</pre></div>
           <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
         </div>
         <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
-          <!-- live:pcv-lightbox --><img src="../assets/code/private-credit-valuation-live.svg?v=20261208" alt="" data-lightbox-image><!-- /live:pcv-lightbox -->
+          <!-- live:pcv-lightbox --><img src="../assets/code/private-credit-valuation-live.svg?v=20261209" alt="" data-lightbox-image><!-- /live:pcv-lightbox -->
         </div>
       </div>
     </div>
