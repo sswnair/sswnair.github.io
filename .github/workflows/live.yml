@@ -5,8 +5,20 @@ name: Live data
 # that day's ECB curves and iShares holdings, the UCITS monitor with the two
 # funds' latest holdings and NAVs, the private credit project with that
 # day's FRED rates and spreads, and the portfolio backtest with the latest
-# stock prices. "Run workflow" on the Actions tab runs it by
-# hand.
+# stock prices. "Run workflow" on the Actions tab runs it by hand.
+#
+# A project whose data source is down keeps its last good run on the site,
+# and code/live/status.json keeps the day each project last updated. The job
+# only fails, and GitHub only sends an email, when a project has gone more
+# than three weekdays without an update. Each project's step log says what
+# went wrong, and the run's summary page has a table of all four.
+#
+# The private credit step reads FRED's API with the repository secret
+# FRED_API_KEY (Settings > Secrets and variables > Actions), since FRED's
+# plain download stopped answering GitHub's servers in December 2026.
+#
+# Package versions come from live/constraints.txt, so a new release of
+# pandas or numpy can't break a run on its own.
 
 on:
   schedule:
@@ -20,10 +32,14 @@ concurrency:
   group: live-data
   cancel-in-progress: false
 
+env:
+  PIP_CONSTRAINT: ${{ github.workspace }}/live/constraints.txt
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
 
@@ -34,6 +50,7 @@ jobs:
       - name: Euro curve and rate risk
         id: euro_curve
         continue-on-error: true
+        timeout-minutes: 10
         run: |
           git clone --depth 1 https://github.com/sswnair/euro-curve-risk.git "$RUNNER_TEMP/euro-curve-risk"
           cd "$RUNNER_TEMP/euro-curve-risk"
@@ -45,6 +62,7 @@ jobs:
       - name: UCITS limit monitor
         id: ucits
         continue-on-error: true
+        timeout-minutes: 10
         run: |
           git clone --depth 1 https://github.com/sswnair/ucits-limit-monitor.git "$RUNNER_TEMP/ucits-limit-monitor"
           cd "$RUNNER_TEMP/ucits-limit-monitor"
@@ -56,10 +74,16 @@ jobs:
       - name: Private credit valuation
         id: private_credit
         continue-on-error: true
+        timeout-minutes: 10
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           git clone --depth 1 https://github.com/sswnair/private-credit-valuation.git "$RUNNER_TEMP/private-credit-valuation"
           cd "$RUNNER_TEMP/private-credit-valuation"
           pip install --quiet -e .
+          if [ -z "$FRED_API_KEY" ]; then
+            echo "::warning::No FRED_API_KEY secret, so this step uses FRED's plain download, which GitHub's servers often can't reach."
+          fi
           private-credit download --cache data/cache
           private-credit run --cache data/cache --out "$RUNNER_TEMP/live/private-credit-valuation"
           python scripts/make_figures.py --run "$RUNNER_TEMP/live/private-credit-valuation" --out "$RUNNER_TEMP/live/private-credit-valuation/figures"
@@ -67,11 +91,18 @@ jobs:
       - name: Portfolio construction backtest
         id: backtest
         continue-on-error: true
+        timeout-minutes: 12
         run: |
           git clone --depth 1 https://github.com/sswnair/portfolio-backtest.git "$RUNNER_TEMP/portfolio-backtest"
           cd "$RUNNER_TEMP/portfolio-backtest"
           pip install --quiet -e .
-          portfolio-backtest run --live --out "$RUNNER_TEMP/live/portfolio-backtest"
+          # Yahoo sometimes turns a request away for a minute or two.
+          for try in 1 2 3; do
+            portfolio-backtest run --live --out "$RUNNER_TEMP/live/portfolio-backtest" && break
+            if [ "$try" = 3 ]; then exit 1; fi
+            echo "Trying again in a minute."
+            sleep 60
+          done
           python scripts/make_figures.py --run "$RUNNER_TEMP/live/portfolio-backtest" --out "$RUNNER_TEMP/live/portfolio-backtest/figures"
 
       - name: Update the site
@@ -87,10 +118,17 @@ jobs:
             exit 0
           fi
           git commit -m "Live data, $(date -u +%Y-%m-%d)"
-          git push || (git pull --rebase && git push)
-
-      - name: Say which project didn't update
-        if: steps.euro_curve.outcome == 'failure' || steps.ucits.outcome == 'failure' || steps.private_credit.outcome == 'failure' || steps.backtest.outcome == 'failure'
-        run: |
-          echo "::error::Not updated today: euro curve ${{ steps.euro_curve.outcome }}, UCITS monitor ${{ steps.ucits.outcome }}, private credit ${{ steps.private_credit.outcome }}, backtest ${{ steps.backtest.outcome }}. The site keeps the last good run."
+          for try in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+          done
           exit 1
+
+      - name: Check every project is up to date
+        if: always()
+        run: >
+          python live/refresh.py --check
+          euro-curve-risk=${{ steps.euro_curve.outcome }}
+          ucits-limit-monitor=${{ steps.ucits.outcome }}
+          private-credit-valuation=${{ steps.private_credit.outcome }}
+          portfolio-backtest=${{ steps.backtest.outcome }}

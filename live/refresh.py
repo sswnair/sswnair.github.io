@@ -13,7 +13,14 @@ the parts of the pages marked
     <!-- live:NAME -->...<!-- /live:NAME -->
 
 A project whose outputs are missing or don't look right is left as it was,
-so the site keeps showing its last good run.
+so the site keeps showing its last good run. code/live/status.json keeps
+the day each project last reached the site, and
+
+    python live/refresh.py --check [NAME=OUTCOME ...]
+
+says how each project stands, with the workflow's step outcomes if given,
+and exits with code 1 when one has gone more than three weekdays without an
+update. A source that is down for a day or two doesn't fail the job.
 """
 
 from __future__ import annotations
@@ -22,12 +29,15 @@ import datetime as dt
 import html
 import json
 import math
+import os
 import pathlib
 import re
 import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+STATUS = ROOT / "code" / "live" / "status.json"
+STALE_WEEKDAYS = 3
 WORDS = ("none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 
 
@@ -547,7 +557,7 @@ def portfolio_backtest(out: pathlib.Path) -> dict[str, dict[str, str]]:
         + "\n              "
         + card_metric(f"{ms['sharpe']:.2f}", "Sharpe, maximum Sharpe")
         + "\n              "
-        + card_metric(signed_pct(since[leader]), f"{leader} since {dt.date.fromisoformat(start):%b} {dt.date.fromisoformat(start).day}")
+        + card_metric(signed_pct(since[leader]), f"{leader} since {dt.date.fromisoformat(start):%B} {dt.date.fromisoformat(start).day}")
         + "\n            "
     )
     return {
@@ -611,8 +621,61 @@ def refresh(outdir: pathlib.Path, root: pathlib.Path = ROOT) -> list[str]:
     return done
 
 
+def weekdays_between(start: dt.date, end: dt.date) -> int:
+    """The weekdays after start, up to and including end."""
+    return sum(1 for n in range(1, (end - start).days + 1) if (start + dt.timedelta(days=n)).weekday() < 5)
+
+
+def record(updated: list[str], today: dt.date, path: pathlib.Path = STATUS) -> dict:
+    """Note today as the last update of each project in updated. The file only
+    changes when a project updates, so a quiet day makes no commit."""
+    status = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    for name in PROJECTS:
+        status.setdefault(name, {"last_updated": None})
+        if name in updated:
+            status[name]["last_updated"] = today.isoformat()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(status, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return status
+
+
+def check(today: dt.date, outcomes: dict[str, str], path: pathlib.Path = STATUS, days: int = STALE_WEEKDAYS) -> tuple[list[str], list[str]]:
+    """A table of how each project stands, and the projects that have gone
+    more than `days` weekdays without an update."""
+    status = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    rows = ["| Project | This run | Last on the site | Weekdays since |", "| --- | --- | --- | --- |"]
+    stale = []
+    for name in PROJECTS:
+        last = (status.get(name) or {}).get("last_updated")
+        since = weekdays_between(dt.date.fromisoformat(last), today) if last else None
+        if since is None or since > days:
+            stale.append(name)
+        rows.append(f"| {name} | {outcomes.get(name, 'not run')} | {day(last) if last else 'never'} | {'' if since is None else since} |")
+    return rows, stale
+
+
+def main(argv: list[str]) -> int:
+    today = dt.datetime.now(dt.timezone.utc).date()
+    if len(argv) == 1 and not argv[0].startswith("-"):
+        record(refresh(pathlib.Path(argv[0])), today)
+        return 0
+    if argv and argv[0] == "--check":
+        outcomes = dict(arg.split("=", 1) for arg in argv[1:] if "=" in arg)
+        rows, stale = check(today, outcomes)
+        table = "\n".join(rows)
+        print(table)
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("## Live data\n\n" + table + "\n")
+        if stale:
+            print(f"::error::Not updated for more than {STALE_WEEKDAYS} weekdays: {', '.join(stale)}. "
+                  "The site still shows their last good run; the project's step in this run says what went wrong.")
+            return 1
+        return 0
+    print(__doc__)
+    return 1
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print(__doc__)
-        raise SystemExit(1)
-    refresh(pathlib.Path(sys.argv[1]))
+    raise SystemExit(main(sys.argv[1:]))

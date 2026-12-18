@@ -1,0 +1,14 @@
+{
+  "euro-curve-risk": {
+    "last_updated": "2026-12-07"
+  },
+  "portfolio-backtest": {
+    "last_updated": "2026-12-17"
+  },
+  "private-credit-valuation": {
+    "last_updated": "2026-12-11"
+  },
+  "ucits-limit-monitor": {
+    "last_updated": "2026-12-08"
+  }
+}

@@ -1,6 +1,6 @@
 # Sanjay Nair Finance Portfolio
 
-This repository hosts 22 finance case studies across corporate finance, equity research, investment banking, private markets, credit, real estate and portfolio management.
+This repository hosts 22 finance case studies across corporate finance, equity research, investment banking, private markets, credit, real estate and portfolio management, and the pages for six Python projects, each with its own repository.
 
 Each case presents its origin and model period alongside the question, structure, selected outputs, conclusion, public sources and limitations. Each case says whether it is academic work, the dissertation, or my own work on public data or hypothetical figures. Excel workbooks are kept private and are not included in this repository.
 
@@ -18,6 +18,6 @@ Project metadata and case pages are maintained as static site files.
 
 ## Live data
 
-Two of the code projects update themselves. Every weekday evening, `.github/workflows/live.yml` reruns the euro curve and UCITS projects with that day's public data, the ECB's curves and iShares' holdings and NAVs, and `live/refresh.py` puts the new reports, figures and headline numbers on their pages. If a source doesn't answer, the page keeps its last good run.
+Four of the code projects update themselves. Every weekday evening, `.github/workflows/live.yml` reruns the euro curve, UCITS, private credit and backtest projects with that day's public data: the ECB's curves, iShares' holdings and NAVs, FRED's rates and spreads, and the latest stock prices. `live/refresh.py` then puts the new reports, figures and headline numbers on their pages. If a source doesn't answer, the page keeps its last good run, and `code/live/status.json` keeps the day each project last updated. The job only fails, with an email from GitHub, when a project has gone more than three weekdays without an update. The private credit project reads FRED through its API with the repository secret `FRED_API_KEY`, and `live/constraints.txt` holds the package versions the projects were last tested with.
 
 View the live portfolio at [sswnair.github.io](https://sswnair.github.io/).
