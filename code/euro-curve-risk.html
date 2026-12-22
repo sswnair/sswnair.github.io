@@ -55,7 +55,7 @@
             <p class="case-eyebrow">Python project · Fixed income and rate risk</p>
             <h1>Euro Curve and Rate Risk</h1>
             <p class="case-summary">Prices the iShares Germany Govt Bond UCITS ETF, bond by bond, off the euro area AAA yield curve the ECB publishes every business day. Each price is checked against the one the fund publishes, and the tool measures the fund&#x27;s interest rate risk: DV01, key-rate DV01s and the six standard Basel rate shocks.</p>
-            <p class="case-context"><span>301 tests</span><!-- live:ecr-asof --><span>Holdings for December 17, 2026</span><!-- /live:ecr-asof --></p>
+            <p class="case-context"><span>301 tests</span><!-- live:ecr-asof --><span>Holdings for December 18, 2026</span><!-- /live:ecr-asof --></p>
           </div>
           <aside class="decision-card" aria-label="The question">
             <span>The question</span>
@@ -64,23 +64,23 @@
         </div>
         <div class="case-metrics"><!-- live:ecr-metrics -->
     <div class="case-metric">
-      <strong>€267.24m</strong>
+      <strong>€270.24m</strong>
       <span>Market value</span>
       <em>66 German government bonds</em>
     </div>
 
 
     <div class="case-metric">
-      <strong>€189,458</strong>
+      <strong>€191,370</strong>
       <span>DV01</span>
       <em>Per basis point</em>
     </div>
 
 
     <div class="case-metric">
-      <strong>−6.8 to +3.6bp</strong>
+      <strong>−7.6 to +4.1bp</strong>
       <span>Spread to the curve</span>
-      <em>Every bond, December 17, 2026</em>
+      <em>Every bond, December 18, 2026</em>
     </div>
 
 
@@ -97,9 +97,9 @@
       <div class="container case-layout">
         <article class="case-main">
           <section class="verdict-box"><!-- live:ecr-verdict -->
-            <span class="verdict-label caution">The curve prices all 66 bonds within 7bp</span>
+            <span class="verdict-label caution">The curve prices all 66 bonds within 8bp</span>
             <h2>What the latest data shows</h2>
-            <p>The fund&#x27;s holdings for December 17, 2026, as iShares published them: 66 German government bonds, €292.08m nominal, worth €267.24m. Priced off the ECB&#x27;s AAA curve for the same day, the bonds come to €101,354 less than at the fund&#x27;s own prices. Bond by bond, the spreads to the curve run from −6.8bp to +3.6bp. In seven of the eight green twin pairs, the green bond trades richer than its conventional twin.</p><p>The accrued interest inside iShares&#x27; market values matches the model to within 0.006 per 100 on every bond, including 10 new issues with a long first coupon still to come, and the fund&#x27;s published durations match to 0.005 years on average. With the spreads held fixed, a 225bp rise in rates costs €37.08m, 13.9% of the fund, while the same fall gains €49.99m.</p>
+            <p>The fund&#x27;s holdings for December 18, 2026, as iShares published them: 66 German government bonds, €295.38m nominal, worth €270.24m. Priced off the ECB&#x27;s AAA curve for the same day, the bonds come to €424,991 less than at the fund&#x27;s own prices. Bond by bond, the spreads to the curve run from −7.6bp to +4.1bp. In all eight green twin pairs, the green bond trades richer than its conventional twin.</p><p>The accrued interest inside iShares&#x27; market values matches the model to within 0.009 per 100 on every bond, including 10 new issues with a long first coupon still to come, and the fund&#x27;s published durations match to 0.005 years on average. With the spreads held fixed, a 225bp rise in rates costs €37.45m, 13.9% of the fund, while the same fall gains €50.49m.</p>
           <!-- /live:ecr-verdict --></section>
 
           <section>
@@ -113,18 +113,18 @@
             <h2>The report</h2>
             <p>Each run writes one self-contained HTML page and CSV files of the bonds, the comparison with the market, the key rates, the shocks and the curve. The site reruns it every weekday evening with that day's curve and holdings, so the report linked below and the figures on this page are the latest run, charts and tooltips included.</p>
             <div class="gallery"><!-- live:ecr-gallery -->
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-spreads.svg?v=20261217" data-lightbox-alt="Spread of each bond to the ECB&#x27;s AAA curve, by years to maturity">
-      <img src="../assets/code/euro-curve-risk-spreads.svg?v=20261217" alt="Spread of each bond to the ECB&#x27;s AAA curve, by years to maturity" loading="lazy">
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-spreads.svg?v=20261218" data-lightbox-alt="Spread of each bond to the ECB&#x27;s AAA curve, by years to maturity">
+      <img src="../assets/code/euro-curve-risk-spreads.svg?v=20261218" alt="Spread of each bond to the ECB&#x27;s AAA curve, by years to maturity" loading="lazy">
       <span>01 &nbsp; Spread of each bond to the ECB&#x27;s AAA curve, by years to maturity. View full size</span>
     </button>
 
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-curve.svg?v=20261217" data-lightbox-alt="The AAA zero curve on December 17, 2026 and a year earlier">
-      <img src="../assets/code/euro-curve-risk-curve.svg?v=20261217" alt="The AAA zero curve on December 17, 2026 and a year earlier" loading="lazy">
-      <span>02 &nbsp; The AAA zero curve on December 17, 2026 and a year earlier. View full size</span>
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-curve.svg?v=20261218" data-lightbox-alt="The AAA zero curve on December 18, 2026 and a year earlier">
+      <img src="../assets/code/euro-curve-risk-curve.svg?v=20261218" alt="The AAA zero curve on December 18, 2026 and a year earlier" loading="lazy">
+      <span>02 &nbsp; The AAA zero curve on December 18, 2026 and a year earlier. View full size</span>
     </button>
 
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-shocks.svg?v=20261217" data-lightbox-alt="The six rate shocks, full revaluation against the key-rate estimate">
-      <img src="../assets/code/euro-curve-risk-shocks.svg?v=20261217" alt="The six rate shocks, full revaluation against the key-rate estimate" loading="lazy">
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/euro-curve-risk-shocks.svg?v=20261218" data-lightbox-alt="The six rate shocks, full revaluation against the key-rate estimate">
+      <img src="../assets/code/euro-curve-risk-shocks.svg?v=20261218" alt="The six rate shocks, full revaluation against the key-rate estimate" loading="lazy">
       <span>03 &nbsp; The six rate shocks, full revaluation against the key-rate estimate. View full size</span>
     </button>
   <!-- /live:ecr-gallery --></div>
@@ -153,7 +153,7 @@
           <div class="sidebar-inner">
             <div class="side-card"><h3>Code</h3><ul class="source-list">
     <li><a href="https://github.com/sswnair/euro-curve-risk" target="_blank" rel="noopener noreferrer">github.com/sswnair/euro-curve-risk</a></li>
-    <!-- live:ecr-report --><li><a href="reports/euro-curve-risk.html" target="_blank" rel="noopener">Report for December 17, 2026</a></li><!-- /live:ecr-report -->
+    <!-- live:ecr-report --><li><a href="reports/euro-curve-risk.html" target="_blank" rel="noopener">Report for December 18, 2026</a></li><!-- /live:ecr-report -->
   </ul></div>
             <div class="side-card"><h3>Run it</h3><pre class="run-block">eurocurve run --sample
 eurocurve download
@@ -177,7 +177,7 @@ eurocurve run --data data/latest</pre></div>
           <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
         </div>
         <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
-          <!-- live:ecr-lightbox --><img src="../assets/code/euro-curve-risk-spreads.svg?v=20261217" alt="" data-lightbox-image><!-- /live:ecr-lightbox -->
+          <!-- live:ecr-lightbox --><img src="../assets/code/euro-curve-risk-spreads.svg?v=20261218" alt="" data-lightbox-image><!-- /live:ecr-lightbox -->
         </div>
       </div>
     </div>
