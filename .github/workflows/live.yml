@@ -6,8 +6,9 @@ name: Live data
 # funds' latest holdings and NAVs, the private credit project with that
 # day's FRED rates and spreads, the portfolio backtest with the latest
 # stock prices, the value screener with three funds' latest holdings and
-# the companies' latest filings, and the performance review with that day's
-# index fund prices and any report WSIB has posted since the last run.
+# the companies' latest filings, the performance review with that day's
+# index fund prices and any report WSIB has posted since the last run, and
+# the LP secondaries project with the S&P 500's latest close on FRED.
 # "Run workflow" on the Actions tab runs it by hand.
 #
 # A project whose data source is down keeps its last good run on the site,
@@ -16,8 +17,8 @@ name: Live data
 # than three weekdays without an update. Each project's step log says what
 # went wrong, and the run's summary page has a table of all of them.
 #
-# The private credit and value screener steps read FRED's API with the
-# repository secret FRED_API_KEY (Settings > Secrets and variables >
+# The private credit, value screener and LP secondaries steps read FRED's
+# API with the repository secret FRED_API_KEY (Settings > Secrets and variables >
 # Actions), since FRED's plain download stopped answering GitHub's servers
 # in December 2026. The value screener also needs the secret SEC_USER_AGENT,
 # a name and email address: the SEC asks every program that downloads from
@@ -25,7 +26,9 @@ name: Live data
 # since 2014 and the newer ESEF reports) in the Actions cache, so only the
 # first run fetches the history. The performance review keeps WSIB's and
 # Oregon's reports in the Actions cache the same way; reports that WSIB has
-# taken off its website come from the project's own sample.
+# taken off its website come from the project's own sample. The LP
+# secondaries project keeps WSIB's private equity reports there too, and its
+# repository holds every report since March 2023 as one table.
 #
 # Package versions come from live/constraints.txt, so a new release of
 # pandas or numpy can't break a run on its own.
@@ -192,6 +195,43 @@ jobs:
           path: ~/portfolio-performance-cache
           key: portfolio-performance-${{ github.run_id }}-${{ github.run_attempt }}
 
+      - name: Restore the LP secondaries downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/lp-secondaries-cache
+          key: lp-secondaries-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lp-secondaries-
+
+      - name: LP secondaries pricing
+        id: secondaries
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          git clone --depth 1 https://github.com/sswnair/lp-secondaries-pricing.git "$RUNNER_TEMP/lp-secondaries-pricing"
+          cd "$RUNNER_TEMP/lp-secondaries-pricing"
+          pip install --quiet -e ".[pdf]"
+          if [ -z "$FRED_API_KEY" ]; then
+            echo "::warning::No FRED_API_KEY secret, so this step uses FRED's plain download, which GitHub's servers often can't reach."
+          fi
+          # The project reads and writes data/cache, so point that at the
+          # Actions cache. The download fetches the FRED series every time and
+          # only the WSIB reports it doesn't have; a series that fails keeps
+          # yesterday's copy, and the run says how current each source is.
+          mkdir -p ~/lp-secondaries-cache
+          ln -s ~/lp-secondaries-cache data/cache
+          secondaries download || echo "::warning::Some downloads failed, so the run uses what the cache holds."
+          secondaries run --out "$RUNNER_TEMP/live/lp-secondaries-pricing"
+          python scripts/make_figures.py --out "$RUNNER_TEMP/live/lp-secondaries-pricing/figures"
+
+      - name: Save the LP secondaries downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/lp-secondaries-cache
+          key: lp-secondaries-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Update the site
         run: python live/refresh.py "$RUNNER_TEMP/live"
 
@@ -221,3 +261,4 @@ jobs:
           portfolio-backtest=${{ steps.backtest.outcome }}
           global-value-screener=${{ steps.screener.outcome }}
           portfolio-performance=${{ steps.performance.outcome }}
+          lp-secondaries-pricing=${{ steps.secondaries.outcome }}

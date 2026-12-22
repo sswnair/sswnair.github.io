@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a Python model that values the Washington State Investment Board's buyout fund interests at secondary market prices, fund by fund, from WSIB's own reports, Jefferies' published prices and the market's last close.">
+  <meta name="theme-color" content="#0b1f33">
+  <meta property="og:title" content="LP Secondaries Pricing | Sanjay Nair, CFA">
+  <meta property="og:description" content="I built a Python model that values the Washington State Investment Board's buyout fund interests at secondary market prices, fund by fund, from WSIB's own reports, Jefferies' published prices and the market's last close.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sswnair.github.io/code/lp-secondaries-pricing.html">
+  <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LP Secondaries Pricing | Sanjay Nair, CFA">
+  <meta name="twitter:description" content="I built a Python model that values the Washington State Investment Board's buyout fund interests at secondary market prices, fund by fund, from WSIB's own reports, Jefferies' published prices and the market's last close.">
+  <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <title>LP Secondaries Pricing | Sanjay Nair, CFA</title>
+  <link rel="canonical" href="https://sswnair.github.io/code/lp-secondaries-pricing.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
+  <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "LP Secondaries Pricing", "description": "I built a Python model that values the Washington State Investment Board's buyout fund interests at secondary market prices, fund by fund, from WSIB's own reports, Jefferies' published prices and the market's last close.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/lp-secondaries-pricing", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/lp-secondaries-pricing.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Sanjay Nair home">
+        <span class="brand-mark">SN</span>
+        <span>Sanjay Nair, CFA</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-button>Menu</button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Case studies</a>
+        <a href="../index.html#code">Code</a>
+        <a href="../index.html#approach">How I work</a>
+        <a class="nav-contact" href="mailto:sswnair@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../index.html#code">← Back to the code projects</a>
+        <div class="case-title-grid">
+          <div>
+            <p class="case-eyebrow">Python project · Private equity secondaries</p>
+            <h1>LP Secondaries Pricing</h1>
+            <p class="case-summary">Values the Washington State Investment Board&#x27;s buyout fund interests at secondary market prices, fund by fund, the way a secondaries buyer prices LP interests. Every input is real: WSIB&#x27;s own fund-by-fund reports, Jefferies&#x27; published secondary prices, WSIB&#x27;s returns and allocation, and market data to the last close.</p>
+            <p class="case-context"><span>86 tests</span><!-- live:lps-asof --><span>WSIB's report for June 30, 2026, market to December 17, 2026</span><!-- /live:lps-asof --></p>
+          </div>
+          <aside class="decision-card" aria-label="The question">
+            <span>The question</span>
+            <p>What would WSIB&#x27;s buyout funds fetch in the secondary market today, and what would a buyer earn at that price?</p>
+          </aside>
+        </div>
+        <div class="case-metrics"><!-- live:lps-metrics -->
+    <div class="case-metric">
+      <strong>90.3%</strong>
+      <span>Value at secondary prices</span>
+      <em>$29.88bn on December 17, 2026</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>12.1%</strong>
+      <span>Buyer&#x27;s IRR at that price</span>
+      <em>Long-run pace; 6.2% at the recent pace</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>112.7%</strong>
+      <span>Worth to WSIB at 7.25%</span>
+      <em>Its assumed return, long-run pace</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>1.9 to 2.4</strong>
+      <span>Points off Jefferies&#x27; prices by age</span>
+      <em>2023 and 2024; one growth rate: 14.6 to 15.6</em>
+    </div>
+  <!-- /live:lps-metrics --></div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="container case-layout">
+        <article class="case-main">
+          <section class="verdict-box"><!-- live:lps-verdict -->
+            <span class="verdict-label neutral">The market prices WSIB&#x27;s buyout funds at 90.3% of NAV</span>
+            <h2>What the latest data shows</h2>
+            <p>WSIB&#x27;s report for June 30, 2026 lists 148 buyout funds with at least $1m of NAV: $33.10bn of NAV and $9.89bn still to be called, from vintages 2005 to 2026. At Jefferies&#x27; buyout price for the first half of 2026, 91% of NAV, moved to December 17, 2026 with the S&amp;P 500 (−4.0% since June 30), they are worth $29.88bn, 90.3% of their June 30 NAV.</p><p>A buyer paying that price earns an IRR of 12.1% if NAV grows at the private equity program&#x27;s 10-year return of 13.64% a year, and 6.2% at the 7.61% a year WSIB&#x27;s buyout NAV has grown since 2023. Discounted at WSIB&#x27;s 7.25% assumed return, the same cash flows are worth 112.7% of NAV at the long-run pace, $7.44bn more than the market pays.</p>
+          <!-- /live:lps-verdict --></section>
+
+          <section>
+            <p class="section-kicker">Work completed</p>
+            <h2>How it works</h2>
+            <div class="two-col-lists"><div><h3>The funds</h3><ul class="clean-list"><li>Every WSIB quarterly private equity report since March 2023 read into one fund-by-quarter panel, each strategy subtotal checked against its funds</li><li>Renamed funds linked across reports, and WSIB&#x27;s own secondary purchases left out of the estimates</li><li>How buyout funds call capital, distribute and grow at each age, estimated from WSIB&#x27;s own funds</li><li>Every fund projected quarter by quarter in the Takahashi-Alexander structure</li><li>NAVs moved from the report date to the last close with the S&amp;P 500</li></ul></div><div><h3>The prices</h3><ul class="clean-list"><li>One discount rate calibrated to Jefferies&#x27; latest buyout price, with no fund valued above its NAV</li><li>The model against Jefferies&#x27; prices by fund age</li><li>The buyer&#x27;s IRR, multiple and payback at each price, and what moves the value</li><li>What the funds are worth to WSIB at its own assumed return</li><li>Past market prices tested against the cash flows WSIB then reported, and the cash flow model tested out of sample</li></ul></div></div>
+          </section>
+
+          <section>
+            <p class="section-kicker">Output</p>
+            <h2>The report</h2>
+            <p>Each run writes one self-contained HTML report, a summary that says how current each source is, and a CSV file for every table. The site reruns it every weekday evening on the S&amp;P 500&#x27;s latest close on FRED, and reads a new WSIB report on the first run after it is posted.</p>
+            <div class="gallery"><!-- live:lps-gallery -->
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/lp-secondaries-pricing-daily.svg?v=20261217" data-lightbox-alt="The funds&#x27; secondary market value each trading day since June 30, 2026">
+      <img src="../assets/code/lp-secondaries-pricing-daily.svg?v=20261217" alt="The funds&#x27; secondary market value each trading day since June 30, 2026" loading="lazy">
+      <span>01 &nbsp; The funds&#x27; secondary market value each trading day since June 30, 2026. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/lp-secondaries-pricing-implied.svg?v=20261217" data-lightbox-alt="The buyer&#x27;s IRR implied by market prices, and the 10-year Treasury">
+      <img src="../assets/code/lp-secondaries-pricing-implied.svg?v=20261217" alt="The buyer&#x27;s IRR implied by market prices, and the 10-year Treasury" loading="lazy">
+      <span>02 &nbsp; The buyer&#x27;s IRR implied by market prices, and the 10-year Treasury. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/lp-secondaries-pricing-age-check.svg?v=20261217" data-lightbox-alt="Buyout prices by fund age, 2024: market and model">
+      <img src="../assets/code/lp-secondaries-pricing-age-check.svg?v=20261217" alt="Buyout prices by fund age, 2024: market and model" loading="lazy">
+      <span>03 &nbsp; Buyout prices by fund age, 2024: market and model. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/lp-secondaries-pricing-backtest.svg?v=20261217" data-lightbox-alt="WSIB&#x27;s buyout funds at each market price, and the returns that followed">
+      <img src="../assets/code/lp-secondaries-pricing-backtest.svg?v=20261217" alt="WSIB&#x27;s buyout funds at each market price, and the returns that followed" loading="lazy">
+      <span>04 &nbsp; WSIB&#x27;s buyout funds at each market price, and the returns that followed. View full size</span>
+    </button>
+  <!-- /live:lps-gallery --></div>
+            <a class="report-link" href="reports/lp-secondaries-pricing.html" target="_blank" rel="noopener">Open the latest report</a>
+          </section>
+
+          <section>
+            <p class="section-kicker">Code</p>
+            <h2>How the code is organized</h2>
+            <dl class="module-list"><div><dt>sources.py</dt><dd>Downloads WSIB&#x27;s reports and the FRED series, cached as raw files</dd></div><div><dt>wsib.py</dt><dd>The WSIB parser, subtotal checks, fund links and quarterly cash flows</dd></div><div><dt>data.py</dt><dd>Loads the panel, adding newer reports from the cache, and the hand-entered figures and market data</dd></div><div><dt>profiles.py</dt><dd>Call, distribution and growth rates by age, and the S&amp;P 500 regression</dd></div><div><dt>cashflows.py</dt><dd>The quarterly projection in the Takahashi-Alexander structure</dd></div><div><dt>pricing.py</dt><dd>Present values with the NAV cap, IRR, MOIC, implied rates, deferrals and the market adjustment</dd></div><div><dt>market.py</dt><dd>Jefferies&#x27; prices, age buckets and the market-implied rates</dd></div><div><dt>deal.py</dt><dd>Holdings, their summary and the buyer&#x27;s cash</dd></div><div><dt>backtest.py</dt><dd>Market prices against what followed, and the out-of-sample forecast check</dd></div><div><dt>pipeline.py</dt><dd>One run from data to results</dd></div><div><dt>charts.py</dt><dd>Inline SVG charts</dd></div><div><dt>report.py</dt><dd>The HTML report, the summary and the CSV files</dd></div><div><dt>cli.py</dt><dd>The command line</dd></div></dl>
+          </section>
+
+          <section>
+            <p class="section-kicker">Limits</p>
+            <h2>What it leaves out</h2>
+            <ul class="clean-list"><li>Company-by-company work. A buyer would value the largest companies in the biggest funds one by one; here every fund follows the rates for its age.</li><li>Strategies other than buyout. WSIB&#x27;s venture and credit funds are mostly old, with too few young funds to estimate rates by age, and Jefferies publishes prices by age for buyout only.</li><li>A buyer&#x27;s fees, carried interest, fund-level leverage, currency and taxes. The returns are on the fund interests themselves.</li><li>Calls and distributions since the report date, which a secondary trade adjusts for at closing.</li><li>Uncertainty in the estimates. The 13 quarters cover one market environment.</li><li>S&amp;P 500 levels. S&amp;P Dow Jones Indices does not allow them to be republished, so the outputs show only returns.</li></ul>
+          </section>
+
+          <section class="case-actions">
+            <a class="button" href="https://github.com/sswnair/lp-secondaries-pricing" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+            <a class="button secondary" href="mailto:sswnair@gmail.com?subject=LP%20Secondaries%20Pricing%20discussion">Email about this project</a>
+          </section>
+        </article>
+
+        <aside class="case-sidebar" aria-label="Project resources">
+          <div class="sidebar-inner">
+            <div class="side-card"><h3>Code</h3><ul class="source-list">
+    <li><a href="https://github.com/sswnair/lp-secondaries-pricing" target="_blank" rel="noopener noreferrer">github.com/sswnair/lp-secondaries-pricing</a></li>
+    <!-- live:lps-report --><li><a href="reports/lp-secondaries-pricing.html" target="_blank" rel="noopener">Report for December 17, 2026</a></li><!-- /live:lps-report -->
+  </ul></div>
+            <div class="side-card"><h3>Run it</h3><pre class="run-block">secondaries run --sample
+secondaries download
+secondaries run</pre></div>
+            <div class="side-card"><h3>Data</h3><ul class="source-list">
+    <li><a href="https://sib.wa.gov/reports.html" target="_blank" rel="noopener noreferrer">WSIB private equity and quarterly reports</a></li>
+    <li><a href="https://www.jefferies.com/wp-content/uploads/sites/4/2026/07/Jefferies-Global-Secondary-Market-Review-July-2026.pdf" target="_blank" rel="noopener noreferrer">Jefferies, Global Secondary Market Review, July 2026</a></li>
+    <li><a href="https://fred.stlouisfed.org/series/SP500" target="_blank" rel="noopener noreferrer">S&amp;P 500, FRED</a></li>
+    <li><a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener noreferrer">10-year Treasury yield, FRED</a></li>
+    <li><a href="https://leg.wa.gov/media/n0tpllbw/i-summary-of-key-results.pdf" target="_blank" rel="noopener noreferrer">Office of the State Actuary, 2024 valuation</a></li>
+  </ul></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size report" hidden data-lightbox>
+      <div class="lightbox-content">
+        <div class="lightbox-controls">
+          <button class="lightbox-zoom" type="button" aria-pressed="false" data-lightbox-zoom>View actual size</button>
+          <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+        </div>
+        <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
+          <!-- live:lps-lightbox --><img src="../assets/code/lp-secondaries-pricing-daily.svg?v=20261217" alt="" data-lightbox-image><!-- /live:lps-lightbox -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© <span data-year></span> Sanjay Nair. Finance portfolio.</span>
+      <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
+    </div>
+  </footer>
+</body>
+</html>

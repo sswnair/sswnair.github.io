@@ -707,9 +707,9 @@ PP_FIGURES = ("estimate", "attribution", "private-equity")
 PP_WORDS = {4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
 
 
-def usd_bn(value: float) -> str:
-    """194285377765.9 is '$194.3bn'."""
-    return f"${value / 1e9:,.1f}bn"
+def usd_bn(value: float, digits: int = 1) -> str:
+    """194285377765.9 is '$194.3bn', or '$194.29bn' with digits=2."""
+    return f"${value / 1e9:,.{digits}f}bn"
 
 
 def month_day(iso: str) -> str:
@@ -860,6 +860,107 @@ def performance(out: pathlib.Path) -> dict[str, dict[str, str]]:
     }
 
 
+# ---------------------------------------------------------------------------
+# LP secondaries pricing
+# ---------------------------------------------------------------------------
+
+LPS_FIGURES = ("daily", "implied", "age_check", "backtest")
+
+
+def half_year(period: str) -> str:
+    """'H1 2026' is 'the first half of 2026', 'FY 2024' is '2024'."""
+    kind, _, year = period.partition(" ")
+    return {"H1": f"the first half of {year}", "H2": f"the second half of {year}", "FY": year}.get(kind, period)
+
+
+def lp_secondaries(out: pathlib.Path) -> dict[str, dict[str, str]]:
+    """The blocks for the LP secondaries page and its card, and the files to copy."""
+    s = json.loads((out / "summary.json").read_text())
+    rmse, flat = s.get("age_check_rmse"), s.get("age_check_rmse_constant_growth")
+    if not s.get("funds") or s.get("value") is None or not s.get("irr") or not isinstance(rmse, dict) or not rmse \
+            or not isinstance(flat, dict) or not flat:
+        raise ValueError("the run has no valued funds or no check against prices by age")
+    report = out / "report.html"
+    figures = {name: out / "figures" / f"{name}.svg" for name in LPS_FIGURES}
+    missing = [str(p) for p in (report, *figures.values()) if not p.exists()]
+    if missing:
+        raise ValueError(f"the run is missing {', '.join(missing)}")
+
+    asof = s["data_as_of"]
+    priced, reported = s["pricing_date"], s["reference_date"]
+    version = priced.replace("-", "")
+    value, nav, irr, growth, hold = s["value"], s["nav"], s["irr"], s["growth_levels"], s["hold_value"]
+    assumed = pct(s["assumed_return"], 2)
+    years = " and ".join(half_year(k) for k in rmse)
+    gap = (hold["base"] - value) * nav
+
+    metrics = (
+        metric(pct(value, 1), "Value at secondary prices", f"{usd_bn(s['value_dollars'], 2)} on {day(priced)}")
+        + "\n"
+        + metric(pct(irr["base"], 1), "Buyer's IRR at that price", f"Long-run pace; {pct(irr['recent'], 1)} at the recent pace")
+        + "\n"
+        + metric(pct(hold["base"], 1), f"Worth to WSIB at {assumed}", "Its assumed return, long-run pace")
+        + "\n"
+        + metric(f"{min(rmse.values()) * 100:.1f} to {max(rmse.values()) * 100:.1f}", "Points off Jefferies' prices by age",
+                 f"{years}; one growth rate: {min(flat.values()) * 100:.1f} to {max(flat.values()) * 100:.1f}")
+        + "  "
+    )
+    label = f"The market prices WSIB's buyout funds at {pct(value, 1)} of NAV"
+    p1 = (
+        f"WSIB's report for {day(reported)} lists {s['funds']} buyout funds with at least $1m of NAV: "
+        f"{usd_bn(nav, 2)} of NAV and {usd_bn(s['unfunded'], 2)} still to be called, from vintages {s['vintage_from']} to "
+        f"{s['vintage_to']}. At Jefferies' buyout price for {half_year(s['market_period'])}, {s['market_price']:.0%} of NAV, "
+        f"moved to {day(priced)} with the S&P 500 ({signed_pct(s['sp500_since_reference'])} since {month_day(reported)}), "
+        f"they are worth {usd_bn(s['value_dollars'], 2)}, {pct(value, 1)} of their {month_day(reported)} NAV."
+    )
+    p2 = (
+        f"A buyer paying that price earns an IRR of {pct(irr['base'], 1)} if NAV grows at the private equity program's "
+        f"10-year return of {pct(growth['base'], 2)} a year, and {pct(irr['recent'], 1)} at the {pct(growth['recent'], 2)} a year "
+        f"WSIB's buyout NAV has grown since 2023. Discounted at WSIB's {assumed} assumed return, the same cash flows are worth "
+        f"{pct(hold['base'], 1)} of NAV at the long-run pace, {usd_bn(abs(gap), 2)} {'more' if gap >= 0 else 'less'} "
+        f"than the market pays."
+    )
+    verdict = (
+        f'\n            <span class="verdict-label neutral">{esc(label)}</span>\n'
+        "            <h2>What the latest data shows</h2>\n"
+        f"            <p>{esc(p1)}</p><p>{esc(p2)}</p>\n          "
+    )
+    src = {name: f"../assets/code/lp-secondaries-pricing-{name.replace('_', '-')}.svg?v={version}" for name in figures}
+    gallery = (
+        gallery_button(1, src["daily"], f"The funds' secondary market value each trading day since {day(reported)}")
+        + gallery_button(2, src["implied"], "The buyer's IRR implied by market prices, and the 10-year Treasury")
+        + gallery_button(3, src["age_check"], "Buyout prices by fund age, 2024: market and model")
+        + gallery_button(4, src["backtest"], "WSIB's buyout funds at each market price, and the returns that followed")
+        + "  "
+    )
+    pill = f'<span class="verdict-pill neutral">Priced at {esc(pct(value, 1))} of NAV</span>'
+    card = (
+        "\n              "
+        + card_metric(usd_bn(s["value_dollars"], 2), f"Value on {month_day(priced)}")
+        + "\n              "
+        + card_metric(pct(irr["base"], 1), "Buyer's IRR at that price")
+        + "\n              "
+        + card_metric(pct(hold["base"], 1), f"Worth to WSIB at {assumed}")
+        + "\n            "
+    )
+    return {
+        "page": {
+            "lps-asof": f"<span>WSIB's report for {day(reported)}, market to {day(asof['market_data'])}</span>",
+            "lps-metrics": metrics,
+            "lps-verdict": verdict,
+            "lps-gallery": gallery,
+            "lps-lightbox": f'<img src="{src["daily"]}" alt="" data-lightbox-image>',
+            "lps-report": f'<li><a href="reports/lp-secondaries-pricing.html" target="_blank" rel="noopener">Report for {day(priced)}</a></li>',
+        },
+        "index": {"lps-card-pill": pill, "lps-card-metrics": card},
+        "copy": {
+            report: ROOT / "code" / "reports" / "lp-secondaries-pricing.html",
+            **{p: ROOT / "assets" / "code" / f"lp-secondaries-pricing-{name.replace('_', '-')}.svg" for name, p in figures.items()},
+        },
+        "summary": s,
+    }
+
+
 PROJECTS = {
     "euro-curve-risk": euro_curve,
     "ucits-limit-monitor": ucits,
@@ -867,6 +968,7 @@ PROJECTS = {
     "portfolio-backtest": portfolio_backtest,
     "global-value-screener": value_screener,
     "portfolio-performance": performance,
+    "lp-secondaries-pricing": lp_secondaries,
 }
 
 
