@@ -1,0 +1,186 @@
+{
+  "as_of": "2026-12-18",
+  "companies": 1110,
+  "scored": 808,
+  "picks": {
+    "S&P 500": [
+      "UNH",
+      "ACN",
+      "CRM",
+      "MDT",
+      "BMY",
+      "CVS",
+      "CMCSA",
+      "ELV",
+      "ADBE",
+      "INTU",
+      "GM",
+      "HPE",
+      "ACGL",
+      "DHI",
+      "MTB",
+      "CTSH",
+      "EIX",
+      "CFG",
+      "RF",
+      "EXE",
+      "SNA",
+      "LDOS",
+      "KEY",
+      "SWK",
+      "EG",
+      "TXT",
+      "DECK",
+      "CPT",
+      "UHS",
+      "LULU",
+      "APTV",
+      "AOS",
+      "MGM"
+    ],
+    "FTSE 100": [
+      "NWG",
+      "HLN",
+      "IAG",
+      "SBRY",
+      "ICG",
+      "JD."
+    ],
+    "STOXX Europe 600": [
+      "NWG",
+      "HLN",
+      "BNP",
+      "IAG",
+      "GLE",
+      "AD",
+      "SBRY",
+      "ERIC B",
+      "ICG",
+      "ACA",
+      "ELIS",
+      "SBMO",
+      "NEX",
+      "INCH",
+      "RUI",
+      "ALO",
+      "GRF",
+      "SOP",
+      "BWY",
+      "FR"
+    ]
+  },
+  "coverage": {
+    "S&P 500": {
+      "companies": 500,
+      "scored": 463,
+      "weight_scored": 0.9346314514852355,
+      "picks": 33
+    },
+    "FTSE 100": {
+      "companies": 101,
+      "scored": 87,
+      "weight_scored": 0.9622786865819972,
+      "picks": 6
+    },
+    "STOXX Europe 600": {
+      "companies": 600,
+      "scored": 342,
+      "weight_scored": 0.632446617112025,
+      "picks": 20
+    }
+  },
+  "regions": {
+    "US": {
+      "scored": 463,
+      "cheap": 53,
+      "sound": 41,
+      "picks": 33,
+      "growth_failed": 5,
+      "growth_unchecked": 3,
+      "growth_checked": 26,
+      "median_implied_growth": -0.04679050262452008,
+      "median_revenue_cagr": 0.0547423054301569,
+      "largest_gaps": [
+        {
+          "name": "General Motors",
+          "ticker": "GM",
+          "implied_growth": -0.18048047298452544,
+          "revenue_cagr": 0.05685834354915076
+        },
+        {
+          "name": "Lululemon Athletica",
+          "ticker": "LULU",
+          "implied_growth": -0.10954789196623695,
+          "revenue_cagr": 0.11034694078962404
+        },
+        {
+          "name": "Intuit",
+          "ticker": "INTU",
+          "implied_growth": -0.07155084326710622,
+          "revenue_cagr": 0.14286998540558393
+        }
+      ]
+    },
+    "Europe": {
+      "scored": 345,
+      "cheap": 40,
+      "sound": 32,
+      "picks": 21,
+      "growth_failed": 5,
+      "growth_unchecked": 6,
+      "growth_checked": 17,
+      "median_implied_growth": -0.07883591435811495,
+      "median_revenue_cagr": 0.03452449704657301,
+      "largest_gaps": [
+        {
+          "name": "ICG",
+          "ticker": "ICG",
+          "implied_growth": -0.11757668808880488,
+          "revenue_cagr": 0.17477031999860082
+        },
+        {
+          "name": "SBM Offshore",
+          "ticker": "SBMO",
+          "implied_growth": -0.1667371078702368,
+          "revenue_cagr": 0.06310299019789789
+        },
+        {
+          "name": "JD Sports Fashion",
+          "ticker": "JD.",
+          "implied_growth": -0.14167723344675032,
+          "revenue_cagr": 0.07738045446645492
+        }
+      ]
+    }
+  },
+  "freshness": {
+    "holdings": "2026-12-18",
+    "sec": "2026-12-21",
+    "esef": "2026-12-17",
+    "prices": "2026-11-30",
+    "fx": "2026-12-22",
+    "yields": {
+      "USD": "2026-12-18",
+      "EUR": "2026-11-01",
+      "GBP": "2026-11-01",
+      "CHF": "2026-11-01",
+      "SEK": "2026-11-01",
+      "DKK": "2026-10-01",
+      "NOK": "2026-11-01",
+      "PLN": "2026-11-01"
+    },
+    "erp": "2026-12-01",
+    "country_risk": "2026-07-01"
+  },
+  "backtest": {
+    "months": 143,
+    "start": "2015-01",
+    "end": "2026-11",
+    "picks_annual": 0.10554303920021146,
+    "scored_annual": 0.11481505069295417,
+    "value_annual": 0.1076730518651019,
+    "index_annual": 0.12695096315059784,
+    "ic": -0.0039986120089505126,
+    "ic_t": -0.3131408065573898
+  }
+}

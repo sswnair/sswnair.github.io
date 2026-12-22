@@ -4,8 +4,10 @@ name: Live data
 # data and put their latest results on the site: the euro curve project with
 # that day's ECB curves and iShares holdings, the UCITS monitor with the two
 # funds' latest holdings and NAVs, the private credit project with that
-# day's FRED rates and spreads, and the portfolio backtest with the latest
-# stock prices. "Run workflow" on the Actions tab runs it by hand.
+# day's FRED rates and spreads, the portfolio backtest with the latest
+# stock prices, and the value screener with three funds' latest holdings
+# and the companies' latest filings. "Run workflow" on the Actions tab runs
+# it by hand.
 #
 # A project whose data source is down keeps its last good run on the site,
 # and code/live/status.json keeps the day each project last updated. The job
@@ -13,9 +15,14 @@ name: Live data
 # than three weekdays without an update. Each project's step log says what
 # went wrong, and the run's summary page has a table of all four.
 #
-# The private credit step reads FRED's API with the repository secret
-# FRED_API_KEY (Settings > Secrets and variables > Actions), since FRED's
-# plain download stopped answering GitHub's servers in December 2026.
+# The private credit and value screener steps read FRED's API with the
+# repository secret FRED_API_KEY (Settings > Secrets and variables >
+# Actions), since FRED's plain download stopped answering GitHub's servers
+# in December 2026. The value screener also needs the secret SEC_USER_AGENT,
+# a name and email address: the SEC asks every program that downloads from
+# EDGAR to identify itself. It keeps its downloads (the month-end holdings
+# since 2014 and the newer ESEF reports) in the Actions cache, so only the
+# first run fetches the history.
 #
 # Package versions come from live/constraints.txt, so a new release of
 # pandas or numpy can't break a run on its own.
@@ -39,7 +46,7 @@ env:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v5
 
@@ -105,6 +112,46 @@ jobs:
           done
           python scripts/make_figures.py --run "$RUNNER_TEMP/live/portfolio-backtest" --out "$RUNNER_TEMP/live/portfolio-backtest/figures"
 
+      - name: Restore the value screener's downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/value-screener-cache
+          key: value-screener-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: value-screener-
+
+      - name: Global value screener
+        id: screener
+        continue-on-error: true
+        timeout-minutes: 60
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "::error::Add the repository secret SEC_USER_AGENT, a name and email address, so that the SEC accepts the downloads."
+            exit 1
+          fi
+          git clone --depth 1 https://github.com/sswnair/global-value-screener.git "$RUNNER_TEMP/global-value-screener"
+          cd "$RUNNER_TEMP/global-value-screener"
+          pip install --quiet -e .
+          # A source that is down for the day leaves yesterday's file in the cache.
+          value-screener download --cache ~/value-screener-cache || echo "::warning::The download stopped early, so the run uses what the cache holds."
+          value-screener run --cache ~/value-screener-cache --out "$RUNNER_TEMP/live/global-value-screener"
+          python scripts/make_figures.py --run "$RUNNER_TEMP/live/global-value-screener" --out "$RUNNER_TEMP/live/global-value-screener/figures"
+
+      - name: Trim the value screener's downloads
+        if: always()
+        run: |
+          # Keep a week of daily holdings files; the run reads the latest.
+          find ~/value-screener-cache/holdings -name '*.json' -mtime +6 -delete 2>/dev/null || true
+
+      - name: Save the value screener's downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/value-screener-cache
+          key: value-screener-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Update the site
         run: python live/refresh.py "$RUNNER_TEMP/live"
 
@@ -132,3 +179,4 @@ jobs:
           ucits-limit-monitor=${{ steps.ucits.outcome }}
           private-credit-valuation=${{ steps.private_credit.outcome }}
           portfolio-backtest=${{ steps.backtest.outcome }}
+          global-value-screener=${{ steps.screener.outcome }}

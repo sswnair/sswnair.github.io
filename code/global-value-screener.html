@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a Python screen that looks for undervalued stocks in the S&amp;P 500, FTSE 100 and STOXX Europe 600 every weekday, from the companies' filed accounts and that day's prices, and tests the method on every S&amp;P 500 month end since 2014.">
+  <meta name="theme-color" content="#0b1f33">
+  <meta property="og:title" content="Global Value Screener | Sanjay Nair, CFA">
+  <meta property="og:description" content="I built a Python screen that looks for undervalued stocks in the S&amp;P 500, FTSE 100 and STOXX Europe 600 every weekday, from the companies' filed accounts and that day's prices, and tests the method on every S&amp;P 500 month end since 2014.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sswnair.github.io/code/global-value-screener.html">
+  <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Global Value Screener | Sanjay Nair, CFA">
+  <meta name="twitter:description" content="I built a Python screen that looks for undervalued stocks in the S&amp;P 500, FTSE 100 and STOXX Europe 600 every weekday, from the companies' filed accounts and that day's prices, and tests the method on every S&amp;P 500 month end since 2014.">
+  <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <title>Global Value Screener | Sanjay Nair, CFA</title>
+  <link rel="canonical" href="https://sswnair.github.io/code/global-value-screener.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
+  <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Global Value Screener", "description": "I built a Python screen that looks for undervalued stocks in the S&P 500, FTSE 100 and STOXX Europe 600 every weekday, from the companies' filed accounts and that day's prices, and tests the method on every S&P 500 month end since 2014.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/global-value-screener", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/global-value-screener.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Sanjay Nair home">
+        <span class="brand-mark">SN</span>
+        <span>Sanjay Nair, CFA</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-button>Menu</button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Case studies</a>
+        <a href="../index.html#code">Code</a>
+        <a href="../index.html#approach">How I work</a>
+        <a class="nav-contact" href="mailto:sswnair@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../index.html#code">← Back to the code projects</a>
+        <div class="case-title-grid">
+          <div>
+            <p class="case-eyebrow">Python project · Equity research</p>
+            <h1>Global Value Screener</h1>
+            <p class="case-summary">Looks for undervalued stocks in the S&amp;P 500, FTSE 100 and STOXX Europe 600 every weekday, from the companies' own filed accounts and that day's prices. A cheap stock makes the list only if its earnings look sound and its price asks for less growth than the company has already delivered.</p>
+            <p class="case-context"><span>52 tests</span><!-- live:gvs-asof --><span>Prices of December 18, 2026, tested from January 2015 to November 2026</span><!-- /live:gvs-asof --></p>
+          </div>
+          <aside class="decision-card" aria-label="The question">
+            <span>The question</span>
+            <p>Which large stocks are priced for less growth than they have delivered, and has buying them paid?</p>
+          </aside>
+        </div>
+        <div class="case-metrics"><!-- live:gvs-metrics -->
+    <div class="case-metric">
+      <strong>54</strong>
+      <span>Picks today</span>
+      <em>33 in the S&amp;P 500, 21 in Europe</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>−4.7%</strong>
+      <span>Growth priced into US picks</span>
+      <em>Median, against 5.5% delivered</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>808</strong>
+      <span>Companies scored</span>
+      <em>Of 1,110 in the three indexes</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>10.6%</strong>
+      <span>Picks, a year since 2015</span>
+      <em>Index fund 12.7%</em>
+    </div>
+  <!-- /live:gvs-metrics --></div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="container case-layout">
+        <article class="case-main">
+          <section class="verdict-box"><!-- live:gvs-verdict -->
+            <span class="verdict-label caution">The picks trailed the index fund since 2015</span>
+            <h2>What the latest data shows</h2>
+            <p>On December 18, 2026, the screen read 1,110 companies from the three funds&#x27; holdings and could score 808 from their filed accounts. 33 US and 21 European stocks pass every check: cheap against their sector peers, sound on the Piotroski, Beneish and accrual tests, and priced for less growth than they have delivered. For the median US pick outside banks, the price implies free cash flow shrinking 4.7% a year for ten years, against revenue growth of 5.5% a year over the last three. The widest gaps between the two are at General Motors, Lululemon Athletica and Intuit in the US, and ICG, SBM Offshore and JD Sports Fashion in Europe.</p><p>From January 2015 to November 2026, stocks picked on each S&amp;P 500 month end with only what was known at the time returned 10.6% a year, against 12.7% for the index fund and 11.5% for the average scored company. The value score&#x27;s rank correlation with the next month&#x27;s return averaged −0.004 (t-stat −0.31), so cheapness on its own did not predict returns over these years.</p>
+          <!-- /live:gvs-verdict --></section>
+
+          <section>
+            <p class="section-kicker">Work completed</p>
+            <h2>How the screen works</h2>
+            <div class="two-col-lists"><div><h3>Scoring each company</h3><ul class="clean-list"><li>Members, sectors, countries and closing prices from the daily holdings of three iShares index funds</li><li>Accounts as they were filed: SEC company facts in the US, ESEF and UKSEF reports in Europe</li><li>Four value yields ranked against sector peers: earnings, EBIT to EV, book and free cash flow</li><li>The Piotroski F-score, the Beneish M-score and Sloan's accruals, to catch weak or doubtful earnings</li><li>A reverse DCF at each company's WACC, built from 10-year yields, Damodaran's implied equity risk premium and five-year betas</li><li>The same test on return on equity for banks and insurers</li></ul></div><div><h3>Testing it</h3><ul class="clean-list"><li>Every S&amp;P 500 month end since December 2014, with only the filings public on that day</li><li>Companies that later left the index, linked to their SEC records</li><li>Picks, cheap stocks without the checks, every scored stock and the index fund, each held for a month</li><li>Returns by value score fifth</li><li>The value score's rank correlation with the next month's return</li><li>Coverage by index, with the reason each company was left out</li></ul></div></div>
+          </section>
+
+          <section>
+            <p class="section-kicker">Output</p>
+            <h2>The report</h2>
+            <p>Each run writes one self-contained HTML report with the picks, the coverage and the test of past picks, and a CSV file with every figure for every company. These charts come from the latest run, redrawn every weekday evening with that day's holdings and prices.</p>
+            <div class="gallery"><!-- live:gvs-gallery -->
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/global-value-screener-growth_us.svg?v=20261218" data-lightbox-alt="Cheap, sound S&amp;P 500 stocks on December 18, 2026: growth the price asks for against growth delivered">
+      <img src="../assets/code/global-value-screener-growth_us.svg?v=20261218" alt="Cheap, sound S&amp;P 500 stocks on December 18, 2026: growth the price asks for against growth delivered" loading="lazy">
+      <span>01 &nbsp; Cheap, sound S&amp;P 500 stocks on December 18, 2026: growth the price asks for against growth delivered. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/global-value-screener-growth_europe.svg?v=20261218" data-lightbox-alt="The same for the FTSE 100 and STOXX Europe 600">
+      <img src="../assets/code/global-value-screener-growth_europe.svg?v=20261218" alt="The same for the FTSE 100 and STOXX Europe 600" loading="lazy">
+      <span>02 &nbsp; The same for the FTSE 100 and STOXX Europe 600. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/global-value-screener-backtest.svg?v=20261218" data-lightbox-alt="Growth of $1, January 2015 to November 2026: the picks, every scored company and the index fund">
+      <img src="../assets/code/global-value-screener-backtest.svg?v=20261218" alt="Growth of $1, January 2015 to November 2026: the picks, every scored company and the index fund" loading="lazy">
+      <span>03 &nbsp; Growth of $1, January 2015 to November 2026: the picks, every scored company and the index fund. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/global-value-screener-quintiles.svg?v=20261218" data-lightbox-alt="Return a year by value score fifth, January 2015 to November 2026">
+      <img src="../assets/code/global-value-screener-quintiles.svg?v=20261218" alt="Return a year by value score fifth, January 2015 to November 2026" loading="lazy">
+      <span>04 &nbsp; Return a year by value score fifth, January 2015 to November 2026. View full size</span>
+    </button>
+  <!-- /live:gvs-gallery --></div>
+            <a class="report-link" href="reports/global-value-screener.html" target="_blank" rel="noopener">Open the latest report</a>
+          </section>
+
+          <section>
+            <p class="section-kicker">Code</p>
+            <h2>How the code is organized</h2>
+            <dl class="module-list"><div><dt>universe.py</dt><dd>The iShares holdings feeds: members, sectors, countries and prices</dd></div><div><dt>xbrl.py</dt><dd>The line items, the XBRL concepts behind them, and parsers for SEC and xBRL-JSON facts</dd></div><div><dt>fundamentals.py</dt><dd>A company's figures as known on a date: trailing twelve months, the prior year and derived items</dd></div><div><dt>valuation.py</dt><dd>Yields, peer percentiles, the value score, CAPM, WACC, the reverse DCF and implied ROE</dd></div><div><dt>quality.py</dt><dd>Piotroski, Beneish, accruals, cash conversion and the quality filter</dd></div><div><dt>riskpremium.py</dt><dd>Damodaran's workbooks, read with the standard library, and yields on a date</dd></div><div><dt>returns.py</dt><dd>Monthly returns, exchange rates, betas and a check of each Yahoo listing</dd></div><div><dt>screen.py</dt><dd>Links to the filings, the company table, the screen and the picks</dd></div><div><dt>backtest.py</dt><dd>The monthly test, portfolio returns and statistics</dd></div><div><dt>sources.py</dt><dd>Downloads, each checked before it is kept</dd></div><div><dt>pipeline.py</dt><dd>The cache and the offline sample, read into one set of inputs</dd></div><div><dt>report.py</dt><dd>The HTML report with inline SVG charts, the CSV files and summary.json</dd></div></dl>
+          </section>
+
+          <section>
+            <p class="section-kicker">Limits</p>
+            <h2>What it leaves out</h2>
+            <ul class="clean-list"><li>Most German, Swiss and Finnish companies, which don't publish on filings.xbrl.org. SAP, Novartis, UBS, Nokia and a few others are covered through their SEC filings.</li><li>Europe in the test of past picks. filings.xbrl.org has ESEF reports only from 2021.</li><li>Past S&amp;P 500 members whose SEC records could not be linked with confidence, mostly takeovers: 13.6% of the index's weight in December 2014, and 0.1% by November 2026.</li><li>Free cash flow where a company's filings tag capital spending with its own XBRL elements or split it over several lines. Without it the growth check can't run, so the company can't be a pick.</li><li>Trading costs, taxes and market impact. The portfolios are equal weighted and rebalanced monthly.</li><li>Judgment. A screen finds candidates; it doesn't read the annual reports.</li></ul>
+          </section>
+
+          <section class="case-actions">
+            <a class="button" href="https://github.com/sswnair/global-value-screener" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+            <a class="button secondary" href="mailto:sswnair@gmail.com?subject=Global%20Value%20Screener%20discussion">Email about this project</a>
+          </section>
+        </article>
+
+        <aside class="case-sidebar" aria-label="Project resources">
+          <div class="sidebar-inner">
+            <div class="side-card"><h3>Code</h3><ul class="source-list">
+    <li><a href="https://github.com/sswnair/global-value-screener" target="_blank" rel="noopener noreferrer">github.com/sswnair/global-value-screener</a></li>
+    <!-- live:gvs-report --><li><a href="reports/global-value-screener.html" target="_blank" rel="noopener">Report for December 18, 2026</a></li><!-- /live:gvs-report -->
+  </ul></div>
+            <div class="side-card"><h3>Run it</h3><pre class="run-block">value-screener download
+value-screener run
+value-screener run --sample
+value-screener run --no-backtest</pre></div>
+            <div class="side-card"><h3>Data</h3><ul class="source-list">
+    <li><a href="https://www.ishares.com/ch/individual/en/products/253743/" target="_blank" rel="noopener noreferrer">iShares fund holdings: CSPX, ISF and EXSA</a></li>
+    <li><a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR company facts</a></li>
+    <li><a href="https://filings.xbrl.org" target="_blank" rel="noopener noreferrer">filings.xbrl.org ESEF and UKSEF reports</a></li>
+    <li><a href="https://www.gleif.org" target="_blank" rel="noopener noreferrer">GLEIF ISIN to LEI records</a></li>
+    <li><a href="https://fred.stlouisfed.org" target="_blank" rel="noopener noreferrer">FRED 10-year government bond yields</a></li>
+    <li><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html" target="_blank" rel="noopener noreferrer">Damodaran implied equity risk premium and country risk</a></li>
+    <li><a href="https://finance.yahoo.com" target="_blank" rel="noopener noreferrer">Yahoo Finance monthly prices</a></li>
+  </ul></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size report" hidden data-lightbox>
+      <div class="lightbox-content">
+        <div class="lightbox-controls">
+          <button class="lightbox-zoom" type="button" aria-pressed="false" data-lightbox-zoom>View actual size</button>
+          <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+        </div>
+        <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
+          <!-- live:gvs-lightbox --><img src="../assets/code/global-value-screener-growth_us.svg?v=20261218" alt="" data-lightbox-image><!-- /live:gvs-lightbox -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© <span data-year></span> Sanjay Nair. Finance portfolio.</span>
+      <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
+    </div>
+  </footer>
+</body>
+</html>

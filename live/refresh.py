@@ -578,11 +578,133 @@ def portfolio_backtest(out: pathlib.Path) -> dict[str, dict[str, str]]:
     }
 
 
+# ---------------------------------------------------------------------------
+# Global value screener
+# ---------------------------------------------------------------------------
+
+GVS_FIGURES = ("growth_us", "growth_europe", "backtest", "quintiles")
+
+
+def year_month(text: str) -> str:
+    """'2015-01' is 'January 2015'."""
+    return month_year(text[:7] + "-01")
+
+
+def growth_words(g: float) -> str:
+    """-0.049 is 'shrinking 4.9% a year', 0.031 is 'growing 3.1% a year'."""
+    return f"shrinking {abs(g) * 100:.1f}% a year" if g < 0 else f"growing {g * 100:.1f}% a year"
+
+
+def and_list(items: list[str]) -> str:
+    """['A', 'B', 'C'] is 'A, B and C'."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def value_screener(out: pathlib.Path) -> dict[str, dict[str, str]]:
+    """The blocks for the value screener page and its card, and the files to copy."""
+    s = json.loads((out / "summary.json").read_text())
+    bt = s.get("backtest")
+    if not s["scored"] or not bt or "regions" not in s:
+        raise ValueError("the run has no scored companies or no backtest")
+    report = out / "report.html"
+    figures = {name: out / "figures" / f"{name}.svg" for name in GVS_FIGURES}
+    missing = [str(p) for p in (report, *figures.values()) if not p.exists()]
+    if missing:
+        raise ValueError(f"the run is missing {', '.join(missing)}")
+
+    us, eu = s["regions"]["US"], s["regions"]["Europe"]
+    as_of = s["as_of"]
+    version = as_of.replace("-", "")
+    picks = us["picks"] + eu["picks"]
+    first, last = year_month(bt["start"]), year_month(bt["end"])
+    since = bt["start"][:4]
+    p_ret, i_ret, s_ret = bt["picks_annual"] * 100, bt["index_annual"] * 100, bt["scored_annual"] * 100
+    ahead = bt["picks_annual"] >= bt["index_annual"]
+    g, delivered = us["median_implied_growth"], us["median_revenue_cagr"]
+    ic, ic_t = minus(f"{bt['ic']:.3f}"), minus(f"{bt['ic_t']:.2f}")
+
+    metrics = (
+        metric(str(picks), "Picks today", f"{us['picks']} in the S&P 500, {eu['picks']} in Europe")
+        + "\n"
+        + metric(minus(f"{g * 100:.1f}%") if g is not None else "n/a", "Growth priced into US picks",
+                 f"Median, against {delivered * 100:.1f}% delivered" if delivered is not None else "Median")
+        + "\n"
+        + metric(f"{s['scored']:,}", "Companies scored", f"Of {s['companies']:,} in the three indexes")
+        + "\n"
+        + metric(f"{p_ret:.1f}%", f"Picks, a year since {since}", f"Index fund {i_ret:.1f}%")
+        + "  "
+    )
+    label = f"The picks {'beat' if ahead else 'trailed'} the index fund since {since}"
+    p1 = (
+        f"On {day(as_of)}, the screen read {s['companies']:,} companies from the three funds' holdings and could score "
+        f"{s['scored']:,} from their filed accounts. {us['picks']} US and {eu['picks']} European stocks pass every check: "
+        "cheap against their sector peers, sound on the Piotroski, Beneish and accrual tests, and priced for less growth "
+        "than they have delivered."
+    )
+    if g is not None and delivered is not None:
+        p1 += (f" For the median US pick outside banks, the price implies free cash flow {growth_words(g)} for ten years, "
+               f"against revenue growth of {delivered * 100:.1f}% a year over the last three.")
+    us_gaps, eu_gaps = [x["name"] for x in us["largest_gaps"]], [x["name"] for x in eu["largest_gaps"]]
+    if us_gaps and eu_gaps:
+        p1 += f" The widest gaps between the two are at {and_list(us_gaps)} in the US, and {and_list(eu_gaps)} in Europe."
+    p2 = (
+        f"From {first} to {last}, stocks picked on each S&P 500 month end with only what was known at the time returned "
+        f"{p_ret:.1f}% a year, against {i_ret:.1f}% for the index fund and {s_ret:.1f}% for the average scored company. "
+        f"The value score's rank correlation with the next month's return averaged {ic} (t-stat {ic_t})"
+    )
+    if abs(bt["ic_t"]) < 2:
+        p2 += ", so cheapness on its own did not predict returns over these years."
+    else:
+        p2 += f", so cheaper stocks did {'better' if bt['ic'] > 0 else 'worse'} the next month more often than chance would explain."
+    tone = "positive" if ahead else "caution"
+    verdict = (
+        f'\n            <span class="verdict-label {tone}">{esc(label)}</span>\n'
+        "            <h2>What the latest data shows</h2>\n"
+        f"            <p>{esc(p1)}</p><p>{esc(p2)}</p>\n          "
+    )
+
+    src = {name: f"../assets/code/global-value-screener-{name}.svg?v={version}" for name in figures}
+    gallery = (
+        gallery_button(1, src["growth_us"], f"Cheap, sound S&P 500 stocks on {day(as_of)}: growth the price asks for against growth delivered")
+        + gallery_button(2, src["growth_europe"], "The same for the FTSE 100 and STOXX Europe 600")
+        + gallery_button(3, src["backtest"], f"Growth of $1, {first} to {last}: the picks, every scored company and the index fund")
+        + gallery_button(4, src["quintiles"], f"Return a year by value score fifth, {first} to {last}")
+        + "  "
+    )
+    pill = f'<span class="verdict-pill neutral">{picks} stocks pass every check</span>'
+    card = (
+        "\n              "
+        + card_metric(str(picks), f"Picks on {dt.date.fromisoformat(as_of):%B} {dt.date.fromisoformat(as_of).day}")
+        + "\n              "
+        + card_metric(f"{s['scored']:,}", f"Companies scored, of {s['companies']:,}")
+        + "\n              "
+        + card_metric(f"{p_ret:.1f}%", f"Picks a year since {since}, index {i_ret:.1f}%")
+        + "\n            "
+    )
+    return {
+        "page": {
+            "gvs-asof": f"<span>Prices of {day(as_of)}, tested from {first} to {last}</span>",
+            "gvs-metrics": metrics,
+            "gvs-verdict": verdict,
+            "gvs-gallery": gallery,
+            "gvs-lightbox": f'<img src="{src["growth_us"]}" alt="" data-lightbox-image>',
+            "gvs-report": f'<li><a href="reports/global-value-screener.html" target="_blank" rel="noopener">Report for {day(as_of)}</a></li>',
+        },
+        "index": {"gvs-card-pill": pill, "gvs-card-metrics": card},
+        "copy": {
+            report: ROOT / "code" / "reports" / "global-value-screener.html",
+            **{p: ROOT / "assets" / "code" / f"global-value-screener-{name}.svg" for name, p in figures.items()},
+        },
+        "summary": s,
+    }
+
+
 PROJECTS = {
     "euro-curve-risk": euro_curve,
     "ucits-limit-monitor": ucits,
     "private-credit-valuation": private_credit,
     "portfolio-backtest": portfolio_backtest,
+    "global-value-screener": value_screener,
 }
 
 
