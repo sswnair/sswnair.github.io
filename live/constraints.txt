@@ -3,9 +3,14 @@
 # (PIP_CONSTRAINT), so a new release of one of these can't break the daily
 # run. Raise a version after the projects' tests pass with it.
 # yfinance and certifi stay free: Yahoo's site and the list of trusted
-# certificates change, and their updates keep up with that.
+# certificates change, and their updates keep up with that. The PDF readers
+# were added on December 22, 2026, when the performance review joined: it
+# reads the fonts inside WSIB's reports through pdfminer, so a new release
+# could change what it sees.
 numpy==2.5.5
 pandas==3.1.2
+pdfminer.six==20260107
+pdfplumber==0.11.11
 python-dateutil==4.0.0
 requests==2.34.2
 scipy==1.18.1

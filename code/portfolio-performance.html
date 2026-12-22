@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I built a Python quarterly review of a pension fund: GIPS returns, Brinson-Fachler and currency attribution, the managers, private equity against public markets, and a pacing plan.">
+  <meta name="description" content="I built a Python review of the Washington State Investment Board's pension fund from its own reports: returns, attribution, the managers, private equity against public markets, and a daily estimate between reports.">
   <meta name="theme-color" content="#0b1f33">
   <meta property="og:title" content="Total Portfolio Performance and Attribution | Sanjay Nair, CFA">
-  <meta property="og:description" content="I built a Python quarterly review of a pension fund: GIPS returns, Brinson-Fachler and currency attribution, the managers, private equity against public markets, and a pacing plan.">
+  <meta property="og:description" content="I built a Python review of the Washington State Investment Board's pension fund from its own reports: returns, attribution, the managers, private equity against public markets, and a daily estimate between reports.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sswnair.github.io/code/portfolio-performance.html">
   <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Total Portfolio Performance and Attribution | Sanjay Nair, CFA">
-  <meta name="twitter:description" content="I built a Python quarterly review of a pension fund: GIPS returns, Brinson-Fachler and currency attribution, the managers, private equity against public markets, and a pacing plan.">
+  <meta name="twitter:description" content="I built a Python review of the Washington State Investment Board's pension fund from its own reports: returns, attribution, the managers, private equity against public markets, and a daily estimate between reports.">
   <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
   <title>Total Portfolio Performance and Attribution | Sanjay Nair, CFA</title>
   <link rel="canonical" href="https://sswnair.github.io/code/portfolio-performance.html">
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
   <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Total Portfolio Performance and Attribution", "description": "I built a Python quarterly review of a pension fund: GIPS returns, Brinson-Fachler and currency attribution, the managers, private equity against public markets, and a pacing plan.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/portfolio-performance", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/portfolio-performance.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Total Portfolio Performance and Attribution", "description": "I built a Python review of the Washington State Investment Board's pension fund from its own reports: returns, attribution, the managers, private equity against public markets, and a daily estimate between reports.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/portfolio-performance", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/portfolio-performance.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -54,85 +54,93 @@
           <div>
             <p class="case-eyebrow">Python project · Performance and attribution</p>
             <h1>Total Portfolio Performance and Attribution</h1>
-            <p class="case-summary">How a pension portfolio performed across public and private markets, what drove it, and what to do next. A quarterly review built on public data and the GIPS 2020 rules, ending in answers to five questions.</p>
-            <p class="case-context"><span>101 tests</span><span>Quarterly review to September 30, 2026</span></p>
+            <p class="case-summary">How the Washington State Investment Board's Commingled Trust Fund, which invests for Washington's public pension plans, performed across public and private markets, what drove it, and where it stands today. A quarterly review read from WSIB's own reports, with an estimate of the fund's value every weekday between them.</p>
+            <p class="case-context"><span>115 tests</span><!-- live:pp-asof --><span>Report for September 30, 2026, estimate to December 21, 2026</span><!-- /live:pp-asof --></p>
           </div>
           <aside class="decision-card" aria-label="The question">
             <span>The question</span>
-            <p>Did the fund beat its policy benchmark, and did private equity beat public markets once the timing of its cash flows is counted?</p>
+            <p>Did the fund beat its benchmarks, did private equity beat public markets once the timing of its cash flows is counted, and what is the fund worth today?</p>
           </aside>
         </div>
-        <div class="case-metrics">
+        <div class="case-metrics"><!-- live:pp-metrics -->
     <div class="case-metric">
-      <strong>7.6%</strong>
-      <span>A year since 2006</span>
-      <em>Policy benchmark 6.7%</em>
+      <strong>$194.3bn</strong>
+      <span>Estimate for December 21, 2026</span>
+      <em>−1.0% since the September 30 report</em>
     </div>
 
-    <div class="case-metric">
-      <strong>(2.0)</strong>
-      <span>Points against policy</span>
-      <em>Last four quarters</em>
-    </div>
 
     <div class="case-metric">
-      <strong>0.85</strong>
+      <strong>8.3%</strong>
+      <span>Fund, last year</span>
+      <em>Passive benchmark 11.0%</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>0.80</strong>
       <span>Private equity PME</span>
-      <em>Kaplan-Schoar, MSCI ACWI</em>
+      <em>Against the MSCI ACWI, 2023 to 2026</em>
     </div>
 
+
     <div class="case-metric">
-      <strong>19.0%</strong>
-      <span>Private equity after a 30% fall</span>
-      <em>Target 15%</em>
+      <strong>27.6%</strong>
+      <span>Private equity&#x27;s share</span>
+      <em>Target 27%, range 22% to 32%</em>
     </div>
-  </div>
+  <!-- /live:pp-metrics --></div>
       </div>
     </section>
 
     <div class="case-body">
       <div class="container case-layout">
         <article class="case-main">
-          <section class="verdict-box">
-            <span class="verdict-label caution">Ahead since 2006, behind over the last year</span>
-            <h2>What the review shows</h2>
-            <p>A euro pension fund invests through three real US mutual funds against a policy benchmark: The Growth Fund of America, EUPAC Fund and PIMCO Total Return. Since March 2006 it returned 7.6% a year against 6.7%, with manager selection adding 0.92 points a year. Over the last four quarters it returned 10.2% against 12.2%, and selection took off 2.4 points. PIMCO Total Return is the only manager whose alpha is unlikely to be luck, with a t-statistic of 2.36. Currency cost 0.20 points a year: the dollar&#x27;s moves added 0.18 and hedging the bonds cost 0.38.</p><p>The Washington State Investment Board&#x27;s private equity program earned an IRR of 8.6% from March 2023 to March 2026. The same cash flows in the MSCI ACWI would have earned 17.1%, a Kaplan-Schoar PME of 0.85. Of the 288 funds that could be ranked against Oregon&#x27;s funds of the same vintage, 143 sit in the top half by IRR.</p><p>For the pension itself, a private equity program built from nothing reaches 15% of the fund in about eleven years by committing 2.8% of assets a year. A 30% fall in public markets that year takes it to 19.0%. Pausing new commitments for two years brings it back to target by year 14 instead of year 20, but it then falls to 12.8%.</p>
-          </section>
+          <section class="verdict-box"><!-- live:pp-verdict -->
+            <span class="verdict-label caution">Behind its passive benchmark last year, ahead over ten years</span>
+            <h2>What the latest data shows</h2>
+            <p>WSIB last reported the Commingled Trust Fund at $196.2bn for September 30, 2026. Moving public equity, fixed income and cash with index funds, and holding private markets at their last values, the estimate for December 21, 2026 is $194.3bn, 1.0% lower: the global equity fund fell 4.8% and the bond fund gained 2.1%. WSIB&#x27;s own total for November 30, 2026 was $195.7bn, 0.62% above the estimate for that day. It is an estimate, not WSIB&#x27;s figure. Made the same way for each of the last ten quarters, from the report before it, it came in below the return WSIB then reported every time, by 0.93 points on average. Almost all of that is the private markets it holds flat, whose part of the reported return averaged 0.98 points a quarter.</p><p>In the year to September 30, 2026 the CTF returned 8.3% against 11.0% for its passive benchmark, and over ten years 9.9% a year against 9.1%. Over the ten quarters from March 31, 2024, returns within the asset classes against their own benchmarks cost 12.4 points, 12.1 of them in private equity. From March 31, 2023 to June 30, 2026 the private equity program earned an IRR of 9.4%, where the same cash flows in the MSCI ACWI would have earned 20.3%: a PME of 0.80. Private equity is 27.6% of the fund, against a target of 27%.</p>
+          <!-- /live:pp-verdict --></section>
 
           <section>
             <p class="section-kicker">Work completed</p>
             <h2>What the review covers</h2>
-            <div class="two-col-lists"><div><h3>Public markets</h3><ul class="clean-list"><li>Time-weighted and Modified Dietz returns under GIPS 2020</li><li>Brinson-Fachler allocation, selection and interaction</li><li>Currency split out the Karnosky-Singer way</li><li>Quarters linked with Carino&#x27;s method</li><li>Tracking error, information ratio, capture and alpha for each manager</li><li>Returns-based style analysis</li></ul></div><div><h3>Private markets</h3><ul class="clean-list"><li>13 WSIB fund-by-fund reports, each checked against its own total</li><li>Renamed funds matched across reports</li><li>IRR, TVPI, DPI and RVPI by window, strategy and vintage</li><li>Kaplan-Schoar PME, Long-Nickels, PME+ and direct alpha</li><li>Vintage quartiles against Oregon&#x27;s funds</li><li>A Takahashi-Alexander pacing plan and the denominator effect</li></ul></div></div>
+            <div class="two-col-lists"><div><h3>The fund and its managers</h3><ul class="clean-list"><li>Pages 4 to 9 of every WSIB quarterly report since March 2024, each checked against its own totals as it is read</li><li>Three reports whose fonts have an empty Unicode map, read through each font's own character map</li><li>The return against the passive benchmark split into the policy mix, weights away from target, returns within each class, the cash overlay and the rest</li><li>Quarters linked with Carino's method, and checked against each report's one-year return</li><li>Every public equity manager against its market's benchmark: excess return, tracking error and information ratio</li><li>The fund against the TUCS median US public fund</li></ul></div><div><h3>Private equity and the estimate</h3><ul class="clean-list"><li>14 fund-by-fund private equity reports stacked into one table, with renamed funds matched</li><li>IRR, TVPI and DPI, with the Kaplan-Schoar PME, Long-Nickels, PME+ and direct alpha</li><li>Vintage quartiles against Oregon's funds</li><li>Private equity's share against the policy target, what the 2022 fall did to it, and a Takahashi-Alexander model tested on a year it was not fitted on</li><li>An estimate of the fund every weekday between reports, tested on every past quarter and against WSIB's month-end totals</li></ul></div></div>
           </section>
 
           <section>
             <p class="section-kicker">Output</p>
             <h2>The report</h2>
-            <p>Each run writes one self-contained HTML review, with a CSV file for every table in it. These two charts come from the sample review.</p>
-            <div class="gallery">
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-performance-attribution.svg?v=20261027-1" data-lightbox-alt="Excess return over the last four quarters, by source">
-      <img src="../assets/code/portfolio-performance-attribution.svg?v=20261027-1" alt="Excess return over the last four quarters, by source" loading="lazy">
-      <span>01 &nbsp; Excess return over the last four quarters, by source. View full size</span>
+            <p>Each run writes one self-contained HTML review, a summary and a CSV file for every table. The site reruns it every weekday evening with that day's index fund prices, and reads a new WSIB report on the first run after it is posted.</p>
+            <div class="gallery"><!-- live:pp-gallery -->
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-performance-estimate.svg?v=20261221" data-lightbox-alt="The fund&#x27;s estimated value each weekday since September 30, 2026, with WSIB&#x27;s month-end totals">
+      <img src="../assets/code/portfolio-performance-estimate.svg?v=20261221" alt="The fund&#x27;s estimated value each weekday since September 30, 2026, with WSIB&#x27;s month-end totals" loading="lazy">
+      <span>01 &nbsp; The fund&#x27;s estimated value each weekday since September 30, 2026, with WSIB&#x27;s month-end totals. View full size</span>
     </button>
 
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-performance-pacing.svg?v=20261027-1" data-lightbox-alt="Private equity as a share of the fund, with and without a 30% fall">
-      <img src="../assets/code/portfolio-performance-pacing.svg?v=20261027-1" alt="Private equity as a share of the fund, with and without a 30% fall" loading="lazy">
-      <span>02 &nbsp; Private equity as a share of the fund, with and without a 30% fall. View full size</span>
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-performance-attribution.svg?v=20261221" data-lightbox-alt="The return against the passive benchmark by source, the last four and the ten quarters to September 30, 2026">
+      <img src="../assets/code/portfolio-performance-attribution.svg?v=20261221" alt="The return against the passive benchmark by source, the last four and the ten quarters to September 30, 2026" loading="lazy">
+      <span>02 &nbsp; The return against the passive benchmark by source, the last four and the ten quarters to September 30, 2026. View full size</span>
     </button>
-  </div>
-            <a class="report-link" href="reports/portfolio-performance.html" target="_blank" rel="noopener">Open the sample review</a>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/portfolio-performance-private-equity.svg?v=20261221" data-lightbox-alt="Private equity&#x27;s share of the fund against the policy target and range">
+      <img src="../assets/code/portfolio-performance-private-equity.svg?v=20261221" alt="Private equity&#x27;s share of the fund against the policy target and range" loading="lazy">
+      <span>03 &nbsp; Private equity&#x27;s share of the fund against the policy target and range. View full size</span>
+    </button>
+  <!-- /live:pp-gallery --></div>
+            <a class="report-link" href="reports/portfolio-performance.html" target="_blank" rel="noopener">Open the latest review</a>
           </section>
 
           <section>
             <p class="section-kicker">Code</p>
             <h2>How the code is organized</h2>
-            <dl class="module-list"><div><dt>data.py</dt><dd>Parsers for each source and checks on the parsed reports</dd></div><div><dt>returns.py</dt><dd>Time-weighted, Modified Dietz, linking, annualizing, IRR, fees and composites</dd></div><div><dt>attribution.py</dt><dd>Brinson-Fachler, Carino linking, Karnosky-Singer and hedged returns</dd></div><div><dt>risk.py</dt><dd>Tracking error, information ratio, Sharpe, Sortino, drawdown, capture and alpha</dd></div><div><dt>style.py</dt><dd>Returns-based style analysis</dd></div><div><dt>totalfund.py</dt><dd>The euro pension fund, quarter by quarter</dd></div><div><dt>private.py</dt><dd>Private equity cash flows, multiples, IRRs, PMEs, J-curve and quartiles</dd></div><div><dt>privatemarkets.py</dt><dd>The WSIB program by window, strategy and vintage</dd></div><div><dt>pacing.py</dt><dd>The Takahashi-Alexander model and the commitment plan</dd></div><div><dt>report.py</dt><dd>The HTML review and CSV files</dd></div></dl>
+            <dl class="module-list"><div><dt>sources.py</dt><dd>Downloads from WSIB, Oregon and Yahoo Finance, cached as raw files</dd></div><div><dt>wsib.py</dt><dd>Parsers for WSIB's quarterly and monthly reports and its policy, with their checks</dd></div><div><dt>data.py</dt><dd>The private equity and Oregon parsers, prices, the sample and the dataset</dd></div><div><dt>ctf.py</dt><dd>The fund quarter by quarter, the one-year check, the attribution and Carino linking</dd></div><div><dt>managers.py</dt><dd>Each public equity manager against its market's benchmark</dd></div><div><dt>nowcast.py</dt><dd>The daily estimate, its test on past quarters and the check against month ends</dd></div><div><dt>pacing.py</dt><dd>Private equity's share, the 2022 fall and the Takahashi-Alexander model</dd></div><div><dt>private.py</dt><dd>Private equity cash flows, multiples, IRRs, PMEs, J-curve and quartiles</dd></div><div><dt>privatemarkets.py</dt><dd>The WSIB program by window, strategy and vintage</dd></div><div><dt>report.py</dt><dd>The HTML review, the summary and the CSV files</dd></div></dl>
           </section>
 
           <section>
             <p class="section-kicker">Limits</p>
             <h2>What it leaves out</h2>
-            <ul class="clean-list"><li>The pension&#x27;s size, flows, policy weights and rebalancing rule are made up. Every return, exchange rate and interest rate is real.</li><li>The three mutual funds were chosen today, so they are survivors.</li><li>Hedges assume covered interest parity, with no cross-currency basis.</li><li>The WSIB keeps about three years of reports online, so the private equity windows stop at three years.</li><li>The peers are Oregon&#x27;s funds. Oregon and WSIB invest in many of the same funds, which pulls the comparison toward the middle.</li><li>The pacing model is deterministic, with one growth rate, one public market return and one shock.</li></ul>
+            <ul class="clean-list"><li>The estimate holds private markets at their last reported values until WSIB reports them, and leaves out benefit payments and contributions.</li><li>The attribution works from quarterly figures, so money moving within a quarter leaves a small remainder, shown as Other.</li><li>WSIB keeps about three years of reports online, so the attribution starts in March 2024. Reports that drop off the website stay in the project's sample.</li><li>WSIB posted its 2024 monthly values as a scanned image, which the parser does not read.</li><!-- live:pp-flags --><li>WSIB&#x27;s monthly figures for December 2025 and January 2026 do not hold together, so the checks leave them out: December 2025 shows $189.44bn where the quarterly report shows $187.62bn for the same day; January 2026 repeats December 2025 plan by plan, to the dollar.</li><!-- /live:pp-flags --><li>Oregon and WSIB invest in many of the same funds, which pulls the peer comparison toward the middle.</li><li>The cash flow model is deterministic, with one growth rate.</li></ul>
           </section>
 
           <section class="case-actions">
@@ -145,15 +153,15 @@
           <div class="sidebar-inner">
             <div class="side-card"><h3>Code</h3><ul class="source-list">
     <li><a href="https://github.com/sswnair/portfolio-performance" target="_blank" rel="noopener noreferrer">github.com/sswnair/portfolio-performance</a></li>
-    <li><a href="reports/portfolio-performance.html" target="_blank" rel="noopener">Sample review</a></li>
+    <!-- live:pp-report --><li><a href="reports/portfolio-performance.html" target="_blank" rel="noopener">Review to December 21, 2026</a></li><!-- /live:pp-report -->
   </ul></div>
             <div class="side-card"><h3>Run it</h3><pre class="run-block">portfolio-performance run --sample
 portfolio-performance download
 portfolio-performance run</pre></div>
             <div class="side-card"><h3>Rules and data</h3><ul class="source-list">
-    <li><a href="https://sib.wa.gov/reports.html" target="_blank" rel="noopener noreferrer">WSIB private equity reports</a></li>
+    <li><a href="https://sib.wa.gov/reports.html" target="_blank" rel="noopener noreferrer">WSIB quarterly, monthly and private equity reports</a></li>
+    <li><a href="https://sib.wa.gov/docs/policies/2_10_050.pdf" target="_blank" rel="noopener noreferrer">WSIB policy 2.10.050, CTF asset allocation</a></li>
     <li><a href="https://www.oregon.gov/treasury/invested-for-oregon/pages/performance-holdings.aspx" target="_blank" rel="noopener noreferrer">Oregon private equity portfolio</a></li>
-    <li><a href="https://data.ecb.europa.eu" target="_blank" rel="noopener noreferrer">ECB Data Portal</a></li>
     <li><a href="https://rpc.cfainstitute.org/gips-standards" target="_blank" rel="noopener noreferrer">GIPS standards</a></li>
   </ul></div>
           </div>
@@ -168,7 +176,7 @@ portfolio-performance run</pre></div>
           <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
         </div>
         <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
-          <img src="../assets/code/portfolio-performance-attribution.svg?v=20261027-1" alt="" data-lightbox-image>
+          <!-- live:pp-lightbox --><img src="../assets/code/portfolio-performance-estimate.svg?v=20261221" alt="" data-lightbox-image><!-- /live:pp-lightbox -->
         </div>
       </div>
     </div>

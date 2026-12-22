@@ -1,0 +1,198 @@
+{
+  "as_of": "2026-09-30",
+  "estimate": {
+    "date": "2026-12-21",
+    "base": "2026-09-30",
+    "value": 194285377765.8997,
+    "base_value": 196249902697.0,
+    "change": -0.01001,
+    "by_class": {
+      "Fixed Income": 0.02136,
+      "Tangible Assets": 0.0,
+      "Real Estate": 0.0,
+      "Public Equity": -0.047881,
+      "Private Equity": 0.0,
+      "Innovation": 0.0,
+      "Cash": 0.008868
+    }
+  },
+  "latest_month": {
+    "date": "2026-11-30",
+    "reported": 195676573335.0,
+    "estimate": 194468224955.26346
+  },
+  "returns": {
+    "fund": {
+      "qtr": 0.0147,
+      "1y": 0.083,
+      "3y": 0.0997,
+      "5y": 0.0719,
+      "10y": 0.0992,
+      "20y": 0.08
+    },
+    "passive": {
+      "qtr": -0.0028,
+      "1y": 0.1104,
+      "3y": 0.1614,
+      "5y": 0.0776,
+      "10y": 0.0908,
+      "20y": 0.0708
+    },
+    "iva": {
+      "qtr": 0.0419,
+      "1y": 0.1326,
+      "3y": 0.1392,
+      "5y": 0.0837,
+      "10y": 0.0977,
+      "20y": 0.0808
+    },
+    "tucs_public": {
+      "qtr": 0.0032,
+      "1y": 0.0942,
+      "3y": 0.1255,
+      "5y": 0.0719,
+      "10y": 0.0898,
+      "20y": null
+    }
+  },
+  "attribution": {
+    "quarter": {
+      "policy": 0.0447,
+      "allocation": 0.00225,
+      "selection": -0.028632,
+      "overlay": -0.0013,
+      "other": 0.000482,
+      "fund": 0.0147,
+      "passive": -0.0028,
+      "iva": 0.0419,
+      "quarters": 1,
+      "start": "2026-06-30"
+    },
+    "year": {
+      "policy": 0.022702,
+      "allocation": 0.004249,
+      "selection": -0.05321,
+      "overlay": -0.001732,
+      "other": 0.000718,
+      "fund": 0.083069,
+      "passive": 0.110341,
+      "iva": 0.132719,
+      "quarters": 4,
+      "start": "2025-09-30"
+    },
+    "all": {
+      "policy": 0.003168,
+      "allocation": 0.008503,
+      "selection": -0.123791,
+      "overlay": -0.002587,
+      "other": 0.002142,
+      "fund": 0.242746,
+      "passive": 0.35531,
+      "iva": 0.357053,
+      "quarters": 10,
+      "start": "2024-03-31"
+    }
+  },
+  "private_equity_selection": -0.120512,
+  "backtest": {
+    "quarters": 10,
+    "mean_error": -0.009321,
+    "min_error": -0.017772,
+    "max_error": -0.002302,
+    "mean_private": 0.009816,
+    "mean_abs_public_error": 0.000917
+  },
+  "proxies": {
+    "Cash": {
+      "mean": -0.000205,
+      "std": 0.000113
+    },
+    "Fixed Income": {
+      "mean": -4e-05,
+      "std": 0.000645
+    },
+    "Public Equity": {
+      "mean": 0.000309,
+      "std": 0.004706
+    }
+  },
+  "monthly_check": {
+    "months": 21,
+    "mean": -0.004031,
+    "worst": 0.017216
+  },
+  "flagged_months": [
+    {
+      "month": "2025-12-31",
+      "reason": "December 2025 shows $189.44bn where the quarterly report shows $187.62bn for the same day"
+    },
+    {
+      "month": "2026-01-31",
+      "reason": "January 2026 repeats December 2025 plan by plan, to the dollar"
+    }
+  ],
+  "private_equity": {
+    "weight": 0.27554,
+    "target": 0.27,
+    "low": 0.22,
+    "high": 0.32,
+    "pme": 0.800545,
+    "irr": 0.094473,
+    "acwi_irr": 0.203266,
+    "pme_start": "2023-03-31",
+    "pme_end": "2026-06-30",
+    "year_ahead_calls": 5946896953.698076,
+    "year_ahead_distributions": 10236179026.0411
+  },
+  "fiscal_2022": {
+    "start_weight": 0.277906,
+    "end_weight": 0.280128,
+    "pe_return": 0.199,
+    "public_equity_return": -0.16,
+    "fixed_income_return": -0.106,
+    "fund_return": 0.054,
+    "drift_weight": 0.316138,
+    "moved_out_of_public_equity": 3627900000.0,
+    "moved_into_fixed_income": 3675400000.0,
+    "moved_into_alternatives": -362200000.0,
+    "net_withdrawn": 277200000.0
+  },
+  "managers": {
+    "active": 8,
+    "ahead": 4,
+    "best": [
+      "Arrowstreet Capital",
+      0.075302
+    ],
+    "worst": [
+      "BLS Capital",
+      -0.170247
+    ]
+  },
+  "reports": {
+    "quarterly": 11,
+    "first": "2024-03-31",
+    "private_equity": 14
+  },
+  "sources": {
+    "quarterly": {
+      "first": "2024-03-31",
+      "latest": "2026-09-30"
+    },
+    "monthly": {
+      "latest": "2026-11-30",
+      "years": [
+        2023,
+        2025,
+        2026
+      ]
+    },
+    "policy_adopted": "2025-12-18",
+    "private_equity": {
+      "first": "2023-03-31",
+      "latest": "2026-06-30"
+    },
+    "oregon": "2026-06-30",
+    "prices": "2026-12-21"
+  }
+}

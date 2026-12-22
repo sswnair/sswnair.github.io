@@ -699,12 +699,174 @@ def value_screener(out: pathlib.Path) -> dict[str, dict[str, str]]:
     }
 
 
+# ---------------------------------------------------------------------------
+# Total portfolio performance and attribution
+# ---------------------------------------------------------------------------
+
+PP_FIGURES = ("estimate", "attribution", "private-equity")
+PP_WORDS = {4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+
+
+def usd_bn(value: float) -> str:
+    """194285377765.9 is '$194.3bn'."""
+    return f"${value / 1e9:,.1f}bn"
+
+
+def month_day(iso: str) -> str:
+    """'2026-12-21' is 'December 21'."""
+    d = dt.date.fromisoformat(iso[:10])
+    return f"{d:%B} {d.day}"
+
+
+def performance(out: pathlib.Path) -> dict[str, dict[str, str]]:
+    """The blocks for the performance page and its card, and the files to copy."""
+    s = json.loads((out / "summary.json").read_text())
+    est, r, pe, bt = s.get("estimate"), s["returns"], s["private_equity"], s["backtest"]
+    if not est or r["fund"]["1y"] is None or not bt["quarters"]:
+        raise ValueError("the run has no estimate, no returns or no test of the estimate")
+    report = out / "report.html"
+    figures = {name: out / "figures" / f"{name}.svg" for name in PP_FIGURES}
+    missing = [str(p) for p in (report, *figures.values()) if not p.exists()]
+    if missing:
+        raise ValueError(f"the run is missing {', '.join(missing)}")
+
+    as_of, when, base = s["as_of"], est["date"], est["base"]
+    version = when.replace("-", "")
+    change, by_class = est["change"], est["by_class"]
+    fund1, pass1, fund10, pass10 = r["fund"]["1y"], r["passive"]["1y"], r["fund"]["10y"], r["passive"]["10y"]
+    window = s["attribution"]["all"]
+    n = window["quarters"]
+    n_words = PP_WORDS.get(n, str(n))
+
+    metrics = (
+        metric(usd_bn(est["value"]), f"Estimate for {day(when)}", f"{signed_pct(change)} since the {month_day(base)} report")
+        + "\n"
+        + metric(pct(fund1, 1), "Fund, last year", f"Passive benchmark {pct(pass1, 1)}")
+        + "\n"
+        + metric(f"{pe['pme']:.2f}", "Private equity PME", f"Against the MSCI ACWI, {pe['pme_start'][:4]} to {pe['pme_end'][:4]}")
+        + "\n"
+        + metric(pct(pe["weight"], 1), "Private equity's share", f"Target {pct(pe['target'], 0)}, range {pct(pe['low'], 0)} to {pct(pe['high'], 0)}")
+        + "  "
+    )
+
+    ahead1, ahead10 = fund1 > pass1, fund10 > pass10
+    if ahead1 and ahead10:
+        label, tone = "Ahead of its passive benchmark over one year and ten", "positive"
+    elif ahead10:
+        label, tone = "Behind its passive benchmark last year, ahead over ten years", "caution"
+    elif ahead1:
+        label, tone = "Ahead of its passive benchmark last year, behind over ten years", "caution"
+    else:
+        label, tone = "Behind its passive benchmark over one year and ten", "negative"
+
+    equity, bonds = by_class.get("Public Equity"), by_class.get("Fixed Income")
+    p1 = (
+        f"WSIB last reported the Commingled Trust Fund at {usd_bn(est['base_value'])} for {day(base)}. Moving public equity, "
+        f"fixed income and cash with index funds, and holding private markets at their last values, the estimate for "
+        f"{day(when)} is {usd_bn(est['value'])}, {pct(abs(change), 1)} {'lower' if change < 0 else 'higher'}"
+    )
+    if equity is not None and bonds is not None:
+        p1 += (f": the global equity fund {'fell' if equity < 0 else 'rose'} {pct(abs(equity), 1)} and the bond fund "
+               f"{'lost' if bonds < 0 else 'gained'} {pct(abs(bonds), 1)}.")
+    else:
+        p1 += "."
+    month = s.get("latest_month")
+    if month and month["date"] > base:
+        gap = month["reported"] / month["estimate"] - 1
+        p1 += (f" WSIB's own total for {day(month['date'])} was {usd_bn(month['reported'])}, {pct(abs(gap), 2)} "
+               f"{'above' if gap > 0 else 'below'} the estimate for that day.")
+    quarters = PP_WORDS.get(bt["quarters"], str(bt["quarters"]))
+    p1 += f" It is an estimate, not WSIB's figure. Made the same way for each of the last {quarters} quarters, from the report before it, it "
+    if bt["max_error"] < 0:
+        p1 += f"came in below the return WSIB then reported every time, by {abs(bt['mean_error']) * 100:.2f} points on average."
+    elif bt["min_error"] > 0:
+        p1 += f"came in above the return WSIB then reported every time, by {bt['mean_error'] * 100:.2f} points on average."
+    else:
+        p1 += f"missed the return WSIB then reported by {abs(bt['mean_error']) * 100:.2f} points on average."
+    private, gap = bt["mean_private"], -bt["mean_error"]
+    if gap and private * gap > 0 and abs(private - gap) <= 0.25 * abs(gap):
+        p1 += (f" Almost all of that is the private markets it holds flat, whose part of the reported return "
+               f"averaged {private * 100:.2f} points a quarter.")
+    else:
+        p1 += (f" The private markets it holds flat made up {minus(f'{private * 100:.2f}')} points of the reported "
+               "return a quarter on average.")
+
+    selection, pe_selection = window["selection"], s["private_equity_selection"]
+    p2 = (
+        f"In the year to {day(as_of)} the CTF returned {pct(fund1, 1)} against {pct(pass1, 1)} for its passive benchmark, "
+        f"and over ten years {pct(fund10, 1)} a year against {pct(pass10, 1)}. Over the {n_words} quarters from "
+        f"{day(window['start'])}, returns within the asset classes against their own benchmarks "
+        f"{'cost' if selection < 0 else 'added'} {abs(selection) * 100:.1f} points"
+    )
+    if pe_selection is None:
+        p2 += "."
+    elif (pe_selection < 0) == (selection < 0):
+        p2 += f", {abs(pe_selection) * 100:.1f} of them in private equity."
+    else:
+        p2 += f"; private equity's part was {minus(f'{pe_selection * 100:+.1f}')}."
+    p2 += (
+        f" From {day(pe['pme_start'])} to {day(pe['pme_end'])} the private equity program earned an IRR of {pct(pe['irr'], 1)}, "
+        f"where the same cash flows in the MSCI ACWI would have earned {pct(pe['acwi_irr'], 1)}: a PME of {pe['pme']:.2f}. "
+        f"Private equity is {pct(pe['weight'], 1)} of the fund, against a target of {pct(pe['target'], 0)}."
+    )
+    verdict = (
+        f'\n            <span class="verdict-label {tone}">{esc(label)}</span>\n'
+        "            <h2>What the latest data shows</h2>\n"
+        f"            <p>{esc(p1)}</p><p>{esc(p2)}</p>\n          "
+    )
+
+    src = {name: f"../assets/code/portfolio-performance-{name}.svg?v={version}" for name in figures}
+    gallery = (
+        gallery_button(1, src["estimate"], f"The fund's estimated value each weekday since {day(base)}, with WSIB's month-end totals")
+        + gallery_button(2, src["attribution"], f"The return against the passive benchmark by source, the last four and the {n_words} quarters to {day(as_of)}")
+        + gallery_button(3, src["private-equity"], "Private equity's share of the fund against the policy target and range")
+        + "  "
+    )
+    flags = s.get("flagged_months") or []
+    if flags:
+        months = [dt.date.fromisoformat(f["month"]).strftime("%B %Y") for f in flags]
+        reasons = "; ".join(f["reason"] for f in flags)
+        flag_items = esc(f"WSIB's monthly figures for {and_list(months)} do not hold together, so the checks "
+                         f"leave {'it' if len(months) == 1 else 'them'} out: {reasons}.")
+        flag_items = f"<li>{flag_items}</li>"
+    else:
+        flag_items = ""
+    pill = f'<span class="verdict-pill neutral">Estimated {esc(signed_pct(change))} since {esc(month_day(base))}</span>'
+    card = (
+        "\n              "
+        + card_metric(usd_bn(est["value"]), f"Estimate for {month_day(when)}")
+        + "\n              "
+        + card_metric(pct(fund1, 1), f"Last year, passive {pct(pass1, 1)}")
+        + "\n              "
+        + card_metric(f"{pe['pme']:.2f}", "Private equity PME")
+        + "\n            "
+    )
+    return {
+        "page": {
+            "pp-asof": f"<span>Report for {day(as_of)}, estimate to {day(when)}</span>",
+            "pp-metrics": metrics,
+            "pp-verdict": verdict,
+            "pp-gallery": gallery,
+            "pp-lightbox": f'<img src="{src["estimate"]}" alt="" data-lightbox-image>',
+            "pp-report": f'<li><a href="reports/portfolio-performance.html" target="_blank" rel="noopener">Review to {day(when)}</a></li>',
+            "pp-flags": flag_items,
+        },
+        "index": {"pp-card-pill": pill, "pp-card-metrics": card},
+        "copy": {
+            report: ROOT / "code" / "reports" / "portfolio-performance.html",
+            **{p: ROOT / "assets" / "code" / f"portfolio-performance-{name}.svg" for name, p in figures.items()},
+        },
+        "summary": s,
+    }
+
+
 PROJECTS = {
     "euro-curve-risk": euro_curve,
     "ucits-limit-monitor": ucits,
     "private-credit-valuation": private_credit,
     "portfolio-backtest": portfolio_backtest,
     "global-value-screener": value_screener,
+    "portfolio-performance": performance,
 }
 
 
