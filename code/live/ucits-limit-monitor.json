@@ -2,7 +2,7 @@
   "CNDX": {
     "fund": "CNDX",
     "limits": {
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "regime": "index_tracker",
       "regime_label": "Index-tracking UCITS",
       "status": "ok",
@@ -13,36 +13,36 @@
       },
       "issuers": 100,
       "largest_issuer": "APPLE",
-      "largest_weight": 0.0807687,
+      "largest_weight": 0.0742323,
       "issues": [],
       "top_issuers": [
         {
           "issuer": "APPLE",
-          "weight": 0.0807687,
+          "weight": 0.0742323,
           "limit": 0.2,
           "status": "ok"
         },
         {
           "issuer": "NVIDIA",
-          "weight": 0.055898500000000004,
+          "weight": 0.051471,
           "limit": 0.2,
           "status": "ok"
         },
         {
           "issuer": "MICROSOFT",
-          "weight": 0.0549045,
+          "weight": 0.050780599999999995,
           "limit": 0.2,
           "status": "ok"
         },
         {
           "issuer": "ALPHABET INC",
-          "weight": 0.0532933,
+          "weight": 0.0486611,
           "limit": 0.2,
           "status": "ok"
         },
         {
           "issuer": "AMAZON COM INC",
-          "weight": 0.0471104,
+          "weight": 0.0432339,
           "limit": 0.2,
           "status": "ok"
         }
@@ -51,12 +51,12 @@
       "exceptional_limit": null
     },
     "var": {
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "approach": "relative",
       "method": "historical",
       "var_1d": 0.0475762296396417,
       "var_horizon": 0.21276736717475833,
-      "alt_var_horizon": 0.1584004627754592,
+      "alt_var_horizon": 0.15869775836914243,
       "reference_name": "NASDAQ 100 Index",
       "reference_var_horizon": 0.21289057677081416,
       "limit_value": 0.9994212538764059,
@@ -84,7 +84,7 @@
   "IUIT": {
     "fund": "IUIT",
     "limits": {
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "regime": "index_tracker_exceptional",
       "regime_label": "Index-tracking UCITS, 35% exception",
       "status": "ok",
@@ -95,36 +95,36 @@
       },
       "issuers": 76,
       "largest_issuer": "APPLE",
-      "largest_weight": 0.2131824,
+      "largest_weight": 0.2178522,
       "issues": [],
       "top_issuers": [
         {
           "issuer": "APPLE",
-          "weight": 0.2131824,
+          "weight": 0.2178522,
           "limit": 0.35,
           "status": "ok"
         },
         {
           "issuer": "NVIDIA",
-          "weight": 0.1504143,
+          "weight": 0.1510613,
           "limit": 0.2,
           "status": "ok"
         },
         {
           "issuer": "MICROSOFT",
-          "weight": 0.1477842,
+          "weight": 0.149035,
           "limit": 0.2,
           "status": "ok"
         },
         {
           "issuer": "BROADCOM INC",
-          "weight": 0.08387779999999999,
+          "weight": 0.0828243,
           "limit": 0.2,
           "status": "ok"
         },
         {
           "issuer": "MICRON TECHNOLOGY",
-          "weight": 0.044006699999999996,
+          "weight": 0.0404945,
           "limit": 0.2,
           "status": "ok"
         }
@@ -133,12 +133,12 @@
       "exceptional_limit": 0.35
     },
     "var": {
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "approach": "relative",
       "method": "historical",
       "var_1d": 0.05881222371708639,
       "var_horizon": 0.26301626027866104,
-      "alt_var_horizon": 0.1935388903878833,
+      "alt_var_horizon": 0.19387034379095483,
       "reference_name": "S&P 500 Capped 35/20 Information Technology Index",
       "reference_var_horizon": 0.26252378001577076,
       "limit_value": 1.0018759453443062,
