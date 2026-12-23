@@ -961,6 +961,118 @@ def lp_secondaries(out: pathlib.Path) -> dict[str, dict[str, str]]:
     }
 
 
+AA_FIGURES = ("allocations", "weights", "growth", "frontier", "rebalancing")
+
+
+def mix_words(weights: dict[str, float]) -> str:
+    """'84% equities, 5% TIPS and 11% cash', leaving out zeros."""
+    return and_list([f"{w * 100:.0f}% {c if c in ('TIPS', 'REITs') else c.lower()}" for c, w in weights.items() if round(w * 100) > 0])
+
+
+def biggest_move(row: dict) -> tuple[float, str]:
+    """How much of the portfolio an approach moved in the last month, and its
+    largest change by asset class, as in '+62 points of equities'."""
+    change = {c: row["weights"][c] - row["a_month_ago"][c] for c in row["weights"]}
+    top = max(change, key=lambda c: abs(change[c]))
+    return sum(abs(x) for x in change.values()) / 2, minus(f"{change[top] * 100:+.0f}") + f" points of {top if top in ('TIPS', 'REITs') else top.lower()}"
+
+
+def asset_allocation(out: pathlib.Path) -> dict[str, dict[str, str]]:
+    """The blocks for the asset allocation page and its card, and the files to copy."""
+    s = json.loads((out / "summary.json").read_text())
+    rows, best, policy, rules = s.get("approaches"), s.get("best"), s.get("benchmark"), s.get("rules")
+    if not rows or not best or not rules or not policy or policy.get("annual_return") is None:
+        raise ValueError("the run has no approaches, or no policy to compare them with")
+    report = out / "report.html"
+    figures = {name: out / "figures" / f"{name}.svg" for name in AA_FIGURES}
+    missing = [str(p) for p in (report, *figures.values()) if not p.exists()]
+    if missing:
+        raise ValueError(f"the run is missing {', '.join(missing)}")
+
+    priced, start = s["data_as_of"]["prices"], year_month(s["record"]["from"])
+    version = priced.replace("-", "")
+    top, calm, ratio, fall = (rows[best[k]] for k in ("return", "risk", "sharpe", "fall"))
+    leader, held = rows["leader"], rows[s["leader_holds"]]
+    ahead, tried = rules["ahead"], rules["tried"]
+
+    metrics = (
+        metric(pct(top["annual_return"], 1), "Highest return a year", f"{top['name']}, since {start}")
+        + "\n"
+        + metric(f"{ratio['sharpe']:.2f}", "Best Sharpe ratio", f"{ratio['name']}; the trust's policy {policy['sharpe']:.2f}")
+        + "\n"
+        + metric(pct(fall["max_drawdown"], 1), "Smallest worst fall", f"{fall['name']}; the policy {pct(policy['max_drawdown'], 1)}")
+        + "\n"
+        + metric(f"{ahead} of {tried}", "Active rules ahead of the policy", "After trading costs")
+        + "  "
+    )
+    # The long-term mixes are built on today's assumptions, so say what their record is.
+    today_only = ", and its record is that of today's mix held since then" if top["kind"].endswith("long-term") else ""
+    label = f"{words(ahead).capitalize()} of {tried} active rules {'has' if ahead == 1 else 'have'} beaten the trust's plain policy"
+    p1 = (
+        f"On the closes of {day(priced)}, {top['name']} has the highest return since {start}, {pct(top['annual_return'], 1)} a year after "
+        f"costs. It asks for {mix_words(top['weights'])}{today_only}. {calm['name']} has the lowest volatility, {pct(calm['volatility'], 1)}, with "
+        f"{mix_words(calm['weights'])}. {'The 60/40 mix' if ratio['name'] == '60/40 mix' else ratio['name']} has the best Sharpe ratio, {ratio['sharpe']:.2f}. The trust's own policy returned "
+        f"{pct(policy['annual_return'], 1)} a year with a Sharpe ratio of {policy['sharpe']:.2f}."
+    )
+    gap = leader["annual_return"] - policy["annual_return"]
+    p2 = (
+        f"The Leader moves every month to the rule with the best Sharpe ratio of the last three years. It returned "
+        f"{pct(leader['annual_return'], 1)} a year, {abs(gap) * 100:.1f} points {'more' if gap >= 0 else 'less'} than the plain policy. "
+        f"It now follows {held['name']}: {mix_words(leader['weights'])}."
+    )
+    moved = sorted(((biggest_move(r), r["name"]) for r in rows.values()), key=lambda x: -x[0][0])
+    moved = [(what, name) for (size, what), name in moved if size >= 0.01][:3]
+    p3 = (
+        f"The largest moves since {month_day(s['month_ago'])}, as prices changed: " + and_list([f"{name} {what}" for what, name in moved]) + "."
+        if moved else f"No approach has moved more than a point of its portfolio since {month_day(s['month_ago'])}."
+    )
+    if s.get("late_dividends"):
+        p3 += (
+            f" Yahoo Finance shows no dividend yet this month for {and_list([d['fund'] for d in s['late_dividends']])}, usually paid by now. "
+            "If it is only late, the latest returns are a little low."
+        )
+    verdict = (
+        f'\n            <span class="verdict-label neutral">{esc(label)}</span>\n'
+        "            <h2>What the latest prices show</h2>\n"
+        f"            <p>{esc(p1)}</p><p>{esc(p2)}</p><p>{esc(p3)}</p>\n          "
+    )
+    src = {name: f"../assets/code/asset-allocation-{name}.svg?v={version}" for name in figures}
+    gallery = (
+        gallery_button(1, src["allocations"], f"The weights each approach asks for on {day(priced)}")
+        + gallery_button(2, src["weights"], "What the maximum Sharpe mix on recent prices has held")
+        + gallery_button(3, src["growth"], "Growth of $1 after costs")
+        + gallery_button(4, src["frontier"], "Efficient frontiers on CalPERS' assumptions, kept current")
+        + gallery_button(5, src["rebalancing"], "Equities in the trust's policy under three trading rules")
+        + "  "
+    )
+    pill = f'<span class="verdict-pill neutral">{ahead} of {tried} active rules beat the plain policy</span>'
+    card = (
+        "\n              "
+        + card_metric(pct(top["annual_return"], 1), f"Highest return a year since {start[-4:]}")
+        + "\n              "
+        + card_metric(f"{ratio['sharpe']:.2f}", f"Best Sharpe ratio, policy {policy['sharpe']:.2f}")
+        + "\n              "
+        + card_metric(pct(fall["max_drawdown"], 1), f"Smallest worst fall, policy {pct(policy['max_drawdown'], 1)}")
+        + "\n            "
+    )
+    return {
+        "page": {
+            "aa-asof": f"<span>Prices to {day(priced)}</span>",
+            "aa-metrics": metrics,
+            "aa-verdict": verdict,
+            "aa-gallery": gallery,
+            "aa-lightbox": f'<img src="{src["allocations"]}" alt="" data-lightbox-image>',
+            "aa-report": f'<li><a href="reports/asset-allocation.html" target="_blank" rel="noopener">Report for {day(priced)}</a></li>',
+        },
+        "index": {"aa-card-pill": pill, "aa-card-metrics": card},
+        "copy": {
+            report: ROOT / "code" / "reports" / "asset-allocation.html",
+            **{p: ROOT / "assets" / "code" / f"asset-allocation-{name}.svg" for name, p in figures.items()},
+        },
+        "summary": s,
+    }
+
+
 PROJECTS = {
     "euro-curve-risk": euro_curve,
     "ucits-limit-monitor": ucits,
@@ -969,6 +1081,7 @@ PROJECTS = {
     "global-value-screener": value_screener,
     "portfolio-performance": performance,
     "lp-secondaries-pricing": lp_secondaries,
+    "asset-allocation": asset_allocation,
 }
 
 

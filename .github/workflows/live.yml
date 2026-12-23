@@ -7,8 +7,9 @@ name: Live data
 # day's FRED rates and spreads, the portfolio backtest with the latest
 # stock prices, the value screener with three funds' latest holdings and
 # the companies' latest filings, the performance review with that day's
-# index fund prices and any report WSIB has posted since the last run, and
-# the LP secondaries project with the S&P 500's latest close on FRED.
+# index fund prices and any report WSIB has posted since the last run, the
+# LP secondaries project with the S&P 500's latest close on FRED, and the
+# asset allocation project with the latest prices of 20 index funds.
 # "Run workflow" on the Actions tab runs it by hand.
 #
 # A project whose data source is down keeps its last good run on the site,
@@ -17,10 +18,10 @@ name: Live data
 # than three weekdays without an update. Each project's step log says what
 # went wrong, and the run's summary page has a table of all of them.
 #
-# The private credit, value screener and LP secondaries steps read FRED's
-# API with the repository secret FRED_API_KEY (Settings > Secrets and variables >
-# Actions), since FRED's plain download stopped answering GitHub's servers
-# in December 2026. The value screener also needs the secret SEC_USER_AGENT,
+# The private credit, value screener, LP secondaries and asset allocation
+# steps read FRED's API with the repository secret FRED_API_KEY (Settings >
+# Secrets and variables > Actions), since FRED's plain download stopped
+# answering GitHub's servers in December 2026. The value screener also needs the secret SEC_USER_AGENT,
 # a name and email address: the SEC asks every program that downloads from
 # EDGAR to identify itself. It keeps its downloads (the month-end holdings
 # since 2014 and the newer ESEF reports) in the Actions cache, so only the
@@ -28,7 +29,9 @@ name: Live data
 # Oregon's reports in the Actions cache the same way; reports that WSIB has
 # taken off its website come from the project's own sample. The LP
 # secondaries project keeps WSIB's private equity reports there too, and its
-# repository holds every report since March 2023 as one table.
+# repository holds every report since March 2023 as one table. The asset
+# allocation project keeps its last downloads there, so a source that is down
+# for a day leaves the day before.
 #
 # Package versions come from live/constraints.txt, so a new release of
 # pandas or numpy can't break a run on its own.
@@ -232,6 +235,50 @@ jobs:
           path: ~/lp-secondaries-cache
           key: lp-secondaries-${{ github.run_id }}-${{ github.run_attempt }}
 
+      - name: Restore the asset allocation downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/asset-allocation-cache
+          key: asset-allocation-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: asset-allocation-
+
+      - name: Asset allocation
+        id: allocation
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          git clone --depth 1 https://github.com/sswnair/asset-allocation.git "$RUNNER_TEMP/asset-allocation"
+          cd "$RUNNER_TEMP/asset-allocation"
+          pip install --quiet -e .
+          if [ -z "$FRED_API_KEY" ]; then
+            echo "::warning::No FRED_API_KEY secret, so this step uses FRED's plain download, which GitHub's servers often can't reach."
+          fi
+          mkdir -p ~/asset-allocation-cache
+          ln -s ~/asset-allocation-cache data/cache
+          # Yahoo sometimes turns a request away for a minute or two. A source
+          # that is still down leaves its last copy in the cache, and the
+          # report says how current each source is.
+          for try in 1 2; do
+            allocation download && break
+            if [ "$try" = 2 ]; then
+              echo "::warning::Some downloads failed, so the run uses what the cache holds."
+              break
+            fi
+            echo "Trying again in a minute."
+            sleep 60
+          done
+          allocation run --out "$RUNNER_TEMP/live/asset-allocation"
+          python scripts/make_figures.py --out "$RUNNER_TEMP/live/asset-allocation/figures"
+
+      - name: Save the asset allocation downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/asset-allocation-cache
+          key: asset-allocation-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Update the site
         run: python live/refresh.py "$RUNNER_TEMP/live"
 
@@ -262,3 +309,4 @@ jobs:
           global-value-screener=${{ steps.screener.outcome }}
           portfolio-performance=${{ steps.performance.outcome }}
           lp-secondaries-pricing=${{ steps.secondaries.outcome }}
+          asset-allocation=${{ steps.allocation.outcome }}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a Python project that splits a real California trust's portfolio 25 ways, strategic, tactical and dynamic, on each day's prices, and lets an investor pick one by return, risk or any CFA curriculum ratio.">
+  <meta name="theme-color" content="#0b1f33">
+  <meta property="og:title" content="Asset Allocation on Live Prices | Sanjay Nair, CFA">
+  <meta property="og:description" content="I built a Python project that splits a real California trust's portfolio 25 ways, strategic, tactical and dynamic, on each day's prices, and lets an investor pick one by return, risk or any CFA curriculum ratio.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sswnair.github.io/code/asset-allocation.html">
+  <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Asset Allocation on Live Prices | Sanjay Nair, CFA">
+  <meta name="twitter:description" content="I built a Python project that splits a real California trust's portfolio 25 ways, strategic, tactical and dynamic, on each day's prices, and lets an investor pick one by return, risk or any CFA curriculum ratio.">
+  <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <title>Asset Allocation on Live Prices | Sanjay Nair, CFA</title>
+  <link rel="canonical" href="https://sswnair.github.io/code/asset-allocation.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
+  <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Asset Allocation on Live Prices", "description": "I built a Python project that splits a real California trust's portfolio 25 ways, strategic, tactical and dynamic, on each day's prices, and lets an investor pick one by return, risk or any CFA curriculum ratio.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/asset-allocation", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/asset-allocation.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Sanjay Nair home">
+        <span class="brand-mark">SN</span>
+        <span>Sanjay Nair, CFA</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-button>Menu</button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Case studies</a>
+        <a href="../index.html#code">Code</a>
+        <a href="../index.html#approach">How I work</a>
+        <a class="nav-contact" href="mailto:sswnair@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../index.html#code">← Back to the code projects</a>
+        <div class="case-title-grid">
+          <div>
+            <p class="case-eyebrow">Python project · Asset allocation</p>
+            <h1>Asset Allocation on Live Prices</h1>
+            <p class="case-summary">Splits a real portfolio 25 ways between equities, bonds, TIPS, REITs, commodities and cash, and works every split out again as prices change. The case is Strategy 1 of the California Employers&#x27; Retiree Benefit Trust, $25.8bn managed by CalPERS, with its own targets, limits and return assumptions.</p>
+            <p class="case-context"><span>165 tests</span><!-- live:aa-asof --><span>Prices to December 22, 2026</span><!-- /live:aa-asof --></p>
+          </div>
+          <aside class="decision-card" aria-label="The question">
+            <span>The question</span>
+            <p>Which mix suits an investor&#x27;s need for return, risk and time, and does changing it as prices move beat leaving it alone?</p>
+          </aside>
+        </div>
+        <div class="case-metrics"><!-- live:aa-metrics -->
+    <div class="case-metric">
+      <strong>8.9%</strong>
+      <span>Highest return a year</span>
+      <em>Maximum return (long-term), since July 2011</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>0.58</strong>
+      <span>Best Sharpe ratio</span>
+      <em>60/40 mix; the trust&#x27;s policy 0.50</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>10.9%</strong>
+      <span>Smallest worst fall</span>
+      <em>Trend following; the policy 23.7%</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>2 of 13</strong>
+      <span>Active rules ahead of the policy</span>
+      <em>After trading costs</em>
+    </div>
+  <!-- /live:aa-metrics --></div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="container case-layout">
+        <article class="case-main">
+          <section class="verdict-box"><!-- live:aa-verdict -->
+            <span class="verdict-label neutral">Two of 13 active rules have beaten the trust&#x27;s plain policy</span>
+            <h2>What the latest prices show</h2>
+            <p>On the closes of December 22, 2026, Maximum return (long-term) has the highest return since July 2011, 8.9% a year after costs. It asks for 84% equities, 5% TIPS, 8% REITs and 3% commodities, and its record is that of today&#x27;s mix held since then. Minimum risk (long-term) has the lowest volatility, 6.7%, with 72% bonds, 15% TIPS, 8% REITs and 5% commodities. The 60/40 mix has the best Sharpe ratio, 0.58. The trust&#x27;s own policy returned 6.9% a year with a Sharpe ratio of 0.50.</p><p>The Leader moves every month to the rule with the best Sharpe ratio of the last three years. It returned 5.0% a year, 1.8 points less than the plain policy. It now follows Maximum return (adaptive): 82% equities, 5% TIPS, 8% REITs and 5% commodities.</p><p>The largest moves since November 20, as prices changed: Leader +62 points of equities, Trend following +20 points of REITs and Portfolio insurance −9 points of cash. Yahoo Finance shows no dividend yet this month for IXP, RXI and VT, usually paid by now. If it is only late, the latest returns are a little low.</p>
+          <!-- /live:aa-verdict --></section>
+
+          <section>
+            <p class="section-kicker">Choose</p>
+            <h2>Pick a portfolio</h2>
+            <p>The report opens with a chooser. Rank the 25 approaches by return, risk, the Sharpe, Treynor, Sortino or information ratio, or any of 38 measures. Set limits on volatility and losses, or enter a goal and see which mix has the best chance of reaching it. Each approach shows the funds and dollar amounts it asks for today and what it has held since 2011.</p>
+            <a class="report-link" href="reports/asset-allocation.html#choose" target="_blank" rel="noopener">Open the portfolio chooser</a>
+          </section>
+
+          <section>
+            <p class="section-kicker">Work completed</p>
+            <h2>How it works</h2>
+            <div class="two-col-lists"><div><h3>The allocations</h3><ul class="clean-list"><li>Strategic: the trust&#x27;s three strategies, 60/40, equal weights, and the best mix for seven goals on CalPERS&#x27; 20-year assumptions, kept current with prices</li><li>Dynamic: the same goals on the last three years of prices, a risk ladder that steps down when volatility rises, and portfolio insurance</li><li>Tactical: momentum tilts through the Black-Litterman model inside the trust&#x27;s own limits, trend following, and sector tilts</li><li>The Leader: whichever rule has the best three-year Sharpe ratio, chosen again every month</li><li>Rebalancing: nine rules, by the calendar or by the range, on the same targets</li></ul></div><div><h3>The tests</h3><ul class="clean-list"><li>Every decision uses closes up to that day and trades at the next close, after costs</li><li>38 measures for each approach against the trust&#x27;s policy, most of them from the CFA curriculum</li><li>Brinson attribution, factor exposures, risk budgets, value at risk and past sell-offs</li><li>Bootstrap and deflated Sharpe tests of whether a result is skill or luck</li><li>Index funds checked against CalPERS&#x27; published returns, and its 2026 study rebuilt from its assumptions</li></ul></div></div>
+          </section>
+
+          <section>
+            <p class="section-kicker">Output</p>
+            <h2>The report</h2>
+            <p>Each run writes one self-contained HTML report, a summary that says how current each source is, and a CSV file for every table. The site reruns it every weekday evening on the latest closes.</p>
+            <div class="gallery"><!-- live:aa-gallery -->
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/asset-allocation-allocations.svg?v=20261222" data-lightbox-alt="The weights each approach asks for on December 22, 2026">
+      <img src="../assets/code/asset-allocation-allocations.svg?v=20261222" alt="The weights each approach asks for on December 22, 2026" loading="lazy">
+      <span>01 &nbsp; The weights each approach asks for on December 22, 2026. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/asset-allocation-weights.svg?v=20261222" data-lightbox-alt="What the maximum Sharpe mix on recent prices has held">
+      <img src="../assets/code/asset-allocation-weights.svg?v=20261222" alt="What the maximum Sharpe mix on recent prices has held" loading="lazy">
+      <span>02 &nbsp; What the maximum Sharpe mix on recent prices has held. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/asset-allocation-growth.svg?v=20261222" data-lightbox-alt="Growth of $1 after costs">
+      <img src="../assets/code/asset-allocation-growth.svg?v=20261222" alt="Growth of $1 after costs" loading="lazy">
+      <span>03 &nbsp; Growth of $1 after costs. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/asset-allocation-frontier.svg?v=20261222" data-lightbox-alt="Efficient frontiers on CalPERS&#x27; assumptions, kept current">
+      <img src="../assets/code/asset-allocation-frontier.svg?v=20261222" alt="Efficient frontiers on CalPERS&#x27; assumptions, kept current" loading="lazy">
+      <span>04 &nbsp; Efficient frontiers on CalPERS&#x27; assumptions, kept current. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/asset-allocation-rebalancing.svg?v=20261222" data-lightbox-alt="Equities in the trust&#x27;s policy under three trading rules">
+      <img src="../assets/code/asset-allocation-rebalancing.svg?v=20261222" alt="Equities in the trust&#x27;s policy under three trading rules" loading="lazy">
+      <span>05 &nbsp; Equities in the trust&#x27;s policy under three trading rules. View full size</span>
+    </button>
+  <!-- /live:aa-gallery --></div>
+            <a class="report-link" href="reports/asset-allocation.html" target="_blank" rel="noopener">Open the latest report</a>
+          </section>
+
+          <section>
+            <p class="section-kicker">Code</p>
+            <h2>How the code is organized</h2>
+            <dl class="module-list"><div><dt>policy.py</dt><dd>The trust&#x27;s targets, limits, bond benchmark and return assumptions, from CalPERS&#x27; documents</dd></div><div><dt>inputs.py</dt><dd>What was known on a day: every rule decides from this</dd></div><div><dt>frontier.py</dt><dd>The efficient frontier with limits, solved exactly</dd></div><div><dt>estimates.py</dt><dd>Shrinkage, Black-Litterman and expected returns</dd></div><div><dt>strategic.py</dt><dd>Long-term and adaptive mixes for seven goals</dd></div><div><dt>tactical.py</dt><dd>Momentum tilts and trend following</dd></div><div><dt>sectors.py</dt><dd>Sector tilts across ten global sector funds</dd></div><div><dt>dynamic.py</dt><dd>The risk ladder and portfolio insurance</dd></div><div><dt>rebalance.py</dt><dd>Calendar and range rules</dd></div><div><dt>leader.py</dt><dd>Following the best performer</dd></div><div><dt>engine.py</dt><dd>The daily simulation, with trades at the next close and costs</dd></div><div><dt>measures.py</dt><dd>38 measures for each approach</dd></div><div><dt>attribution.py</dt><dd>Brinson attribution, linked over time</dd></div><div><dt>luck.py</dt><dd>Tests of whether a result is skill or luck</dd></div><div><dt>chooser.py</dt><dd>The interactive part of the report</dd></div><div><dt>sources.py</dt><dd>Downloads from Yahoo Finance, FRED and iShares</dd></div></dl>
+          </section>
+
+          <section>
+            <p class="section-kicker">Limits</p>
+            <h2>What it leaves out</h2>
+            <ul class="clean-list"><li>Private assets, active funds, leverage, short positions and derivatives.</li><li>The liabilities behind the trust. Each employer has its own.</li><li>Taxes, currency hedging, and trading costs that jump in a crisis. Returns are in US dollars.</li><li>A longer history. The record starts in 2011, so it has one long rise in equities, one jump in rates and one pandemic.</li><li>Advice. The figures come from past returns and CalPERS&#x27; assumptions, and are not a recommendation. CFA Institute does not endorse the project.</li></ul>
+          </section>
+
+          <section class="case-actions">
+            <a class="button" href="https://github.com/sswnair/asset-allocation" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+            <a class="button secondary" href="mailto:sswnair@gmail.com?subject=Asset%20Allocation%20discussion">Email about this project</a>
+          </section>
+        </article>
+
+        <aside class="case-sidebar" aria-label="Project resources">
+          <div class="sidebar-inner">
+            <div class="side-card"><h3>Code</h3><ul class="source-list">
+    <li><a href="https://github.com/sswnair/asset-allocation" target="_blank" rel="noopener noreferrer">github.com/sswnair/asset-allocation</a></li>
+    <!-- live:aa-report --><li><a href="reports/asset-allocation.html" target="_blank" rel="noopener">Report for December 22, 2026</a></li><!-- /live:aa-report -->
+    <li><a href="https://github.com/sswnair/asset-allocation/blob/main/docs/formulas.md" target="_blank" rel="noopener noreferrer">Every formula, by CFA topic</a></li>
+  </ul></div>
+            <div class="side-card"><h3>Run it</h3><pre class="run-block">allocation run --sample
+allocation download
+allocation run</pre></div>
+            <div class="side-card"><h3>Data</h3><ul class="source-list">
+    <li><a href="https://www.calpers.ca.gov/documents/policy-cerbt-fund/download" target="_blank" rel="noopener noreferrer">CalPERS, CERBT investment policy</a></li>
+    <li><a href="https://www.calpers.ca.gov/documents/202606-invest-agenda-item05b-01-a/download" target="_blank" rel="noopener noreferrer">CalPERS, 2026 asset allocation study</a></li>
+    <li><a href="https://finance.yahoo.com/quote/VT/" target="_blank" rel="noopener noreferrer">Prices of 20 index funds, Yahoo Finance</a></li>
+    <li><a href="https://www.ishares.com/ch/individual/en/products/251850/ishares-msci-acwi-ucits-etf" target="_blank" rel="noopener noreferrer">World equity sectors, iShares MSCI ACWI</a></li>
+    <li><a href="https://fred.stlouisfed.org/series/DTB3" target="_blank" rel="noopener noreferrer">Treasury bills and inflation, FRED</a></li>
+  </ul></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size report" hidden data-lightbox>
+      <div class="lightbox-content">
+        <div class="lightbox-controls">
+          <button class="lightbox-zoom" type="button" aria-pressed="false" data-lightbox-zoom>View actual size</button>
+          <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+        </div>
+        <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
+          <!-- live:aa-lightbox --><img src="../assets/code/asset-allocation-allocations.svg?v=20261222" alt="" data-lightbox-image><!-- /live:aa-lightbox -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© <span data-year></span> Sanjay Nair. Finance portfolio.</span>
+      <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
+    </div>
+  </footer>
+</body>
+</html>
