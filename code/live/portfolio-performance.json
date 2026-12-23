@@ -1,16 +1,16 @@
 {
   "as_of": "2026-09-30",
   "estimate": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "base": "2026-09-30",
-    "value": 194095837208.36377,
+    "value": 194524711775.61697,
     "base_value": 196249902697.0,
-    "change": -0.010976,
+    "change": -0.008791,
     "by_class": {
       "Fixed Income": 0.02182,
       "Tangible Assets": 0.0,
       "Real Estate": 0.0,
-      "Public Equity": -0.051495,
+      "Public Equity": -0.043949,
       "Private Equity": 0.0,
       "Innovation": 0.0,
       "Cash": 0.005563
@@ -193,6 +193,6 @@
       "latest": "2026-06-30"
     },
     "oregon": "2026-06-30",
-    "prices": "2026-12-22"
+    "prices": "2026-12-23"
   }
 }

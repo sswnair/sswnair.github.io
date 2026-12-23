@@ -1,10 +1,9 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "companies": 1110,
   "scored": 808,
   "picks": {
     "S&P 500": [
-      "UNH",
       "ACN",
       "CRM",
       "BMY",
@@ -13,6 +12,7 @@
       "CMCSA",
       "ELV",
       "ADBE",
+      "GM",
       "INTU",
       "HPE",
       "ACGL",
@@ -23,15 +23,11 @@
       "RF",
       "EXE",
       "BBY",
-      "SNA",
       "LDOS",
       "KEY",
-      "SWK",
-      "TXT",
       "EG",
       "DECK",
       "CPT",
-      "UHS",
       "LULU",
       "APTV",
       "AOS",
@@ -73,51 +69,51 @@
     "S&P 500": {
       "companies": 500,
       "scored": 463,
-      "weight_scored": 0.9347622892191629,
-      "picks": 32
+      "weight_scored": 0.9339706003216001,
+      "picks": 28
     },
     "FTSE 100": {
       "companies": 101,
       "scored": 87,
-      "weight_scored": 0.9621792692203209,
+      "weight_scored": 0.9624592323004847,
       "picks": 6
     },
     "STOXX Europe 600": {
       "companies": 600,
       "scored": 342,
-      "weight_scored": 0.6317170822567407,
+      "weight_scored": 0.6309063909119178,
       "picks": 21
     }
   },
   "regions": {
     "US": {
       "scored": 463,
-      "cheap": 54,
-      "sound": 42,
-      "picks": 32,
+      "cheap": 56,
+      "sound": 44,
+      "picks": 28,
       "growth_failed": 7,
-      "growth_unchecked": 3,
-      "growth_checked": 25,
-      "median_implied_growth": -0.04752273577443534,
-      "median_revenue_cagr": 0.052626267311163044,
+      "growth_unchecked": 9,
+      "growth_checked": 21,
+      "median_implied_growth": -0.06481323255499966,
+      "median_revenue_cagr": 0.05685834354915076,
       "largest_gaps": [
+        {
+          "name": "General Motors",
+          "ticker": "GM",
+          "implied_growth": -0.16838523181901308,
+          "revenue_cagr": 0.05685834354915076
+        },
         {
           "name": "Lululemon Athletica",
           "ticker": "LULU",
-          "implied_growth": -0.11015885449182022,
+          "implied_growth": -0.10697484178119682,
           "revenue_cagr": 0.11034694078962404
         },
         {
           "name": "Intuit",
           "ticker": "INTU",
-          "implied_growth": -0.07144967870027681,
+          "implied_growth": -0.07067341619630357,
           "revenue_cagr": 0.14286998540558393
-        },
-        {
-          "name": "Deckers Outdoor",
-          "ticker": "DECK",
-          "implied_growth": -0.06389780330764729,
-          "revenue_cagr": 0.1469097911350663
         }
       ]
     },
@@ -126,41 +122,41 @@
       "cheap": 43,
       "sound": 34,
       "picks": 22,
-      "growth_failed": 5,
-      "growth_unchecked": 7,
+      "growth_failed": 4,
+      "growth_unchecked": 8,
       "growth_checked": 18,
-      "median_implied_growth": -0.07797650383413918,
+      "median_implied_growth": -0.07789742426327295,
       "median_revenue_cagr": 0.036341350169204256,
       "largest_gaps": [
         {
           "name": "ICG",
           "ticker": "ICG",
-          "implied_growth": -0.11555759571874062,
+          "implied_growth": -0.11356707500408736,
           "revenue_cagr": 0.17477031999860082
         },
         {
           "name": "SBM Offshore",
           "ticker": "SBMO",
-          "implied_growth": -0.16487694946544895,
+          "implied_growth": -0.1628601288725067,
           "revenue_cagr": 0.06310299019789789
         },
         {
           "name": "JD Sports Fashion",
           "ticker": "JD.",
-          "implied_growth": -0.1416774481251007,
+          "implied_growth": -0.1439801945106599,
           "revenue_cagr": 0.07738045446645492
         }
       ]
     }
   },
   "freshness": {
-    "holdings": "2026-12-21",
+    "holdings": "2026-12-22",
     "sec": "2026-12-22",
     "esef": "2026-12-17",
     "prices": "2026-11-30",
-    "fx": "2026-12-22",
+    "fx": "2026-12-23",
     "yields": {
-      "USD": "2026-12-21",
+      "USD": "2026-12-22",
       "EUR": "2026-11-01",
       "GBP": "2026-11-01",
       "CHF": "2026-11-01",
@@ -176,11 +172,11 @@
     "months": 143,
     "start": "2015-01",
     "end": "2026-11",
-    "picks_annual": 0.10560736193508213,
-    "scored_annual": 0.11480244762776914,
-    "value_annual": 0.10761301166108161,
+    "picks_annual": 0.10292442507863742,
+    "scored_annual": 0.11532536513609792,
+    "value_annual": 0.10707956826176379,
     "index_annual": 0.12695096707711917,
-    "ic": -0.004017455997689027,
-    "ic_t": -0.31451588984501433
+    "ic": -0.004760301104820972,
+    "ic_t": -0.37621312698724657
   }
 }

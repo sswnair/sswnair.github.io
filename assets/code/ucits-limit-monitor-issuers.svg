@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="808" height="412" viewBox="0 0 808 412" role="img" aria-label="iShares S&amp;P 500 Information Technology: largest issuers on Dec 21, 2026">
+<svg xmlns="http://www.w3.org/2000/svg" width="808" height="412" viewBox="0 0 808 412" role="img" aria-label="iShares S&amp;P 500 Information Technology: largest issuers on Dec 22, 2026">
 <style>
 text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
 .title { font-size: 15px; font-weight: 600; fill: #0b0b0b; }
@@ -10,7 +10,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Ar
 .chart .base { stroke: #c9c5b9; stroke-width: 1; }
 </style>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="24" y="38" class="title">iShares S&amp;P 500 Information Technology: largest issuers on Dec 21, 2026</text>
+<text x="24" y="38" class="title">iShares S&amp;P 500 Information Technology: largest issuers on Dec 22, 2026</text>
 <rect x="24.0" y="57" width="12" height="12" rx="3" fill="#13867a"/>
 <text x="42.0" y="67" class="legend-text">Within the per-issuer limit</text>
 <rect x="253.0" y="57" width="12" height="12" rx="3" fill="#2a78d6"/>
@@ -27,35 +27,35 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Ar
 <line x1="594.3" x2="594.3" y1="20" y2="286" class="grid"/>
 <text x="594.3" y="304" class="axis" text-anchor="middle">30%</text>
 <text x="180" y="43.0" class="value" text-anchor="end">APPLE</text>
-<rect x="190" y="32.0" width="295.5" height="14" rx="2" fill="#2a78d6"/>
-<text x="491.5" y="43.0" class="value">21.93%</text>
-<text x="180" y="69.0" class="value" text-anchor="end">NVIDIA CORP</text>
-<rect x="190" y="58.0" width="202.7" height="14" rx="2" fill="#13867a"/>
-<text x="398.7" y="69.0" class="value">15.04%</text>
-<text x="180" y="95.0" class="value" text-anchor="end">MICROSOFT</text>
-<rect x="190" y="84.0" width="202.6" height="14" rx="2" fill="#13867a"/>
-<text x="398.6" y="95.0" class="value">15.03%</text>
+<rect x="190" y="32.0" width="301.3" height="14" rx="2" fill="#2a78d6"/>
+<text x="497.3" y="43.0" class="value">22.36%</text>
+<text x="180" y="69.0" class="value" text-anchor="end">MICROSOFT</text>
+<rect x="190" y="58.0" width="206.9" height="14" rx="2" fill="#13867a"/>
+<text x="402.9" y="69.0" class="value">15.35%</text>
+<text x="180" y="95.0" class="value" text-anchor="end">NVIDIA CORP</text>
+<rect x="190" y="84.0" width="197.4" height="14" rx="2" fill="#13867a"/>
+<text x="393.4" y="95.0" class="value">14.65%</text>
 <text x="180" y="121.0" class="value" text-anchor="end">BROADCOM INC</text>
-<rect x="190" y="110.0" width="113.4" height="14" rx="2" fill="#13867a"/>
-<text x="309.4" y="121.0" class="value">8.42%</text>
+<rect x="190" y="110.0" width="112.7" height="14" rx="2" fill="#13867a"/>
+<text x="308.7" y="121.0" class="value">8.36%</text>
 <text x="180" y="147.0" class="value" text-anchor="end">MICRON TECHNOLOGY INC</text>
-<rect x="190" y="136.0" width="53.8" height="14" rx="2" fill="#13867a"/>
-<text x="249.8" y="147.0" class="value">3.99%</text>
+<rect x="190" y="136.0" width="53.2" height="14" rx="2" fill="#13867a"/>
+<text x="249.2" y="147.0" class="value">3.94%</text>
 <text x="180" y="173.0" class="value" text-anchor="end">ADVANCED MICRO DEVICES</text>
-<rect x="190" y="162.0" width="49.2" height="14" rx="2" fill="#13867a"/>
-<text x="245.2" y="173.0" class="value">3.65%</text>
+<rect x="190" y="162.0" width="47.4" height="14" rx="2" fill="#13867a"/>
+<text x="243.4" y="173.0" class="value">3.51%</text>
 <text x="180" y="199.0" class="value" text-anchor="end">CISCO SYSTEMS INC</text>
-<rect x="190" y="188.0" width="30.8" height="14" rx="2" fill="#13867a"/>
-<text x="226.8" y="199.0" class="value">2.28%</text>
+<rect x="190" y="188.0" width="31.2" height="14" rx="2" fill="#13867a"/>
+<text x="227.2" y="199.0" class="value">2.32%</text>
 <text x="180" y="225.0" class="value" text-anchor="end">PALANTIR TECHNOLOGIES</text>
-<rect x="190" y="214.0" width="28.4" height="14" rx="2" fill="#13867a"/>
-<text x="224.4" y="225.0" class="value">2.11%</text>
+<rect x="190" y="214.0" width="28.8" height="14" rx="2" fill="#13867a"/>
+<text x="224.8" y="225.0" class="value">2.14%</text>
 <text x="180" y="251.0" class="value" text-anchor="end">PALO ALTO NETWORKS</text>
-<rect x="190" y="240.0" width="24.0" height="14" rx="2" fill="#13867a"/>
-<text x="220.0" y="251.0" class="value">1.78%</text>
+<rect x="190" y="240.0" width="24.5" height="14" rx="2" fill="#13867a"/>
+<text x="220.5" y="251.0" class="value">1.82%</text>
 <text x="180" y="277.0" class="value" text-anchor="end">INTEL CORPORATION</text>
-<rect x="190" y="266.0" width="17.5" height="14" rx="2" fill="#13867a"/>
-<text x="213.5" y="277.0" class="value">1.30%</text>
+<rect x="190" y="266.0" width="17.2" height="14" rx="2" fill="#13867a"/>
+<text x="213.2" y="277.0" class="value">1.28%</text>
 <line x1="459.5" x2="459.5" y1="16" y2="286" stroke="#a1352a" stroke-width="1.5" stroke-dasharray="4 3"/>
 <text x="459.5" y="12" class="axis" text-anchor="middle">20% limit</text>
 <line x1="661.7" x2="661.7" y1="16" y2="286" stroke="#a1352a" stroke-width="1.5" stroke-dasharray="4 3"/>
