@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "companies": 1110,
   "scored": 808,
   "picks": {
@@ -57,63 +57,61 @@
       "SBMO",
       "NEX",
       "INCH",
-      "RUI",
       "ALO",
+      "RUI",
       "GRF",
-      "SOP",
-      "BWY",
-      "FR"
+      "BWY"
     ]
   },
   "coverage": {
     "S&P 500": {
       "companies": 500,
       "scored": 463,
-      "weight_scored": 0.9339706003216001,
+      "weight_scored": 0.9341707442036373,
       "picks": 28
     },
     "FTSE 100": {
       "companies": 101,
       "scored": 87,
-      "weight_scored": 0.9624592323004847,
+      "weight_scored": 0.9624781434081966,
       "picks": 6
     },
     "STOXX Europe 600": {
       "companies": 600,
       "scored": 342,
-      "weight_scored": 0.6309063909119178,
-      "picks": 21
+      "weight_scored": 0.6302718017738416,
+      "picks": 19
     }
   },
   "regions": {
     "US": {
       "scored": 463,
       "cheap": 56,
-      "sound": 44,
+      "sound": 43,
       "picks": 28,
       "growth_failed": 7,
-      "growth_unchecked": 9,
+      "growth_unchecked": 8,
       "growth_checked": 21,
-      "median_implied_growth": -0.06481323255499966,
+      "median_implied_growth": -0.06454205816447421,
       "median_revenue_cagr": 0.05685834354915076,
       "largest_gaps": [
         {
           "name": "General Motors",
           "ticker": "GM",
-          "implied_growth": -0.16838523181901308,
+          "implied_growth": -0.1649692538200543,
           "revenue_cagr": 0.05685834354915076
-        },
-        {
-          "name": "Lululemon Athletica",
-          "ticker": "LULU",
-          "implied_growth": -0.10697484178119682,
-          "revenue_cagr": 0.11034694078962404
         },
         {
           "name": "Intuit",
           "ticker": "INTU",
-          "implied_growth": -0.07067341619630357,
+          "implied_growth": -0.07018504762321093,
           "revenue_cagr": 0.14286998540558393
+        },
+        {
+          "name": "Deckers Outdoor",
+          "ticker": "DECK",
+          "implied_growth": -0.06454205816447421,
+          "revenue_cagr": 0.1469097911350663
         }
       ]
     },
@@ -121,40 +119,40 @@
       "scored": 345,
       "cheap": 43,
       "sound": 34,
-      "picks": 22,
-      "growth_failed": 4,
-      "growth_unchecked": 8,
-      "growth_checked": 18,
-      "median_implied_growth": -0.07789742426327295,
-      "median_revenue_cagr": 0.036341350169204256,
+      "picks": 20,
+      "growth_failed": 5,
+      "growth_unchecked": 9,
+      "growth_checked": 16,
+      "median_implied_growth": -0.07797425814315766,
+      "median_revenue_cagr": 0.044647055201476826,
       "largest_gaps": [
         {
           "name": "ICG",
           "ticker": "ICG",
-          "implied_growth": -0.11356707500408736,
+          "implied_growth": -0.1132849714179075,
           "revenue_cagr": 0.17477031999860082
         },
         {
           "name": "SBM Offshore",
           "ticker": "SBMO",
-          "implied_growth": -0.1628601288725067,
+          "implied_growth": -0.16176189383264064,
           "revenue_cagr": 0.06310299019789789
         },
         {
           "name": "JD Sports Fashion",
           "ticker": "JD.",
-          "implied_growth": -0.1439801945106599,
+          "implied_growth": -0.14398013089605116,
           "revenue_cagr": 0.07738045446645492
         }
       ]
     }
   },
   "freshness": {
-    "holdings": "2026-12-22",
+    "holdings": "2026-12-23",
     "sec": "2026-12-22",
     "esef": "2026-12-17",
     "prices": "2026-11-30",
-    "fx": "2026-12-23",
+    "fx": "2026-12-24",
     "yields": {
       "USD": "2026-12-22",
       "EUR": "2026-11-01",
@@ -172,11 +170,11 @@
     "months": 143,
     "start": "2015-01",
     "end": "2026-11",
-    "picks_annual": 0.10292442507863742,
-    "scored_annual": 0.11532536513609792,
-    "value_annual": 0.10707956826176379,
+    "picks_annual": 0.10414882397863501,
+    "scored_annual": 0.11590484459765515,
+    "value_annual": 0.10806794852377011,
     "index_annual": 0.12695096707711917,
-    "ic": -0.004760301104820972,
-    "ic_t": -0.37621312698724657
+    "ic": -0.0037203760121661458,
+    "ic_t": -0.2848402849693089
   }
 }
