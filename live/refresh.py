@@ -1073,6 +1073,108 @@ def asset_allocation(out: pathlib.Path) -> dict[str, dict[str, str]]:
     }
 
 
+MR_FIGURES = ("finalists", "funnel", "luck", "picks")
+MR_NAMES = {"victory": "Victory RS", "franklin": "Franklin", "janus": "Janus Henderson", "baillie": "Baillie Gifford", "harris": "Harris", "trowe": "T. Rowe Price", "pimco": "PIMCO"}
+
+
+def quarter(text: str) -> str:
+    """'2026-06' is 'June 2026'."""
+    return f"{dt.date.fromisoformat(text + '-01'):%B %Y}"
+
+
+def ratings_words(cards: dict) -> str:
+    """'Franklin green; Victory RS and PIMCO amber; Harris red', by the client's own rules."""
+    groups = [(tone, [MR_NAMES[k] for k, c in cards.items() if c["rating"] == tone]) for tone in ("green", "amber", "red")]
+    return "; ".join(f"{and_list(names)} {tone}" for tone, names in groups if names)
+
+
+def manager_research(out: pathlib.Path) -> dict[str, dict[str, str]]:
+    """The blocks for the manager research page and its card, and the files to copy."""
+    s = json.loads((out / "summary.json").read_text())
+    finalists, cards, calls, past = (s.get(k) for k in ("finalists", "scorecards", "calls", "screen_in_the_past"))
+    if not finalists or not cards or not calls or not past:
+        raise ValueError("the run has no finalists, scorecards, calls or test on past dates")
+    report = out / "report.html"
+    figures = {name: out / "figures" / f"{name}.svg" for name in MR_FIGURES}
+    missing = [str(p) for p in (report, *figures.values()) if not p.exists()]
+    if missing:
+        raise ValueError(f"the run is missing {', '.join(missing)}")
+
+    priced = s["data_as_of"]["prices"]
+    as_of = f"Prices to {day(priced)}" if priced else f"Filed returns to {quarter(s['data_as_of']['filed_returns'])}"
+    version = (priced or s["written"]).replace("-", "")
+    first = next((f for f in finalists.values() if f["rating"].startswith("Buy")), None)
+    if first is None:
+        raise ValueError("no finalist is rated Buy, so the page's text needs a person")
+    judged = [c for c in calls if c["so_far"]]
+    right = sum(c["so_far"] == "right" for c in judged)
+    scored = f"{right} of {len(judged)}"
+
+    metrics = (
+        metric(f"{len(finalists)} of {s['names']}", "Fund names that passed the rules", f"{s['portfolios']} different portfolios behind them")
+        + "\n"
+        + metric(minus(f"{first['best_guess']:+.1f}"), "Best guess of the first choice's lead", f"Points a year after fees; its record shows {minus(format(first['lead'], '+.1f'))}")
+        + "\n"
+        + metric(minus(f"{past['picks']:+.1f}"), "The same rules on past dates", f"Points against the index a year later; all funds {minus(format(past['all'], '+.1f'))}")
+        + "\n"
+        + (metric(scored, "Calls right so far", "Each one followed from the month after") if judged else metric(str(len(calls)), "Calls on the log", "Followed from the month after"))
+        + "  "
+    )
+    p1 = (
+        f"The paper of {day(s['written'])} puts {first['name']} first, if four conditions are met before any money moves, and keeps an index fund as the "
+        f"alternative. Its lead of {first['lead']:.1f} points a year does not prove skill. Allowing for luck, the best guess of the lead to come is "
+        f"{minus(format(first['best_guess'], '.1f'))}."
+    )
+    latest = max(c["quarter"] for c in cards.values())
+    p2 = f"On the client's own rules, at the last quarter on file ({quarter(latest)} for most), the American funds that stand in for the managers are rated: {ratings_words(cards)}."
+    said = [
+        f"{MR_NAMES[c['fund']]} ({c['call'][0].lower() + c['call'][1:]}) is {abs(c['gap']):.1f} points {'ahead of' if c['gap'] > 0 else 'behind'} its yardstick, {c['so_far']} so far"
+        for c in judged
+    ]
+    p3 = ("Every call is followed. " + ". ".join(said) + ".") if said else "Every call is followed from the month after it was made."
+    if s.get("new_filings"):
+        n = s["new_filings"]
+        p3 += f" {words(n).capitalize()} new filing{'s name' if n != 1 else ' names'} one of the funds since the paper was written."
+    verdict = (
+        '\n            <span class="verdict-label neutral">No record proves skill</span>\n'
+        "            <h2>Where it stands</h2>\n"
+        f"            <p>{esc(p1)}</p><p>{esc(p2)}</p><p>{esc(p3)}</p>\n          "
+    )
+    src = {name: f"../assets/code/manager-research-{name}.svg?v={version}" for name in figures}
+    gallery = (
+        gallery_button(1, src["finalists"], "The finalists' lead over the index in every three-year period")
+        + gallery_button(2, src["funnel"], f"From {s['names']} names to {words(len(finalists))}")
+        + gallery_button(3, src["luck"], "The records found, and the records luck would give")
+        + gallery_button(4, src["picks"], "What the rules would have picked before, and how it did a year later")
+        + "  "
+    )
+    card = (
+        "\n              "
+        + card_metric(f"{len(finalists)} of {s['names']}", "Fund names that passed the rules")
+        + "\n              "
+        + card_metric(minus(f"{past['picks']:+.1f}"), f"Points against the index for past picks, all funds {minus(format(past['all'], '+.1f'))}")
+        + "\n              "
+        + (card_metric(scored, "Calls right so far") if judged else card_metric(str(len(calls)), "Calls being followed"))
+        + "\n            "
+    )
+    return {
+        "page": {
+            "mr-asof": f"<span>{as_of}</span>",
+            "mr-metrics": metrics,
+            "mr-verdict": verdict,
+            "mr-gallery": gallery,
+            "mr-lightbox": f'<img src="{src["finalists"]}" alt="" data-lightbox-image>',
+            "mr-report": f'<li><a href="reports/manager-research.html" target="_blank" rel="noopener">Report, {as_of[0].lower() + as_of[1:]}</a></li>',
+        },
+        "index": {"mr-card-pill": '<span class="verdict-pill neutral">No record proves skill</span>', "mr-card-metrics": card},
+        "copy": {
+            report: ROOT / "code" / "reports" / "manager-research.html",
+            **{p: ROOT / "assets" / "code" / f"manager-research-{name}.svg" for name, p in figures.items()},
+        },
+        "summary": s,
+    }
+
+
 PROJECTS = {
     "euro-curve-risk": euro_curve,
     "ucits-limit-monitor": ucits,
@@ -1082,6 +1184,7 @@ PROJECTS = {
     "portfolio-performance": performance,
     "lp-secondaries-pricing": lp_secondaries,
     "asset-allocation": asset_allocation,
+    "manager-research": manager_research,
 }
 
 

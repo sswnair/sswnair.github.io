@@ -1,0 +1,149 @@
+{
+  "written": "2026-12-23",
+  "data_as_of": {
+    "filings": "2026q3",
+    "filed_returns": "2026-07",
+    "prices": "2026-12-24",
+    "holdings": "2026-07-31"
+  },
+  "mandate_gbp_million": 653.8,
+  "names": 374,
+  "portfolios": 200,
+  "funnel": {
+    "record": 87,
+    "style": 39,
+    "results": 7,
+    "active": 5,
+    "unchanged": 3
+  },
+  "finalists": {
+    "janus": {
+      "name": "Janus Henderson Global Research Fund",
+      "lead": 1.1105,
+      "active_risk": 3.18,
+      "best_guess": -0.1285,
+      "chance_above_target": 0.0085,
+      "fee": 0.5041,
+      "operations": "Conditional Pass",
+      "rating": "Qualified"
+    },
+    "franklin": {
+      "name": "Franklin Global Equity Fund",
+      "lead": 2.655,
+      "active_risk": 3.3742,
+      "best_guess": 1.2881,
+      "chance_above_target": 0.2267,
+      "fee": 0.2,
+      "operations": "Conditional Pass",
+      "rating": "In Review"
+    },
+    "victory": {
+      "name": "Victory RS Global Fund",
+      "lead": 1.2553,
+      "active_risk": 2.2712,
+      "best_guess": 0.7155,
+      "chance_above_target": 0.0376,
+      "fee": 0.4086,
+      "operations": "Pass (A2)",
+      "rating": "Buy"
+    }
+  },
+  "screen_in_the_past": {
+    "picks": -1.8545,
+    "all": -1.7406
+  },
+  "scorecards": {
+    "baillie": {
+      "quarter": "2026-09",
+      "rating": "red",
+      "three_years": -7.0056,
+      "five_years": -13.0774,
+      "quarters_not_green": 13
+    },
+    "harris": {
+      "quarter": "2026-09",
+      "rating": "red",
+      "three_years": -10.0551,
+      "five_years": -5.9339,
+      "quarters_not_green": 9
+    },
+    "victory": {
+      "quarter": "2026-09",
+      "rating": "amber",
+      "three_years": -0.6906,
+      "five_years": 0.5771,
+      "quarters_not_green": 5
+    },
+    "franklin": {
+      "quarter": "2026-09",
+      "rating": "green",
+      "three_years": 3.2899,
+      "five_years": 3.216,
+      "quarters_not_green": 0
+    },
+    "janus": {
+      "quarter": "2026-09",
+      "rating": "amber",
+      "three_years": 1.0755,
+      "five_years": 0.6305,
+      "quarters_not_green": 2
+    },
+    "trowe": {
+      "quarter": "2026-09",
+      "rating": "red",
+      "three_years": -0.0896,
+      "five_years": -1.5305,
+      "quarters_not_green": 12
+    },
+    "pimco": {
+      "quarter": "2026-09",
+      "rating": "amber",
+      "three_years": 0.8268,
+      "five_years": 1.0433,
+      "quarters_not_green": 14
+    }
+  },
+  "calls": [
+    {
+      "date": "2026-12-23",
+      "fund": "victory",
+      "call": "First choice, with four conditions",
+      "months": 0,
+      "gap": null,
+      "so_far": ""
+    },
+    {
+      "date": "2026-12-23",
+      "fund": "franklin",
+      "call": "In review, look again in 2028",
+      "months": 0,
+      "gap": null,
+      "so_far": ""
+    },
+    {
+      "date": "2026-12-23",
+      "fund": "janus",
+      "call": "Qualified, not chosen",
+      "months": 0,
+      "gap": null,
+      "so_far": ""
+    },
+    {
+      "date": "2026-03-31",
+      "fund": "trowe",
+      "call": "End the mandate",
+      "months": 8,
+      "gap": 4.4475,
+      "so_far": "wrong"
+    },
+    {
+      "date": "2026-03-31",
+      "fund": "pimco",
+      "call": "Keep, on the watch list",
+      "months": 8,
+      "gap": 1.5183,
+      "so_far": "right"
+    }
+  ],
+  "new_filings": 0
+}

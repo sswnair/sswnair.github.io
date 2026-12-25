@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a Python project that runs a real pension fund's search for a global equity manager from public documents, from 374 fund names to a Committee paper, and follows every call it makes.">
+  <meta name="theme-color" content="#0b1f33">
+  <meta property="og:title" content="Manager Research for a Pension Fund | Sanjay Nair, CFA">
+  <meta property="og:description" content="I built a Python project that runs a real pension fund's search for a global equity manager from public documents, from 374 fund names to a Committee paper, and follows every call it makes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sswnair.github.io/code/manager-research.html">
+  <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manager Research for a Pension Fund | Sanjay Nair, CFA">
+  <meta name="twitter:description" content="I built a Python project that runs a real pension fund's search for a global equity manager from public documents, from 374 fund names to a Committee paper, and follows every call it makes.">
+  <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
+  <title>Manager Research for a Pension Fund | Sanjay Nair, CFA</title>
+  <link rel="canonical" href="https://sswnair.github.io/code/manager-research.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
+  <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Manager Research for a Pension Fund", "description": "I built a Python project that runs a real pension fund's search for a global equity manager from public documents, from 374 fund names to a Committee paper, and follows every call it makes.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/manager-research", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/manager-research.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Sanjay Nair home">
+        <span class="brand-mark">SN</span>
+        <span>Sanjay Nair, CFA</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-button>Menu</button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Case studies</a>
+        <a href="../index.html#code">Code</a>
+        <a href="../index.html#approach">How I work</a>
+        <a class="nav-contact" href="mailto:sswnair@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../index.html#code">← Back to the code projects</a>
+        <div class="case-title-grid">
+          <div>
+            <p class="case-eyebrow">Python project · Manager research</p>
+            <h1>Manager Research for a Pension Fund</h1>
+            <p class="case-summary">NILGOSC, the £11bn pension fund for local government staff in Northern Ireland, agreed in March 2026 to look for a global equity manager with a flexible style. The project runs that search from public documents, the way a manager research team would: the screen, due diligence on three finalists, ratings, a Committee paper, a trade list and the monitoring after it.</p>
+            <p class="case-context"><span>200 tests</span><!-- live:mr-asof --><span>Prices to December 24, 2026</span><!-- /live:mr-asof --></p>
+          </div>
+          <aside class="decision-card" aria-label="The question">
+            <span>The question</span>
+            <p>Which manager should the fund hire, and are its two bond managers on the watch list worth keeping?</p>
+          </aside>
+        </div>
+        <div class="case-metrics"><!-- live:mr-metrics -->
+    <div class="case-metric">
+      <strong>3 of 374</strong>
+      <span>Fund names that passed the rules</span>
+      <em>200 different portfolios behind them</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>+0.7</strong>
+      <span>Best guess of the first choice&#x27;s lead</span>
+      <em>Points a year after fees; its record shows +1.3</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>−1.9</strong>
+      <span>The same rules on past dates</span>
+      <em>Points against the index a year later; all funds −1.7</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>1 of 2</strong>
+      <span>Calls right so far</span>
+      <em>Each one followed from the month after</em>
+    </div>
+  <!-- /live:mr-metrics --></div>
+      </div>
+    </section>
+
+    <div class="case-body">
+      <div class="container case-layout">
+        <article class="case-main">
+          <section class="verdict-box"><!-- live:mr-verdict -->
+            <span class="verdict-label neutral">No record proves skill</span>
+            <h2>Where it stands</h2>
+            <p>The paper of December 23, 2026 puts Victory RS Global Fund first, if four conditions are met before any money moves, and keeps an index fund as the alternative. Its lead of 1.3 points a year does not prove skill. Allowing for luck, the best guess of the lead to come is 0.7.</p><p>On the client&#x27;s own rules, at the last quarter on file (September 2026 for most), the American funds that stand in for the managers are rated: Franklin green; Victory RS, Janus Henderson and PIMCO amber; Baillie Gifford, Harris and T. Rowe Price red.</p><p>Every call is followed. T. Rowe Price (end the mandate) is 4.4 points ahead of its yardstick, wrong so far. PIMCO (keep, on the watch list) is 1.5 points ahead of its yardstick, right so far.</p>
+          <!-- /live:mr-verdict --></section>
+
+          <section>
+            <p class="section-kicker">Read</p>
+            <h2>Start with the Committee paper</h2>
+            <p>It fits on four pages: the recommendation, three finalists side by side, the case against the recommendation, four conditions and the decisions to take. NILGOSC did not ask for this work and has not seen it.</p>
+            <a class="report-link" href="reports/manager-research.html#paper" target="_blank" rel="noopener">Open the Committee paper</a>
+          </section>
+
+          <section>
+            <p class="section-kicker">Work completed</p>
+            <h2>How it works</h2>
+            <div class="two-col-lists"><div><h3>The search</h3><ul class="clean-list"><li>Monthly returns of every global equity fund registered in the United States, from SEC filings, closed funds included</li><li>Repairs: 26 firms filed months in reverse order, and the fix is checked against 2,799 calendar years in the funds&#x27; prospectuses</li><li>Written rules for record, style, results and active risk, and what happens when each one moves</li><li>Tests of whether the best records are more than luck, and of whether the rules would have worked before</li></ul></div><div><h3>The decision</h3><ul class="clean-list"><li>23 due diligence questions for each finalist, answered from public papers, each with its source</li><li>Where each lead came from, by sector, region and company, from filed holdings</li><li>An operational review: custodian, auditor, pricing errors and regulators&#x27; orders</li><li>Ratings on the client&#x27;s own scale, a trade list with taxes by country, and a review of the two bond managers</li><li>The client&#x27;s scorecard every quarter, and a log that follows every call</li></ul></div></div>
+          </section>
+
+          <section>
+            <p class="section-kicker">Output</p>
+            <h2>The report</h2>
+            <p>One page holds ten documents, and each prints on its own. The paper and the reports on managers keep their date. The quarterly report is updated every weekday evening with the latest prices and any new SEC filing that names one of the funds.</p>
+            <div class="gallery"><!-- live:mr-gallery -->
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/manager-research-finalists.svg?v=20261224" data-lightbox-alt="The finalists&#x27; lead over the index in every three-year period">
+      <img src="../assets/code/manager-research-finalists.svg?v=20261224" alt="The finalists&#x27; lead over the index in every three-year period" loading="lazy">
+      <span>01 &nbsp; The finalists&#x27; lead over the index in every three-year period. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/manager-research-funnel.svg?v=20261224" data-lightbox-alt="From 374 names to three">
+      <img src="../assets/code/manager-research-funnel.svg?v=20261224" alt="From 374 names to three" loading="lazy">
+      <span>02 &nbsp; From 374 names to three. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/manager-research-luck.svg?v=20261224" data-lightbox-alt="The records found, and the records luck would give">
+      <img src="../assets/code/manager-research-luck.svg?v=20261224" alt="The records found, and the records luck would give" loading="lazy">
+      <span>03 &nbsp; The records found, and the records luck would give. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/manager-research-picks.svg?v=20261224" data-lightbox-alt="What the rules would have picked before, and how it did a year later">
+      <img src="../assets/code/manager-research-picks.svg?v=20261224" alt="What the rules would have picked before, and how it did a year later" loading="lazy">
+      <span>04 &nbsp; What the rules would have picked before, and how it did a year later. View full size</span>
+    </button>
+  <!-- /live:mr-gallery --></div>
+            <a class="report-link" href="reports/manager-research.html" target="_blank" rel="noopener">Open the latest report</a>
+          </section>
+
+          <section>
+            <p class="section-kicker">Code</p>
+            <h2>How the code is organized</h2>
+            <dl class="module-list"><div><dt>clean.py</dt><dd>Months filed in reverse, decimals and blanks in the funds&#x27; SEC filings, found and repaired</dd></div><div><dt>universe.py</dt><dd>From fund names to different portfolios</dd></div><div><dt>screen.py</dt><dd>The rules, who fell out where, and what happens when a rule moves</dd></div><div><dt>skill.py</dt><dd>Records against luck, and the best guess of each lead to come</dd></div><div><dt>backtest.py</dt><dd>The same rules on past dates, closed funds included</dd></div><div><dt>holdings.py</dt><dd>Active share, overlap, concentration, share splits and turnover from filed holdings</dd></div><div><dt>attribution.py</dt><dd>Sectors, regions, companies, cash and fees, linked over time</dd></div><div><dt>style.py</dt><dd>Growth or value tilt over time and style drift</dd></div><div><dt>bonds.py</dt><dd>Duration and spread risk from filings, and whether it paid</dd></div><div><dt>operations.py</dt><dd>The operational review from Form N-CEN</dd></div><div><dt>evidence.py</dt><dd>Every fact read by hand, tied to its source</dd></div><div><dt>rating.py</dt><dd>The client&#x27;s own rating scale</dd></div><div><dt>fit.py</dt><dd>The new manager beside the two who stay</dd></div><div><dt>trades.py</dt><dd>The trade list, with transaction taxes by country</dd></div><div><dt>monitor.py</dt><dd>The client&#x27;s green, amber and red rules, every quarter</dd></div><div><dt>track.py</dt><dd>The log that follows every call</dd></div></dl>
+          </section>
+
+          <section>
+            <p class="section-kicker">Limits</p>
+            <h2>What it leaves out</h2>
+            <ul class="clean-list"><li>Managers without a fund registered in the United States, because their monthly returns are not public.</li><li>The account the client would really hold. An American public fund stands in for each strategy.</li><li>Meetings. No manager, client or adviser was spoken to. What public papers do not answer becomes a question for the meeting.</li><li>A view free of hindsight. The rules were written down after the returns had been seen, and the report says so.</li><li>Advice. The ratings and calls are my opinions. BNY, my employer from January 2027, is the custodian of two of the funds, and nothing here comes from my work. CFA Institute does not endorse the project.</li></ul>
+          </section>
+
+          <section class="case-actions">
+            <a class="button" href="https://github.com/sswnair/manager-research" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+            <a class="button secondary" href="mailto:sswnair@gmail.com?subject=Manager%20Research%20discussion">Email about this project</a>
+          </section>
+        </article>
+
+        <aside class="case-sidebar" aria-label="Project resources">
+          <div class="sidebar-inner">
+            <div class="side-card"><h3>Code</h3><ul class="source-list">
+    <li><a href="https://github.com/sswnair/manager-research" target="_blank" rel="noopener noreferrer">github.com/sswnair/manager-research</a></li>
+    <!-- live:mr-report --><li><a href="reports/manager-research.html" target="_blank" rel="noopener">Report, prices to December 24, 2026</a></li><!-- /live:mr-report -->
+    <li><a href="https://github.com/sswnair/manager-research/blob/main/docs/formulas.md" target="_blank" rel="noopener noreferrer">Every formula, with examples</a></li>
+  </ul></div>
+            <div class="side-card"><h3>Run it</h3><pre class="run-block">managers run --sample
+managers download
+managers run
+managers query</pre></div>
+            <div class="side-card"><h3>Data</h3><ul class="source-list">
+    <li><a href="https://nilgosc.org.uk/wp-content/uploads/2026/06/Committee-Minutes-March-2026.pdf" target="_blank" rel="noopener noreferrer">NILGOSC, minutes of March 24, 2026</a></li>
+    <li><a href="https://nilgosc.org.uk/wp-content/uploads/2024/04/Investment-Monitoring-Guidelines-Accessible-March-2024.pdf" target="_blank" rel="noopener noreferrer">NILGOSC, rules for rating managers</a></li>
+    <li><a href="https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets" target="_blank" rel="noopener noreferrer">Fund returns and holdings, SEC Form N-PORT</a></li>
+    <li><a href="https://www.sec.gov/data-research/sec-markets-data/form-n-cen-data-sets" target="_blank" rel="noopener noreferrer">Fund operations, SEC Form N-CEN</a></li>
+    <li><a href="https://finance.yahoo.com/quote/ACWI/" target="_blank" rel="noopener noreferrer">Daily prices, Yahoo Finance</a></li>
+    <li><a href="https://github.com/sswnair/manager-research#sources" target="_blank" rel="noopener noreferrer">All 91 documents</a></li>
+  </ul></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size report" hidden data-lightbox>
+      <div class="lightbox-content">
+        <div class="lightbox-controls">
+          <button class="lightbox-zoom" type="button" aria-pressed="false" data-lightbox-zoom>View actual size</button>
+          <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
+        </div>
+        <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
+          <!-- live:mr-lightbox --><img src="../assets/code/manager-research-finalists.svg?v=20261224" alt="" data-lightbox-image><!-- /live:mr-lightbox -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>© <span data-year></span> Sanjay Nair. Finance portfolio.</span>
+      <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
+    </div>
+  </footer>
+</body>
+</html>

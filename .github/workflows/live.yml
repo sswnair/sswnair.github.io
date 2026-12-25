@@ -8,8 +8,9 @@ name: Live data
 # stock prices, the value screener with three funds' latest holdings and
 # the companies' latest filings, the performance review with that day's
 # index fund prices and any report WSIB has posted since the last run, the
-# LP secondaries project with the S&P 500's latest close on FRED, and the
-# asset allocation project with the latest prices of 20 index funds.
+# LP secondaries project with the S&P 500's latest close on FRED, the
+# asset allocation project with the latest prices of 20 index funds, and the
+# manager research project with seven funds' latest prices and SEC filings.
 # "Run workflow" on the Actions tab runs it by hand.
 #
 # A project whose data source is down keeps its last good run on the site,
@@ -21,9 +22,10 @@ name: Live data
 # The private credit, value screener, LP secondaries and asset allocation
 # steps read FRED's API with the repository secret FRED_API_KEY (Settings >
 # Secrets and variables > Actions), since FRED's plain download stopped
-# answering GitHub's servers in December 2026. The value screener also needs the secret SEC_USER_AGENT,
-# a name and email address: the SEC asks every program that downloads from
-# EDGAR to identify itself. It keeps its downloads (the month-end holdings
+# answering GitHub's servers in December 2026. The value screener and the
+# manager research project need the secret SEC_USER_AGENT, a name and email
+# address: the SEC asks every program that downloads from EDGAR to identify
+# itself. The screener keeps its downloads (the month-end holdings
 # since 2014 and the newer ESEF reports) in the Actions cache, so only the
 # first run fetches the history. The performance review keeps WSIB's and
 # Oregon's reports in the Actions cache the same way; reports that WSIB has
@@ -31,7 +33,8 @@ name: Live data
 # secondaries project keeps WSIB's private equity reports there too, and its
 # repository holds every report since March 2023 as one table. The asset
 # allocation project keeps its last downloads there, so a source that is down
-# for a day leaves the day before.
+# for a day leaves the day before, and the manager research project its list
+# of filings already read.
 #
 # Package versions come from live/constraints.txt, so a new release of
 # pandas or numpy can't break a run on its own.
@@ -279,6 +282,49 @@ jobs:
           path: ~/asset-allocation-cache
           key: asset-allocation-${{ github.run_id }}-${{ github.run_attempt }}
 
+      - name: Restore the manager research downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/manager-research-cache
+          key: manager-research-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: manager-research-
+
+      - name: Manager research
+        id: managers
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "::warning::No SEC_USER_AGENT secret, so this step can't look for new filings."
+          fi
+          git clone --depth 1 https://github.com/sswnair/manager-research.git "$RUNNER_TEMP/manager-research"
+          cd "$RUNNER_TEMP/manager-research"
+          pip install --quiet -e .
+          mkdir -p ~/manager-research-cache
+          ln -s ~/manager-research-cache data/cache
+          # Prices, new filings and the SEC's quarterly sets are fetched one by
+          # one. A source that is down keeps its last copy in the cache.
+          for try in 1 2; do
+            managers download && break
+            if [ "$try" = 2 ]; then
+              echo "::warning::The downloads failed, so the run uses what the cache holds."
+              break
+            fi
+            echo "Trying again in a minute."
+            sleep 60
+          done
+          managers run --out "$RUNNER_TEMP/live/manager-research"
+          python scripts/make_figures.py --out "$RUNNER_TEMP/live/manager-research/figures"
+
+      - name: Save the manager research downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/manager-research-cache
+          key: manager-research-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Update the site
         run: python live/refresh.py "$RUNNER_TEMP/live"
 
@@ -310,3 +356,4 @@ jobs:
           portfolio-performance=${{ steps.performance.outcome }}
           lp-secondaries-pricing=${{ steps.secondaries.outcome }}
           asset-allocation=${{ steps.allocation.outcome }}
+          manager-research=${{ steps.managers.outcome }}
