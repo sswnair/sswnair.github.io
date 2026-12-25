@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "companies": 1110,
   "scored": 808,
   "picks": {
@@ -12,7 +12,6 @@
       "CMCSA",
       "ELV",
       "ADBE",
-      "GM",
       "INTU",
       "HPE",
       "ACGL",
@@ -23,8 +22,10 @@
       "RF",
       "EXE",
       "BBY",
+      "SNA",
       "LDOS",
       "KEY",
+      "TXT",
       "EG",
       "DECK",
       "CPT",
@@ -37,7 +38,6 @@
       "NWG",
       "HLN",
       "IAG",
-      "SBRY",
       "ICG",
       "JD."
     ],
@@ -48,17 +48,14 @@
       "IAG",
       "GLE",
       "AD",
-      "SBRY",
       "ERIC B",
       "ICG",
       "ACA",
-      "SECU B",
       "ELIS",
       "SBMO",
       "NEX",
       "INCH",
       "ALO",
-      "RUI",
       "GRF",
       "BWY"
     ]
@@ -67,50 +64,50 @@
     "S&P 500": {
       "companies": 500,
       "scored": 463,
-      "weight_scored": 0.9341707442036373,
-      "picks": 28
+      "weight_scored": 0.9341339347738445,
+      "picks": 29
     },
     "FTSE 100": {
       "companies": 101,
       "scored": 87,
-      "weight_scored": 0.9624781434081966,
-      "picks": 6
+      "weight_scored": 0.9623215273656361,
+      "picks": 5
     },
     "STOXX Europe 600": {
       "companies": 600,
       "scored": 342,
-      "weight_scored": 0.6302718017738416,
-      "picks": 19
+      "weight_scored": 0.6306969206452785,
+      "picks": 16
     }
   },
   "regions": {
     "US": {
       "scored": 463,
-      "cheap": 56,
-      "sound": 43,
-      "picks": 28,
-      "growth_failed": 7,
-      "growth_unchecked": 8,
-      "growth_checked": 21,
-      "median_implied_growth": -0.06454205816447421,
-      "median_revenue_cagr": 0.05685834354915076,
+      "cheap": 54,
+      "sound": 41,
+      "picks": 29,
+      "growth_failed": 6,
+      "growth_unchecked": 6,
+      "growth_checked": 22,
+      "median_implied_growth": -0.04744093326927094,
+      "median_revenue_cagr": 0.05235115187435879,
       "largest_gaps": [
-        {
-          "name": "General Motors",
-          "ticker": "GM",
-          "implied_growth": -0.1649692538200543,
-          "revenue_cagr": 0.05685834354915076
-        },
         {
           "name": "Intuit",
           "ticker": "INTU",
-          "implied_growth": -0.07018504762321093,
+          "implied_growth": -0.06752231208990857,
           "revenue_cagr": 0.14286998540558393
+        },
+        {
+          "name": "Lululemon Athletica",
+          "ticker": "LULU",
+          "implied_growth": -0.09928464133774145,
+          "revenue_cagr": 0.11034694078962404
         },
         {
           "name": "Deckers Outdoor",
           "ticker": "DECK",
-          "implied_growth": -0.06454205816447421,
+          "implied_growth": -0.06247576215134722,
           "revenue_cagr": 0.1469097911350663
         }
       ]
@@ -119,40 +116,40 @@
       "scored": 345,
       "cheap": 43,
       "sound": 34,
-      "picks": 20,
-      "growth_failed": 5,
-      "growth_unchecked": 9,
-      "growth_checked": 16,
-      "median_implied_growth": -0.07797425814315766,
-      "median_revenue_cagr": 0.044647055201476826,
+      "picks": 17,
+      "growth_failed": 4,
+      "growth_unchecked": 13,
+      "growth_checked": 13,
+      "median_implied_growth": -0.0737544212269003,
+      "median_revenue_cagr": 0.05113590711111815,
       "largest_gaps": [
         {
           "name": "ICG",
           "ticker": "ICG",
-          "implied_growth": -0.1132849714179075,
+          "implied_growth": -0.11286287546206472,
           "revenue_cagr": 0.17477031999860082
         },
         {
           "name": "SBM Offshore",
           "ticker": "SBMO",
-          "implied_growth": -0.16176189383264064,
+          "implied_growth": -0.1617713367953488,
           "revenue_cagr": 0.06310299019789789
         },
         {
           "name": "JD Sports Fashion",
           "ticker": "JD.",
-          "implied_growth": -0.14398013089605116,
+          "implied_growth": -0.14167735617874885,
           "revenue_cagr": 0.07738045446645492
         }
       ]
     }
   },
   "freshness": {
-    "holdings": "2026-12-23",
+    "holdings": "2026-12-24",
     "sec": "2026-12-22",
     "esef": "2026-12-17",
     "prices": "2026-11-30",
-    "fx": "2026-12-24",
+    "fx": "2026-12-25",
     "yields": {
       "USD": "2026-12-22",
       "EUR": "2026-11-01",
@@ -170,11 +167,11 @@
     "months": 143,
     "start": "2015-01",
     "end": "2026-11",
-    "picks_annual": 0.10414882397863501,
-    "scored_annual": 0.11590484459765515,
-    "value_annual": 0.10806794852377011,
+    "picks_annual": 0.10256415556547926,
+    "scored_annual": 0.11473831075238317,
+    "value_annual": 0.10639151489411858,
     "index_annual": 0.12695096707711917,
-    "ic": -0.0037203760121661458,
-    "ic_t": -0.2848402849693089
+    "ic": -0.0040837043501235374,
+    "ic_t": -0.30965067676349983
   }
 }
