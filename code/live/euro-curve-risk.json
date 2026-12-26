@@ -2,11 +2,11 @@
   "fund": "iShares Germany Govt Bond UCITS ETF",
   "curve": "ECB AAA euro area government bond curve",
   "valuation_date": "2026-12-23",
-  "holdings_date": "2026-12-23",
+  "holdings_date": "2026-12-24",
   "bonds": 66,
   "nominal": 287838500.0,
   "market_value": 261991722.21618202,
-  "other_value": 279207.42,
+  "other_value": 277202.84,
   "yield": 0.0322142983915729,
   "dv01": 184296.2394596389,
   "duration": 7.034429862923957,
@@ -103,18 +103,18 @@
     },
     {
       "name": "Prices and curve are for the same day",
-      "status": "ok",
-      "detail": "Both are for Dec 23, 2026."
+      "status": "warning",
+      "detail": "The holdings are for Dec 24, 2026 but the latest curve is for Dec 23, 2026, so the spreads include any move in rates between the two. Download again once the ECB has published the curve."
     },
     {
       "name": "Accrued interest matches the holdings file",
-      "status": "ok",
-      "detail": "Within 0.0096 per 100 for all 66 bonds, 10 of them with a long first coupon still to come. The largest gap is on DBR 5.63 01/28."
+      "status": "warning",
+      "detail": "DBR 6.25 01/30 is 0.0206 per 100 out. Check its coupon dates."
     },
     {
       "name": "Durations match the holdings file",
       "status": "ok",
-      "detail": "On average 0.006 years apart and never more than 0.019, on DBR 2.9 08/56, with both measured against zero rates compounded twice a year."
+      "detail": "On average 0.007 years apart and never more than 0.019, on DBR 2.9 08/56, with both measured against zero rates compounded twice a year."
     },
     {
       "name": "Every bond within 10bp of the curve",
@@ -133,15 +133,15 @@
     }
   ],
   "market": {
-    "quoted_market_value": 261992904.77,
+    "quoted_market_value": 262008291.77,
     "curve_market_value": 261799215.26959008,
     "price_gap_rms": 0.21610122675938412,
     "spread_min_bp": -7.580089994720684,
     "spread_min_bond": "DBR 0 11/28",
     "spread_max_bp": 3.9013803138638146,
     "spread_max_bond": "DBR 5.63 01/28",
-    "accrued_gap_max": 0.009572301808725925,
-    "duration_gap_mean": 0.0056841686784388215,
+    "accrued_gap_max": 0.02064325784193155,
+    "duration_gap_mean": 0.007301565048039451,
     "duration_gap_max": 0.01894959970961807,
     "long_first_coupons": 10,
     "twin_pairs": 8,
