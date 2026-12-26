@@ -100,7 +100,7 @@ window.portfolioProjects = [
       ]
     ],
     "findingTitle": "What the accounts show",
-    "contribution": "This began as a team assignment during my MSc. The model on this page is a full rebuild from December 2026, using the two companies' own reports.",
+    "contribution": "This began as a team assignment during my MSc. The model on this page was rebuilt from scratch later, using the two companies' own reports.",
     "contributionKicker": "Project context",
     "contributionTitle": "Where it started",
     "architectureTitle": "Analysis",
@@ -112,7 +112,7 @@ window.portfolioProjects = [
     "outputsIntro": "The five-step sheet shows how much of the gap comes from margin. The cash sheet shows what JD adds back to reach its headline profit.",
     "limitsKicker": "Comparison limits",
     "basis": "Public data",
-    "asOf": "Accounts to August 1, 2026; prices at December 24, 2026"
+    "asOf": "Accounts to August 1, 2026; prices from December 2026"
   },
   {
     "id": "three-statement",
@@ -431,7 +431,7 @@ window.portfolioProjects = [
       ]
     ],
     "findingTitle": "What the spin-off changes",
-    "contribution": "This began as a team assignment during my MSc. The model on this page is a full rebuild from December 2026, using Siemens' own reports.",
+    "contribution": "This began as a team assignment during my MSc. The model on this page was rebuilt from scratch later, using Siemens' own reports.",
     "contributionKicker": "Project context",
     "contributionTitle": "Where it started",
     "architectureTitle": "Analysis",
@@ -443,7 +443,7 @@ window.portfolioProjects = [
     "outputsIntro": "The capital plan shows net debt after dividends, buybacks and acquisitions, and what an extra buyback does to earnings per share.",
     "limitsKicker": "Capital allocation limits",
     "basis": "Public data",
-    "asOf": "Fiscal 2026 results; prices at December 23, 2026"
+    "asOf": "Fiscal 2026 results; prices from December 2026"
   },
   {
     "id": "dcf-valuation",
@@ -469,7 +469,7 @@ window.portfolioProjects = [
       [
         "Share price",
         "$345.67",
-        "December 24, 2026"
+        "December 2026"
       ],
       [
         "Growth the price needs",
@@ -547,7 +547,7 @@ window.portfolioProjects = [
     "outputsIntro": "The three cases run side by side. The last table shows what common shortcuts would do to the answer.",
     "limitsKicker": "Valuation limits",
     "basis": "Public data",
-    "asOf": "FY2026 10-K; share price at December 24, 2026"
+    "asOf": "FY2026 10-K; share price from December 2026"
   },
   {
     "id": "comparable-companies",
@@ -573,7 +573,7 @@ window.portfolioProjects = [
       [
         "Share price",
         "$466.63",
-        "December 24, 2026"
+        "December 2026"
       ],
       [
         "Microsoft price / earnings",
@@ -671,7 +671,7 @@ window.portfolioProjects = [
     "outputsIntro": "Any peer can be switched off in the yellow column. The regression leaves Microsoft out, then reads its multiple off the line.",
     "limitsKicker": "Peer-set limits",
     "basis": "Public data",
-    "asOf": "Prices at December 24, 2026; last twelve months from SEC filings"
+    "asOf": "Prices from December 2026; last twelve months from SEC filings"
   },
   {
     "id": "precedent-transactions",
@@ -787,7 +787,7 @@ window.portfolioProjects = [
     "outputsIntro": "The last sheet rebuilds the bank's published price ranges, which confirms the share count, net cash and revenue behind them.",
     "limitsKicker": "Deal-set limits",
     "basis": "Public data",
-    "asOf": "Offer of October 19, 2026; share price at December 24, 2026"
+    "asOf": "Offer of October 19, 2026; deals since 2011"
   },
   {
     "id": "option-pricing",
@@ -840,10 +840,10 @@ window.portfolioProjects = [
       "Put prices built without looking at the put quotes"
     ],
     "risks": [
-      "Quotes are from the close of a shortened session. They are fine for a study and too stale to trade on.",
+      "Quotes are end of day. They are fine for a study and too stale to trade on.",
       "The smile uses the European formula on out-of-the-money quotes, where early exercise is worth little.",
       "Commissions and tax are left out of the collar.",
-      "The figures belong to December 24, 2026. Volatility and rates move every day."
+      "All the quotes come from one day in December 2026. Volatility and rates move every day."
     ],
     "sources": [
       [
@@ -887,7 +887,7 @@ window.portfolioProjects = [
     "outputsIntro": "The volatility curve and the smile come from the solved quotes. The Greeks show what one contract gains or loses as price and volatility move.",
     "limitsKicker": "Pricing limits",
     "basis": "Public data",
-    "asOf": "132 option quotes at the December 24, 2026 close"
+    "asOf": "132 option quotes from December 2026"
   },
   {
     "id": "ma-merger",
@@ -1368,7 +1368,7 @@ window.portfolioProjects = [
       [
         "Share price",
         "$14.13",
-        "December 24, 2026"
+        "December 2026"
       ]
     ],
     "architecture": [
@@ -1444,7 +1444,7 @@ window.portfolioProjects = [
     "outputsIntro": "The payout sheet runs eight sale prices, from $250m to $20bn, through the order in which each round is paid.",
     "limitsKicker": "Cap-table limits",
     "basis": "Public data",
-    "asOf": "Seed round in 2013 to the December 24, 2026 close"
+    "asOf": "From the 2013 seed round to December 2026"
   },
   {
     "id": "european-defence-ma",
@@ -1551,7 +1551,7 @@ window.portfolioProjects = [
       ]
     ],
     "findingTitle": "Were they worth the price?",
-    "contribution": "The first version was an academic exercise that tested invented takeovers of Rheinmetall and RENK. This one, from December 2026, values two deals that went through.",
+    "contribution": "The first version was an academic exercise that tested invented takeovers of Rheinmetall and RENK. This one values two deals that went through.",
     "contributionKicker": "Project context",
     "contributionTitle": "Where it started",
     "architectureTitle": "Deal analysis",
@@ -1563,7 +1563,7 @@ window.portfolioProjects = [
     "outputsIntro": "Each method gives a low, a middle and a high value, with the price at the foot of the table.",
     "limitsKicker": "Deal limits",
     "basis": "Public data",
-    "asOf": "Deals closed in February and November 2026; prices at December 23, 2026"
+    "asOf": "Deals closed in February and November 2026"
   },
   {
     "id": "credit-analysis",
@@ -2008,411 +2008,6 @@ window.portfolioProjects = [
     "limitsKicker": "Mandate limits",
     "basis": "Public data",
     "asOf": "Valuation at March 31, 2026"
-  },
-  {
-    "id": "multifamily-acquisition-the-louisa",
-    "group": "real-estate",
-    "title": "The Louisa Multifamily Acquisition and Hold Underwriting",
-    "eyebrow": "Multifamily acquisition",
-    "company": "The Louisa, Portland, Oregon",
-    "decision": "Does the operating recovery support the 2024 acquisition basis and modeled exit?",
-    "short": "Bought in 2024, and by Q1 2026 the operations had recovered. The model tests whether that is enough to get the equity back.",
-    "featured": true,
-    "verdict": "Operating recovery does not restore the modeled equity basis",
-    "verdictTone": "caution",
-    "conclusion": [
-      "Occupancy improved from 93.0% at acquisition to 95.4% in Q1 2026, and annualized Q1 NOI supports 1.42x DSCR.",
-      "The base exit produces a 0.82x equity multiple and negative 4.0% XIRR. The model is therefore a downside hold and recovery case, not a successful acquisition recommendation."
-    ],
-    "metrics": [
-      [
-        "Total basis",
-        "$86.28m",
-        "2024 acquisition basis"
-      ],
-      [
-        "Q1 2026 NOI DSCR",
-        "1.42x",
-        "Annualized quarter"
-      ],
-      [
-        "Equity multiple",
-        "0.82x",
-        "Modeled exit"
-      ],
-      [
-        "Levered XIRR",
-        "(4.0%)",
-        "Modeled exit"
-      ]
-    ],
-    "architecture": [
-      "Acquisition basis",
-      "Rent roll and occupancy",
-      "Historical operations",
-      "Operating forecast",
-      "Interest-only debt",
-      "Exit and levered cash flow"
-    ],
-    "tested": [
-      "NOI recovery",
-      "Debt service",
-      "Forward NOI and exit cap rate"
-    ],
-    "risks": [
-      "Q1 2026 revenue and expenses are annualized from one quarter.",
-      "Residential and retail income are split using the acquisition rent mix.",
-      "The case combines a 2024 basis with later operating data and therefore measures recovery rather than a new acquisition."
-    ],
-    "sources": [
-      [
-        "SEC final prospectus",
-        "https://www.sec.gov/Archives/edgar/data/2038433/000153949724002197/0001539497-24-002197-index.htm"
-      ],
-      [
-        "SEC March 2026 asset report",
-        "https://www.sec.gov/Archives/edgar/data/2038433/000188852426006674/0001888524-26-006674-index.htm"
-      ],
-      [
-        "SEC Q1 2026 asset and loan report",
-        "https://www.sec.gov/Archives/edgar/data/2038433/000188852426012409/0001888524-26-012409-index.htm"
-      ],
-      [
-        "Guardian project page",
-        "https://www.gres.com/projects/the-louisa/"
-      ]
-    ],
-    "images": [
-      [
-        "assets/models/multifamily-acquisition-summary.png",
-        "Investment summary and projected return"
-      ],
-      [
-        "assets/models/multifamily-acquisition-returns.png",
-        "Valuation and equity return build"
-      ],
-      [
-        "assets/models/multifamily-acquisition-sensitivity.png",
-        "Exit cap rate and NOI sensitivity"
-      ]
-    ],
-    "findingTitle": "Hold-case result",
-    "architectureTitle": "Underwriting build",
-    "testedTitle": "Return sensitivities",
-    "limitsTitle": "What could change the hold result",
-    "buildTitle": "How I rebuilt the hold case",
-    "outputsKicker": "Property views",
-    "outputsTitle": "Operating recovery and exit returns",
-    "outputsIntro": "The acquisition basis and recent operations feed debt service, exit proceeds and the equity recovery test.",
-    "limitsKicker": "Property limits",
-    "basis": "Public sources",
-    "asOf": "Prepared through Q1 2026"
-  },
-  {
-    "id": "multifamily-refinance-west-palm-gardens",
-    "group": "real-estate",
-    "title": "West Palm Gardens Debt Refinance and Lender Reporting",
-    "eyebrow": "Real estate debt",
-    "company": "Five-property West Palm Beach portfolio",
-    "decision": "Does the $50.0m loan remain within the model's leverage, coverage and debt-yield screens?",
-    "short": "Five properties seen the way a lender sees them: FY2025 NOI against current debt service, a 2024 appraisal, and three sizing screens to find which one bites first.",
-    "featured": true,
-    "verdict": "The loan stays within the modeled credit screens",
-    "verdictTone": "positive",
-    "conclusion": [
-      "FY2025 NOI supports 1.66x NOI DSCR, 1.62x NCF DSCR and 10.9% NOI debt yield.",
-      "The 65% LTV screen is binding and implies $54.73m of capacity, or $4.73m of headroom, using the 2024 appraisal. This is a planning screen, not a lender commitment."
-    ],
-    "metrics": [
-      [
-        "Loan balance",
-        "$50.0m",
-        "Interest-only loan"
-      ],
-      [
-        "NOI DSCR",
-        "1.66x",
-        "FY2025"
-      ],
-      [
-        "NOI debt yield",
-        "10.9%",
-        "FY2025"
-      ],
-      [
-        "Appraisal-based LTV",
-        "59.4%",
-        "2024 appraisal"
-      ]
-    ],
-    "architecture": [
-      "Collateral and unit mix",
-      "Historical operations",
-      "NOI and NCF underwriting",
-      "Debt schedule",
-      "Credit metrics",
-      "Refinance proceeds"
-    ],
-    "tested": [
-      "LTV",
-      "NOI and NCF DSCR",
-      "Debt yield and refinance headroom"
-    ],
-    "risks": [
-      "LTV and loan capacity rely on a 2024 appraisal.",
-      "The lender screens are planning thresholds rather than contractual terms.",
-      "Current refinancing pricing, fees and lender appetite require a live market process."
-    ],
-    "sources": [
-      [
-        "SEC final prospectus",
-        "https://www.sec.gov/Archives/edgar/data/2038433/000153949724002197/0001539497-24-002197-index.htm"
-      ],
-      [
-        "SEC FY2025 asset report",
-        "https://www.sec.gov/Archives/edgar/data/2038433/000188852426008598/0001888524-26-008598-index.htm"
-      ],
-      [
-        "SEC June 2026 loan-status report",
-        "https://www.sec.gov/Archives/edgar/data/2038433/000188852426012409/0001888524-26-012409-index.htm"
-      ]
-    ],
-    "images": [
-      [
-        "assets/models/multifamily-refinance-lender-package.png",
-        "Lender package and collateral summary"
-      ],
-      [
-        "assets/models/multifamily-refinance-credit-metrics.png",
-        "Coverage, leverage and debt yield"
-      ],
-      [
-        "assets/models/multifamily-refinance-debt-sizing.png",
-        "Debt sizing and modeled headroom"
-      ]
-    ],
-    "findingTitle": "Refinancing screen",
-    "architectureTitle": "Lender analysis",
-    "testedTitle": "Sizing checks",
-    "limitsTitle": "What the screen cannot answer",
-    "buildTitle": "How I sized the debt",
-    "outputsKicker": "Lender views",
-    "outputsTitle": "Lender package and sizing screens",
-    "outputsIntro": "Underwritten NOI and NCF feed coverage, debt yield, LTV and refinance proceeds.",
-    "limitsKicker": "Refinancing limits",
-    "basis": "Public sources",
-    "asOf": "Prepared through June 2026"
-  },
-  {
-    "id": "multifamily-portfolio-nj-asden",
-    "group": "real-estate",
-    "title": "NJ Asden Multifamily Portfolio Asset Management and Hold/Sell",
-    "eyebrow": "Portfolio asset management",
-    "company": "Six-property New Jersey portfolio",
-    "decision": "Should the owners sell six towers now or keep them until the loan falls due in April 2030?",
-    "short": "Six New Jersey towers under one $90m loan. Income is ahead of the lender's plan and costs are further ahead, so the model weighs a sale today against holding to 2030.",
-    "featured": true,
-    "verdict": "Hold: staying in to 2030 earns 17.9% a year on the cash a sale would bring",
-    "verdictTone": "neutral",
-    "conclusion": [
-      "A sale today would bring about $24m after costs. Staying in to April 2030 earns 17.9% a year on that money in my base case, because the 6.13% loan cannot be repaid yet and is cheaper than anything new. The answer changes if cap rates pass 7.1% by 2030. I assume 6.8%.",
-      "I value the portfolio at $118m against a $143.4m appraisal in 2025, so the loan is now 76% of value. Income is 7% above what the lender expected and costs are 17% above. In 2030 a new lender would be $8m short of the $90m due, or $22m if costs keep rising, so the owners need a plan for that now."
-    ],
-    "metrics": [
-      [
-        "Return from holding",
-        "17.9%",
-        "A year, on the cash from a sale today"
-      ],
-      [
-        "Portfolio value",
-        "$118m",
-        "Appraised at $143.4m in 2025"
-      ],
-      [
-        "Coverage of debt service",
-        "1.32x",
-        "September 2026; trigger 1.18x"
-      ],
-      [
-        "Refinancing gap in 2030",
-        "$8.1m",
-        "Base case, on a $90m loan"
-      ]
-    ],
-    "architecture": [
-      "Every apartment type and rent for 1,011 units",
-      "Results against the lender's figures from closing",
-      "Three forecasts to 2031",
-      "Value of each tower and of the whole",
-      "Sell now or keep it until the loan falls due",
-      "Rent control in three cities"
-    ],
-    "tested": [
-      "Units, rents and income against the filings",
-      "Cost growth that would trip the lender's cash trigger",
-      "Cap rate in 2030 and the return an owner wants"
-    ],
-    "risks": [
-      "Results after 2024 are reported as totals, so the split by tower follows the lender's 2025 figures.",
-      "The filings give no split of proceeds between the partners, so returns are for the owners as a whole.",
-      "The loan does not allow towers to be sold one by one.",
-      "My value adds 0.5 points to the 2025 appraisal cap rates. Local sales data is thin."
-    ],
-    "sources": [
-      [
-        "Loan term sheet, BMO 2025-5C10",
-        "https://www.sec.gov/Archives/edgar/data/1861132/000153949725001199/n4988_x4-premrktts2.htm"
-      ],
-      [
-        "BMO 2025-5C10 prospectus",
-        "https://www.sec.gov/Archives/edgar/data/2057363/000153949725001207/0001539497-25-001207-index.html"
-      ],
-      [
-        "Monthly loan reports to the SEC",
-        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2057363&type=ABS-EE"
-      ],
-      [
-        "Matthews, Northern New Jersey",
-        "https://www.matthews.com/insights/northern-new-jersey-multifamily-q3-2026"
-      ],
-      [
-        "New Jersey cap rates by city",
-        "https://northeastdealintel.com/blog/2026-11-30-new-jersey-cap-rates-by-city.html"
-      ],
-      [
-        "Asbury Park rent rules",
-        "https://cityofasburypark.com/DocumentCenter/View/2500/Rent-Leveling-Guidance-Presentation?bidId="
-      ],
-      [
-        "East Orange code, chapter 218",
-        "https://ecode360.com/9565553"
-      ]
-    ],
-    "images": [
-      [
-        "assets/models/multifamily-portfolio-nj-asden-summary.svg",
-        "Portfolio results, return from holding and refinancing gap"
-      ],
-      [
-        "assets/models/multifamily-portfolio-nj-asden-performance.svg",
-        "Income and costs against the lender's figures"
-      ],
-      [
-        "assets/models/multifamily-portfolio-nj-asden-hold-or-sell.svg",
-        "Cash from a sale today against holding to 2030"
-      ],
-      [
-        "assets/models/multifamily-portfolio-nj-asden-coverage-stress.svg",
-        "Coverage by income growth and cost growth"
-      ]
-    ],
-    "findingTitle": "Hold-versus-sell result",
-    "architectureTitle": "Portfolio analysis",
-    "testedTitle": "Decision checks",
-    "limitsTitle": "Limits to the portfolio view",
-    "buildTitle": "How I compared holding and selling",
-    "outputsKicker": "Selected sheets",
-    "outputsTitle": "Results, hold or sell, and coverage",
-    "outputsIntro": "Light red cells on the coverage table are below the level at which the lender holds the cash. Dark red means income no longer covers the interest.",
-    "limitsKicker": "Portfolio limits",
-    "basis": "Public sources",
-    "asOf": "Loan reports to September 30, 2026"
-  },
-  {
-    "id": "multifamily-value-add-west-palm-gardens",
-    "group": "real-estate",
-    "title": "West Palm Gardens Value-Add Renovation and Capital Plan",
-    "eyebrow": "Value-add real estate",
-    "company": "Five-property West Palm Beach portfolio",
-    "decision": "Does the remaining renovation plan generate enough NOI uplift to justify the scheduled capital?",
-    "short": "What's left of the renovation program, counted door by door: cost per unit, rent lift, NOI uplift, the effect on debt capacity, and what the equity gets for the trouble.",
-    "featured": true,
-    "verdict": "The modeled yield is positive, but the renovation scope needs updating",
-    "verdictTone": "neutral",
-    "conclusion": [
-      "The modeled plan schedules $5.19m of remaining capital and $542,000 of annual NOI uplift, producing a 10.4% untrended yield on cost.",
-      "The 252-unit remaining balance is dated August 2024. Renovation progress, achievable rents and construction costs must be refreshed before treating the return as decision-ready."
-    ],
-    "metrics": [
-      [
-        "Scheduled capital",
-        "$5.19m",
-        "Remaining plan as modeled"
-      ],
-      [
-        "Annual NOI uplift",
-        "$542k",
-        "Modeled"
-      ],
-      [
-        "Yield on cost",
-        "10.4%",
-        "Untrended"
-      ],
-      [
-        "Levered XIRR",
-        "11.5%",
-        "From 2024 refinance basis"
-      ]
-    ],
-    "architecture": [
-      "Unit mix and renovation status",
-      "Renovation schedule",
-      "Capital budget",
-      "NOI uplift",
-      "Debt sizing",
-      "Valuation and equity returns"
-    ],
-    "tested": [
-      "Renovation cost",
-      "Rent difference",
-      "Exit value and levered return"
-    ],
-    "risks": [
-      "The remaining-unit count is dated August 2024.",
-      "Rent uplift comes from observed in-place differences rather than a current market-rent study.",
-      "Construction cost, downtime, turnover and leasing assumptions need a current scope review."
-    ],
-    "sources": [
-      [
-        "SEC final prospectus",
-        "https://www.sec.gov/Archives/edgar/data/2038433/000153949724002197/0001539497-24-002197-index.htm"
-      ],
-      [
-        "SEC FY2025 asset report",
-        "https://www.sec.gov/Archives/edgar/data/2038433/000188852426008598/0001888524-26-008598-index.htm"
-      ],
-      [
-        "SEC June 2026 loan-status report",
-        "https://www.sec.gov/Archives/edgar/data/2038433/000188852426012409/0001888524-26-012409-index.htm"
-      ]
-    ],
-    "images": [
-      [
-        "assets/models/multifamily-value-add-summary.png",
-        "Remaining capital, NOI uplift and projected return"
-      ],
-      [
-        "assets/models/multifamily-value-add-returns.png",
-        "Renovation return schedule"
-      ],
-      [
-        "assets/models/multifamily-value-add-sensitivity.png",
-        "Renovation yield sensitivity"
-      ]
-    ],
-    "findingTitle": "Renovation result",
-    "architectureTitle": "Value-add build",
-    "testedTitle": "Program sensitivities",
-    "limitsTitle": "What must be refreshed",
-    "buildTitle": "How I tied scope to value",
-    "outputsKicker": "Renovation views",
-    "outputsTitle": "Capital plan, NOI uplift and return",
-    "outputsIntro": "Remaining units and cost feed achievable rent, NOI uplift, debt capacity and the projected equity return.",
-    "limitsKicker": "Execution limits",
-    "basis": "Public sources",
-    "asOf": "Prepared through June 2026; renovation count dated August 2024"
   }
 ];
 window.portfolioGroups = [
@@ -2420,11 +2015,6 @@ window.portfolioGroups = [
     "id": "private-markets",
     "title": "Private equity, venture capital and private markets",
     "description": "Listed private equity research, LBO returns, fund cash flows, venture financing and ownership."
-  },
-  {
-    "id": "real-estate",
-    "title": "Real estate and private equity real estate",
-    "description": "Property cash flows, debt sizing, downside cases and equity returns."
   },
   {
     "id": "investment-banking",

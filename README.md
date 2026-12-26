@@ -1,15 +1,14 @@
 # Sanjay Nair Finance Portfolio
 
-This repository hosts 22 finance case studies across corporate finance, equity research, investment banking, private markets, credit, real estate and portfolio management, and the pages for ten Python projects, each with its own repository.
+This repository hosts 18 finance case studies across corporate finance, equity research, investment banking, private markets, credit and portfolio management, and the pages for ten Python projects, each with its own repository.
 
-Each case presents its origin and model period alongside the question, structure, selected outputs, conclusion, public sources and limitations. Every case is about a real company, fund, property or deal, and each says where the work came from and which public sources it uses. Excel workbooks are kept private and are not included in this repository.
+Each case presents its origin and model period alongside the question, structure, selected outputs, conclusion, public sources and limitations. Every case is about a real company, fund or deal, and each says where the work came from and which public sources it uses. Excel workbooks are kept private and are not included in this repository.
 
 Project metadata and case pages are maintained as static site files.
 
 ## Portfolio coverage
 
 - Private Equity, Venture Capital and Private Markets
-- Real Estate and Private Equity Real Estate
 - Investment Banking and M&A
 - Credit Analysis and Treasury
 - Equity Research, Valuation and Public Markets
