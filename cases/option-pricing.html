@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I priced a selected Apple call and put with Black-Scholes, checked put-call parity and traced how delta, gamma, theta, vega and rho change with the inputs.">
+  <meta name="description" content="Implied volatility from 132 Apple option quotes, American puts priced from the call side and tested against the market, and a collar on 100 shares.">
   <meta name="theme-color" content="#0b1f33">
   <meta property="og:title" content="Apple Option Pricing and Greeks | Sanjay Nair, CFA">
-  <meta property="og:description" content="I priced a selected Apple call and put with Black-Scholes, checked put-call parity and traced how delta, gamma, theta, vega and rho change with the inputs.">
+  <meta property="og:description" content="Implied volatility from 132 Apple option quotes, American puts priced from the call side and tested against the market, and a collar on 100 shares.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sswnair.github.io/cases/option-pricing.html">
   <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Apple Option Pricing and Greeks | Sanjay Nair, CFA">
-  <meta name="twitter:description" content="I priced a selected Apple call and put with Black-Scholes, checked put-call parity and traced how delta, gamma, theta, vega and rho change with the inputs.">
+  <meta name="twitter:description" content="Implied volatility from 132 Apple option quotes, American puts priced from the call side and tested against the market, and a collar on 100 shares.">
   <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
   <title>Apple Option Pricing and Greeks | Sanjay Nair, CFA</title>
   <link rel="canonical" href="https://sswnair.github.io/cases/option-pricing.html">
@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Apple Option Pricing and Greeks","description":"I priced a selected Apple call and put with Black-Scholes, checked put-call parity and traced how delta, gamma, theta, vega and rho change with the inputs.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/option-pricing.html","about":"Apple option case","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Apple Option Pricing and Greeks","description":"Implied volatility from 132 Apple option quotes, American puts priced from the call side and tested against the market, and a collar on 100 shares.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/option-pricing.html","about":"Apple options","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -51,39 +51,39 @@
         <a class="breadcrumb" href="../index.html#work">← Back to all case studies</a>
         <div class="case-title-grid">
           <div>
-            <p class="case-eyebrow">Derivatives valuation · Apple option case</p>
+            <p class="case-eyebrow">Derivatives valuation · Apple options</p>
             <h1>Apple Option Pricing and Greeks</h1>
-            <p class="case-summary">One call and one put, both priced with Black-Scholes. Put-call parity holds, and the Greeks show what moves when the inputs change.</p>
-            <p class="case-context"><span>Public data</span><span>Valuation date July 28, 2026; July 27, 2026 share-price close</span></p>
+            <p class="case-summary">132 Apple option quotes solved for implied volatility, American puts priced on a binomial tree and tested against the market, then a collar on 100 shares.</p>
+            <p class="case-context"><span>Public data</span><span>132 option quotes at the December 24, 2026 close</span></p>
           </div>
           <aside class="decision-card" aria-label="Valuation question">
             <span>Valuation question</span>
-            <p>What are the Black-Scholes values and risk exposures for the selected Apple call and put assumptions?</p>
+            <p>What risk are Apple options pricing, and can a model match the quoted prices?</p>
           </aside>
         </div>
         <div class="case-metrics">
     <div class="case-metric">
-      <strong>$26.47</strong>
-      <span>Call value</span>
-      <em>Black-Scholes</em>
+      <strong>25.1%</strong>
+      <span>Implied volatility</span>
+      <em>February 2027, at the forward</em>
     </div>
 
     <div class="case-metric">
-      <strong>$19.82</strong>
-      <span>Put value</span>
-      <em>Black-Scholes</em>
+      <strong>3.4%</strong>
+      <span>Move priced for results</span>
+      <em>January 2027, one standard deviation</em>
     </div>
 
     <div class="case-metric">
-      <strong>0.58</strong>
-      <span>Call delta</span>
-      <em>Base case</em>
+      <strong>$1.72</strong>
+      <span>Early exercise</span>
+      <em>December 2027 350 put</em>
     </div>
 
     <div class="case-metric">
-      <strong>$26.12</strong>
-      <span>Binomial call</span>
-      <em>Ten-step cross-check</em>
+      <strong>-10.5% to +12.6%</strong>
+      <span>Collar to June 2027</span>
+      <em>Costs 0.2% of the share price</em>
     </div>
   </div>
       </div>
@@ -93,43 +93,53 @@
       <div class="container case-layout">
         <article class="case-main">
           <section class="verdict-box">
-            <span class="verdict-label neutral">The pricing checks reconcile, but the inputs aren't calibrated to market prices</span>
-            <h2>Pricing result</h2>
-            <p>At a $336.91 spot price, $335 strike and 27.68% volatility, Black-Scholes produces a $26.47 call and $19.82 put. The ten-step binomial call is $26.12, and put-call parity reconciles within rounding.</p><p>The downside, base and upside call values are $10.37, $26.47 and $60.96. No dated option-chain midquote is embedded, so these are model outputs under the stated inputs rather than a claim about a live quoted option.</p>
+            <span class="verdict-label positive">The model prices 6 of 8 American puts inside the market's bid and ask</span>
+            <h2>What the quotes say</h2>
+            <p>Two-month options price volatility at 25.1%. Apple has moved at 21.7% over the last 60 days, so options look expensive against recent history. The jump in variance across the January expiries points to a move of about 3.4% on results day, or $12 a share.</p><p>The right to exercise early is worth $1.72 on the December 2027 350 put. Using only the call quotes, the tree puts 6 of 8 puts at that expiry inside the quoted bid and ask, with an average gap to the middle of $0.24. A European formula misses by $1.88.</p>
           </section>
 
 
 
           <section>
             <p class="section-kicker">Work completed</p>
-            <h2>How I tested price and risk</h2>
+            <h2>How the options are priced</h2>
             <div class="two-col-lists">
-              <div><h3>Option-pricing build</h3><ul class="clean-list"><li>Market inputs and contract terms</li><li>Black-Scholes call and put</li><li>Put-call parity</li><li>Greeks</li><li>Payoff and sensitivity tables</li></ul></div>
-              <div><h3>Checks and shocks</h3><ul class="clean-list"><li>Stock-price shock</li><li>Volatility shock</li><li>Parity and implied-volatility checks</li></ul></div>
+              <div><h3>Option-pricing build</h3><ul class="clean-list"><li>Quotes at nine expiries, from three weeks to two years</li><li>Forwards from put-call parity and from dividends and rates</li><li>Implied volatility solved quote by quote</li><li>A fitted smile for each expiry</li><li>60-step binomial tree for American prices</li><li>Greeks and a collar for a holder of 100 shares</li></ul></div>
+              <div><h3>Checks</h3><ul class="clean-list"><li>The tree against Black-Scholes and a closed-form American price</li><li>Delta and vega by formula and by moving the price</li><li>Put prices built without looking at the put quotes</li></ul></div>
             </div>
           </section>
 
           <section>
-            <p class="section-kicker">Pricing views</p>
-            <h2>Pricing, parity and volatility</h2>
-            <p>Contract inputs lead to the Black-Scholes values, parity check and scenario prices shown here.</p>
+            <p class="section-kicker">Selected sheets</p>
+            <h2>Volatility, Greeks and the collar</h2>
+            <p>The volatility curve and the smile come from the solved quotes. The Greeks show what one contract gains or loses as price and volatility move.</p>
             <div class="gallery">
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/option-pricing-dashboard.png?v=20261019-1" data-lightbox-alt="Option values, delta, parity and payoff profile">
-      <img src="../assets/models/option-pricing-dashboard.png?v=20261019-1" alt="Option values, delta, parity and payoff profile" loading="lazy">
-      <span>01 &nbsp; Option values, delta, parity and payoff profile. View full size</span>
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/option-pricing-summary.svg?v=20261226-1" data-lightbox-alt="Implied volatility, the priced contract and the collar">
+      <img src="../assets/models/option-pricing-summary.svg?v=20261226-1" alt="Implied volatility, the priced contract and the collar" loading="lazy">
+      <span>01 &nbsp; Implied volatility, the priced contract and the collar. View full size</span>
     </button>
 
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/option-pricing-scenarios.png?v=20261019-1" data-lightbox-alt="Downside, base and upside option values">
-      <img src="../assets/models/option-pricing-scenarios.png?v=20261019-1" alt="Downside, base and upside option values" loading="lazy">
-      <span>02 &nbsp; Downside, base and upside option values. View full size</span>
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/option-pricing-term-structure.svg?v=20261226-1" data-lightbox-alt="Forwards, volatility and smile by expiry">
+      <img src="../assets/models/option-pricing-term-structure.svg?v=20261226-1" alt="Forwards, volatility and smile by expiry" loading="lazy">
+      <span>02 &nbsp; Forwards, volatility and smile by expiry. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/option-pricing-greeks.svg?v=20261226-1" data-lightbox-alt="Greeks and profit on one contract by price and volatility">
+      <img src="../assets/models/option-pricing-greeks.svg?v=20261226-1" alt="Greeks and profit on one contract by price and volatility" loading="lazy">
+      <span>03 &nbsp; Greeks and profit on one contract by price and volatility. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/option-pricing-collar.svg?v=20261226-1" data-lightbox-alt="Cost and payoff of the collar">
+      <img src="../assets/models/option-pricing-collar.svg?v=20261226-1" alt="Cost and payoff of the collar" loading="lazy">
+      <span>04 &nbsp; Cost and payoff of the collar. View full size</span>
     </button>
   </div>
           </section>
 
           <section>
             <p class="section-kicker">Pricing limits</p>
-            <h2>Limits of the pricing framework</h2>
-            <ul class="clean-list"><li>No dated option-chain midquote is embedded, so the inputs are not calibrated to market prices.</li><li>The European-style framework does not model early exercise, volatility skew or discrete dividends.</li><li>The ten-step tree is a coarse cross-check rather than a production lattice.</li></ul>
+            <h2>Limits of the pricing</h2>
+            <ul class="clean-list"><li>Quotes are from the close of a shortened session. They are fine for a study and too stale to trade on.</li><li>The smile uses the European formula on out-of-the-money quotes, where early exercise is worth little.</li><li>Commissions and tax are left out of the collar.</li><li>The figures belong to December 24, 2026. Volatility and rates move every day.</li></ul>
           </section>
 
           <section class="case-actions">
@@ -141,13 +151,11 @@
         <aside class="case-sidebar" aria-label="Case resources">
           <div class="sidebar-inner">
             <div class="side-card"><h3>Sources</h3><ul class="source-list">
-    <li><a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener noreferrer">Federal Reserve H.15</a></li>
+    <li><a href="https://finance.yahoo.com/quote/AAPL/options" target="_blank" rel="noopener noreferrer">Apple option chain, Yahoo Finance</a></li>
 
-    <li><a href="https://www.nasdaq.com/market-activity/stocks/aapl/option-chain" target="_blank" rel="noopener noreferrer">Nasdaq Apple option chain</a></li>
+    <li><a href="https://finance.yahoo.com/quote/%5ETNX" target="_blank" rel="noopener noreferrer">Treasury yields, Yahoo Finance</a></li>
 
-    <li><a href="https://finance.yahoo.com/quote/AAPL/key-statistics/" target="_blank" rel="noopener noreferrer">Yahoo Finance Apple statistics</a></li>
-
-    <li><a href="https://investor.apple.com/stock-price/" target="_blank" rel="noopener noreferrer">Apple stock price history</a></li>
+    <li><a href="https://www.newyorkfed.org/markets/reference-rates/sofr" target="_blank" rel="noopener noreferrer">SOFR, New York Fed</a></li>
   </ul></div>
 
           </div>
@@ -162,7 +170,7 @@
           <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
         </div>
         <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
-          <img src="../assets/models/option-pricing-dashboard.png?v=20261019-1" alt="" data-lightbox-image>
+          <img src="../assets/models/option-pricing-summary.svg?v=20261226-1" alt="" data-lightbox-image>
         </div>
       </div>
     </div>

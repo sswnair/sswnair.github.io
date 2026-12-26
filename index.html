@@ -59,7 +59,7 @@
           <p data-stage="2">Then I took a year out for the CFA exams. It was three exams and a lot of weekends I'm not getting back, and I'm a charterholder now. I'd do it again, which probably says something about me.</p>
           <p data-stage="3">After that came Gallagher &amp; Mohan, on the asset management side of a $150m US multifamily portfolio: 28 properties across Florida and Georgia. I worked on budgets, forecasts, lender packages, and acquisition and hold-exit models, and did enough CoStar submarket research that I can still tell you what rents were doing in towns I've never set foot in.</p>
           <p data-stage="4">Which brings me back to Trinity, and the dissertation. That's the part I'd talk about at a dinner party, assuming a fairly specific dinner party. I wanted to know what happens to listed private equity valuations when interest rates move. So I built the panel by hand, 25 funds and about 970 fund-quarters, because nobody sells that data ready-made. A one-point rise in the 10-year gilt is associated with discounts roughly six points wider, and the discount widens well before the NAV marks move.</p>
-          <p>The 22 case studies and 9 Python projects below work the same way. Each one shows its inputs, formulas and sources, and where it might be wrong.</p>
+          <p>The 22 case studies and 10 Python projects below work the same way. Each one shows its inputs, formulas and sources, and where it might be wrong.</p>
           <p class="bio-signoff">I'm in Dublin, available now, looking for work in private markets, asset management, valuation or investment analysis. If something here is useful to you, or wrong, I'd be glad to hear about it either way.</p>
         </div>
 
@@ -168,43 +168,43 @@
       <article class="project-card" data-group="private-markets" data-reveal>
         <div class="project-topline">
           <span class="project-category">Leveraged buyout</span>
-          <span class="verdict-pill caution">A 12.4% IRR does not justify the modeled entry price</span>
+          <span class="verdict-pill caution">My base case returns 11.1% a year at the $210 price</span>
         </div>
-        <h4><a href="cases/leveraged-buyout.html">Academy Sports LBO</a></h4>
-        <p class="project-context"><span>Public data</span><span>FY2024 filings; forecasts for 2025E to 2029E</span></p>
-        <p class="project-short">A take-private built from public filings: the entry price, two tranches of debt, a cash sweep, the exit, and what the sponsor clears at the end.</p>
+        <h4><a href="cases/leveraged-buyout.html">Electronic Arts LBO</a></h4>
+        <p class="project-context"><span>Public data</span><span>Closed August 4, 2026; forecast to March 2031</span></p>
+        <p class="project-short">The $55bn buyout of Electronic Arts rebuilt from the merger proxy and the closing filings: seven debt tranches, a cash sweep, three operating cases and the return at each exit.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>8.5x</strong><span>Entry multiple</span></div>
-          <div class="card-metric"><strong>12.4%</strong><span>Sponsor IRR</span></div>
-          <div class="card-metric"><strong>1.79x</strong><span>Sponsor MOIC</span></div>
+          <div class="card-metric"><strong>11.1%</strong><span>Base case IRR</span></div>
+          <div class="card-metric"><strong>1.63x</strong><span>MOIC</span></div>
+          <div class="card-metric"><strong>19.8x</strong><span>Entry multiple</span></div>
         </div>
       </article>
       <article class="project-card" data-group="private-markets" data-reveal>
         <div class="project-topline">
           <span class="project-category">Private equity fund modeling</span>
-          <span class="verdict-pill caution">The whole-fund waterfall gives LPs an 8.3% net IRR and the GP $77.9m of carry</span>
+          <span class="verdict-pill caution">A stake is worth about 85% of NAV to a holder who wants 10% a year</span>
         </div>
-        <h4><a href="cases/private-equity-fund.html">Private Equity Fund Cash Flow and Waterfall</a></h4>
-        <p class="project-context"><span>Hypothetical fund</span><span>Fund schedule from 2026 to 2037</span></p>
-        <p class="project-short">A closed-end fund followed from first close to final distribution, with the waterfall deciding who keeps what.</p>
+        <h4><a href="cases/private-equity-fund.html">Private Equity Fund Stake: Hold or Sell</a></h4>
+        <p class="project-context"><span>Public data</span><span>Fund reports to September 30, 2026</span></p>
+        <p class="project-short">A Neuberger Berman fund of private equity funds followed through 17 half-year reports: its return against the stock market, the carry worked out again, and whether an investor should hold or sell.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>$953.1m</strong><span>LP distributions</span></div>
-          <div class="card-metric"><strong>8.3%</strong><span>Net IRR</span></div>
-          <div class="card-metric"><strong>1.49x</strong><span>TVPI</span></div>
+          <div class="card-metric"><strong>2.09x</strong><span>TVPI</span></div>
+          <div class="card-metric"><strong>12.2%</strong><span>IRR after carry</span></div>
+          <div class="card-metric"><strong>0.94x</strong><span>Public market equivalent</span></div>
         </div>
       </article>
       <article class="project-card" data-group="private-markets" data-reveal>
         <div class="project-topline">
           <span class="project-category">Startup and venture capital</span>
-          <span class="verdict-pill caution">The plan needs a $38.61m top-up and leaves founders at 24.03%</span>
+          <span class="verdict-pill neutral">Seed investors hold 161 times their cost, and IPO buyers hold 0.43 times</span>
         </div>
-        <h4><a href="cases/startup-venture-capital.html">SaaS Funding and Cap Table Mechanics</a></h4>
-        <p class="project-context"><span>Hypothetical company, public SaaS benchmarks</span><span>Model date August 25, 2026; forecast through 2031E</span></p>
-        <p class="project-short">Seed to Series C, priced round by round, while the cash need grows and the founders' share shrinks.</p>
+        <h4><a href="cases/startup-venture-capital.html">Figma Funding Rounds and Cap Table</a></h4>
+        <p class="project-context"><span>Public data</span><span>Seed round in 2013 to the December 24, 2026 close</span></p>
+        <p class="project-short">Every Figma round from 9 cents a share in 2013 to the $33 IPO: who owned what, who gets paid first in a sale, and what each investor's money has become.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>$38.61m</strong><span>Additional financing</span></div>
-          <div class="card-metric"><strong>$343.61m</strong><span>Total new money</span></div>
-          <div class="card-metric"><strong>24.03%</strong><span>Founder ownership</span></div>
+          <div class="card-metric"><strong>161x</strong><span>Seed round, 2013</span></div>
+          <div class="card-metric"><strong>0.66x</strong><span>Series E, 2021</span></div>
+          <div class="card-metric"><strong>$15.04</strong><span>My value per share</span></div>
         </div>
       </article>
       </div>
@@ -249,15 +249,15 @@
       <article class="project-card" data-group="real-estate" data-reveal>
         <div class="project-topline">
           <span class="project-category">Portfolio asset management</span>
-          <span class="verdict-pill caution">The portfolio-level screen favors a sale review</span>
+          <span class="verdict-pill neutral">Hold: staying in to 2030 earns 17.9% a year on the cash a sale would bring</span>
         </div>
         <h4><a href="cases/multifamily-portfolio-nj-asden.html">NJ Asden Multifamily Portfolio Asset Management and Hold/Sell</a></h4>
-        <p class="project-context"><span>Public sources</span><span>Prepared through April 2026</span></p>
-        <p class="project-short">Six New Jersey assets under one loan, with the present value of holding them set against selling.</p>
+        <p class="project-context"><span>Public sources</span><span>Loan reports to September 30, 2026</span></p>
+        <p class="project-short">Six New Jersey towers under one $90m loan. Income is ahead of the lender's plan and costs are further ahead, so the model weighs a sale today against holding to 2030.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>$7.76m</strong><span>Latest T12 NOI</span></div>
-          <div class="card-metric"><strong>1.33x</strong><span>NCF DSCR</span></div>
-          <div class="card-metric"><strong>$89.03m</strong><span>Refinance capacity</span></div>
+          <div class="card-metric"><strong>17.9%</strong><span>Return from holding</span></div>
+          <div class="card-metric"><strong>$118m</strong><span>Portfolio value</span></div>
+          <div class="card-metric"><strong>1.32x</strong><span>Coverage of debt service</span></div>
         </div>
       </article>
       <article class="project-card" data-group="real-estate" data-reveal>
@@ -282,49 +282,49 @@
           <p class="section-kicker">03</p>
           <h3>Investment banking and M&amp;A</h3>
         </div>
-        <p>Merger modeling, transaction valuation and deal screening.</p>
+        <p>Merger modeling, precedent transactions and deal valuation.</p>
       </div>
       <div class="projects-grid">
       <article class="project-card" data-group="investment-banking" data-reveal>
         <div class="project-topline">
           <span class="project-category">Transaction valuation</span>
-          <span class="verdict-pill neutral">The selected four-deal set supports $43.54 per share</span>
+          <span class="verdict-pill neutral">The $47.50 offer is 11% below the middle of what past deals suggest</span>
         </div>
         <h4><a href="cases/precedent-transactions.html">Software Precedent Transactions</a></h4>
-        <p class="project-context"><span>Hypothetical target, real deals</span><span>Deals through July 17, 2025</span></p>
-        <p class="project-short">Most of the deal set failed the screen for status, profitability and data quality. The four deals that passed carry the whole valuation.</p>
+        <p class="project-context"><span>Public data</span><span>Offer of October 19, 2026; share price at December 24, 2026</span></p>
+        <p class="project-short">Salesforce agreed in October 2026 to buy Braze for $47.50 a share. This sets the offer against 143 software deals since 2011, most of them taken from the lists advisers publish in merger filings.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>4</strong><span>Selected deals</span></div>
-          <div class="card-metric"><strong>25.90x</strong><span>EV/EBITDA</span></div>
-          <div class="card-metric"><strong>$43.54</strong><span>Implied share price</span></div>
+          <div class="card-metric"><strong>$53.29</strong><span>Middle value per share</span></div>
+          <div class="card-metric"><strong>$47.50</strong><span>Offer</span></div>
+          <div class="card-metric"><strong>5.7x</strong><span>Offer multiple</span></div>
         </div>
       </article>
       <article class="project-card" data-group="investment-banking" data-reveal>
         <div class="project-topline">
           <span class="project-category">M&amp;A</span>
-          <span class="verdict-pill caution">Every FY2026 case shown is dilutive</span>
+          <span class="verdict-pill neutral">Adjusted EPS gains 13 cents in fiscal 2026 and reported EPS loses 24</span>
         </div>
         <h4><a href="cases/ma-merger.html">Cisco and Splunk Merger Analysis</a></h4>
-        <p class="project-context"><span>Public data</span><span>Deal completed March 18, 2024; forecasts for FY2026E to FY2028E</span></p>
-        <p class="project-short">Cisco bought Splunk in March 2024. This rebuilds the deal after the fact, from the purchase price and financing through goodwill and synergies, to see where the earnings land.</p>
+        <p class="project-context"><span>Public data</span><span>Closed March 18, 2024; results through fiscal 2026</span></p>
+        <p class="project-short">Cisco paid about $28bn for Splunk in March 2024. This rebuilds the deal from the merger proxy and the filings since: purchase accounting, earnings per share, value, and how it has gone.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>$27.09bn</strong><span>Purchase consideration</span></div>
-          <div class="card-metric"><strong>172.55m</strong><span>Transaction shares</span></div>
-          <div class="card-metric"><strong>7.2%</strong><span>FY2026 dilution</span></div>
+          <div class="card-metric"><strong>+$0.13</strong><span>Adjusted EPS, fiscal 2026</span></div>
+          <div class="card-metric"><strong>($0.24)</strong><span>Reported EPS, fiscal 2026</span></div>
+          <div class="card-metric"><strong>$165</strong><span>Value per Splunk share</span></div>
         </div>
       </article>
       <article class="project-card" data-group="investment-banking" data-reveal>
         <div class="project-topline">
-          <span class="project-category">M&amp;A screening</span>
-          <span class="verdict-pill caution">Neither target clears the modeled screen at the stated terms</span>
+          <span class="project-category">M&amp;A valuation</span>
+          <span class="verdict-pill positive">NVL is worth €3.3bn on analysts' forecasts against €1.6bn paid</span>
         </div>
-        <h4><a href="cases/european-defence-ma.html">European Defense M&amp;A Target Screen</a></h4>
-        <p class="project-context"><span>Academic case study</span><span>Valuation date July 20, 2026 using FY2025 reporting and FY2026 guidance</span></p>
-        <p class="project-short">Two German defense companies run through DCF, trading comps, precedents, synergies, financing, leverage and accretion.</p>
+        <h4><a href="cases/european-defence-ma.html">European Defense M&amp;A: Two Deals of 2026</a></h4>
+        <p class="project-context"><span>Public data</span><span>Deals closed in February and November 2026; prices at December 23, 2026</span></p>
+        <p class="project-short">Rheinmetall bought the warship builder NVL, and RENK bought the gear maker David Brown Defence. Each is valued on cash flows, listed peers and past deals, then set against the price.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>€1,118.52</strong><span>Rheinmetall DCF</span></div>
-          <div class="card-metric"><strong>8.00x</strong><span>Rheinmetall leverage</span></div>
-          <div class="card-metric"><strong>€58.44</strong><span>RENK DCF</span></div>
+          <div class="card-metric"><strong>€1.60bn</strong><span>Paid for NVL</span></div>
+          <div class="card-metric"><strong>€3.25bn</strong><span>NVL, analysts' average</span></div>
+          <div class="card-metric"><strong>8.6%</strong><span>Return on NVL</span></div>
         </div>
       </article>
       </div>
@@ -335,35 +335,35 @@
           <p class="section-kicker">04</p>
           <h3>Credit analysis and treasury</h3>
         </div>
-        <p>Leverage, coverage, liquidity, refinancing and distribution capacity.</p>
+        <p>Leverage, coverage, liquidity, rating limits and room for buybacks.</p>
       </div>
       <div class="projects-grid">
       <article class="project-card" data-group="credit-treasury" data-reveal>
         <div class="project-topline">
           <span class="project-category">Corporate credit</span>
-          <span class="verdict-pill positive">The base and downside cases stay inside all three internal credit thresholds</span>
+          <span class="verdict-pill neutral">BBB+ looks right. Baa1 is at risk in a price war</span>
         </div>
         <h4><a href="cases/credit-analysis.html">Verizon Credit Analysis</a></h4>
-        <p class="project-context"><span>Public data</span><span>FY2025 reported base, forecasts through 2030E</span></p>
-        <p class="project-short">Cash flow, leverage, coverage and debt capacity, each measured against thresholds set out on the page.</p>
+        <p class="project-context"><span>Public data</span><span>Results to September 30, 2026; forecast to 2030</span></p>
+        <p class="project-short">Verizon after the Frontier deal: debt rebuilt the way each rating agency counts it, a price war as the downside, and how far EBITDA can fall before a downgrade.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>2.73x</strong><span>2026E net leverage</span></div>
-          <div class="card-metric"><strong>7.63x</strong><span>2026E interest coverage</span></div>
-          <div class="card-metric"><strong>2.97x</strong><span>2026E DSCR</span></div>
+          <div class="card-metric"><strong>2.3x</strong><span>Net unsecured debt / EBITDA</span></div>
+          <div class="card-metric"><strong>2.8x</strong><span>Leverage on Moody's basis</span></div>
+          <div class="card-metric"><strong>8%</strong><span>Room before a downgrade</span></div>
         </div>
       </article>
       <article class="project-card" data-group="credit-treasury" data-reveal>
         <div class="project-topline">
           <span class="project-category">Credit and treasury</span>
-          <span class="verdict-pill caution">Cash-floor coverage is 1.43x, below the 1.50x guardrail</span>
+          <span class="verdict-pill caution">It needs £6.4bn before a shock and is on course for £5.8bn</span>
         </div>
         <h4><a href="cases/rolls-royce-credit-treasury.html">Rolls-Royce Credit and Treasury Review</a></h4>
-        <p class="project-context"><span>Public data</span><span>Information through August 25, 2026, including H1 FY2026 results</span></p>
-        <p class="project-short">Rolls-Royce is paying shareholders again. This follows the cash, debt, liquidity and maturity wall to see how much room is left if the downside case arrives.</p>
+        <p class="project-context"><span>Public data</span><span>Results to June 30, 2026; forecast to 2028</span></p>
+        <p class="project-short">Rolls-Royce plans to buy back £7bn to £9bn of shares by 2028. This asks how much cash it would need if air travel fell the way it did in 2020, and whether the plan leaves enough.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>1.43x</strong><span>Cash-floor coverage</span></div>
-          <div class="card-metric"><strong>£8.56bn</strong><span>Gross liquidity</span></div>
-          <div class="card-metric"><strong>101%</strong><span>Current distributions</span></div>
+          <div class="card-metric"><strong>£6.4bn</strong><span>Cash to hold</span></div>
+          <div class="card-metric"><strong>£5.8bn</strong><span>Cash forecast</span></div>
+          <div class="card-metric"><strong>(£1.4bn)</strong><span>Free cash flow in the shock</span></div>
         </div>
       </article>
       </div>
@@ -380,43 +380,43 @@
       <article class="project-card" data-group="equity-research" data-reveal>
         <div class="project-topline">
           <span class="project-category">Equity valuation</span>
-          <span class="verdict-pill caution">The DCF supports $127.64 per share, well below the July market price</span>
+          <span class="verdict-pill caution">My cases average $177.50 a share against a price of $345.67</span>
         </div>
         <h4><a href="cases/dcf-valuation.html">Apple DCF Valuation</a></h4>
-        <p class="project-context"><span>Public data</span><span>FY2025 financial base; July 27, 2026 share price</span></p>
-        <p class="project-short">Unlevered cash flow projected forward, two terminal values, then the walk from enterprise value down to equity, and why the answer lands so far below the market.</p>
+        <p class="project-context"><span>Public data</span><span>FY2026 10-K; share price at December 24, 2026</span></p>
+        <p class="project-short">Ten years of Apple cash flows in three cases, discounted at 9.8%, then run backward to see how much growth the share price needs.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>$127.64</strong><span>Implied share price</span></div>
-          <div class="card-metric"><strong>$336.91</strong><span>Market price</span></div>
-          <div class="card-metric"><strong>62.1%</strong><span>Discount to market</span></div>
+          <div class="card-metric"><strong>$177.50</strong><span>Value per share</span></div>
+          <div class="card-metric"><strong>$345.67</strong><span>Share price</span></div>
+          <div class="card-metric"><strong>14.9%</strong><span>Growth the price needs</span></div>
         </div>
       </article>
       <article class="project-card" data-group="equity-research" data-reveal>
         <div class="project-topline">
           <span class="project-category">Trading comparables</span>
-          <span class="verdict-pill neutral">The selected 16.22x EV/EBITDA multiple implies $360.24 per share</span>
+          <span class="verdict-pill neutral">The market prices Microsoft like a cloud platform</span>
         </div>
         <h4><a href="cases/comparable-companies.html">Microsoft Comparable Companies</a></h4>
-        <p class="project-context"><span>Public data</span><span>Market prices as of June 26, 2026; financials from FY2024 and FY2025</span></p>
-        <p class="project-short">Nine software, cloud and large-cap technology peers on five multiples: where Microsoft trades rich, where it doesn't, and what the middle of the range implies.</p>
+        <p class="project-context"><span>Public data</span><span>Prices at December 24, 2026; last twelve months from SEC filings</span></p>
+        <p class="project-short">Four cloud platforms and four software companies, all on the last twelve months and all after stock pay, to see which group the market puts Microsoft in.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>16.22x</strong><span>Peer EV/EBITDA</span></div>
-          <div class="card-metric"><strong>$360.24</strong><span>Implied share price</span></div>
-          <div class="card-metric"><strong>9</strong><span>Peer set</span></div>
+          <div class="card-metric"><strong>$378</strong><span>Peer value per share</span></div>
+          <div class="card-metric"><strong>$466.63</strong><span>Share price</span></div>
+          <div class="card-metric"><strong>21.0x</strong><span>Microsoft price / earnings</span></div>
         </div>
       </article>
       <article class="project-card" data-group="equity-research" data-reveal>
         <div class="project-topline">
           <span class="project-category">Derivatives valuation</span>
-          <span class="verdict-pill neutral">The pricing checks reconcile, but the inputs aren't calibrated to market prices</span>
+          <span class="verdict-pill positive">The model prices 6 of 8 American puts inside the market's bid and ask</span>
         </div>
         <h4><a href="cases/option-pricing.html">Apple Option Pricing and Greeks</a></h4>
-        <p class="project-context"><span>Public data</span><span>Valuation date July 28, 2026; July 27, 2026 share-price close</span></p>
-        <p class="project-short">One call and one put, both priced with Black-Scholes. Put-call parity holds, and the Greeks show what moves when the inputs change.</p>
+        <p class="project-context"><span>Public data</span><span>132 option quotes at the December 24, 2026 close</span></p>
+        <p class="project-short">132 Apple option quotes solved for implied volatility, American puts priced on a binomial tree and tested against the market, then a collar on 100 shares.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>$26.47</strong><span>Call value</span></div>
-          <div class="card-metric"><strong>$19.82</strong><span>Put value</span></div>
-          <div class="card-metric"><strong>0.58</strong><span>Call delta</span></div>
+          <div class="card-metric"><strong>25.1%</strong><span>Implied volatility</span></div>
+          <div class="card-metric"><strong>3.4%</strong><span>Move priced for results</span></div>
+          <div class="card-metric"><strong>$1.72</strong><span>Early exercise</span></div>
         </div>
       </article>
       </div>
@@ -433,57 +433,57 @@
       <article class="project-card" data-group="corporate-finance" data-reveal>
         <div class="project-topline">
           <span class="project-category">Financial statement analysis</span>
-          <span class="verdict-pill positive">NEXT led JD Sports on both margin and return on equity in 2025</span>
+          <span class="verdict-pill positive">NEXT earns 29% on invested capital against 10% at JD Sports</span>
         </div>
         <h4><a href="cases/financial-statement-analysis.html">NEXT and JD Sports Financial Statement Analysis</a></h4>
-        <p class="project-context"><span>Academic group project</span><span>FY2023 to FY2025 annual reports; sources accessed August 25, 2026</span></p>
-        <p class="project-short">Two UK retailers compared over three years of accounts on margins, DuPont returns, liquidity and solvency.</p>
+        <p class="project-context"><span>Public data</span><span>Accounts to August 1, 2026; prices at December 24, 2026</span></p>
+        <p class="project-short">Two UK retailers compared on what they earn on capital, where the gap in returns comes from, and how far the headline profit can be trusted.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>12.03%</strong><span>NEXT net margin</span></div>
-          <div class="card-metric"><strong>4.28%</strong><span>JD Sports net margin</span></div>
-          <div class="card-metric"><strong>41.96%</strong><span>NEXT return on equity</span></div>
+          <div class="card-metric"><strong>29.2%</strong><span>NEXT return on capital</span></div>
+          <div class="card-metric"><strong>9.5%</strong><span>JD Sports return on capital</span></div>
+          <div class="card-metric"><strong>35%</strong><span>JD headline above reported</span></div>
         </div>
       </article>
       <article class="project-card" data-group="corporate-finance" data-reveal>
         <div class="project-topline">
           <span class="project-category">Integrated financial modeling</span>
-          <span class="verdict-pill positive">The FY2025 forecast reaches $158.03bn of free cash flow in 2030 and ends with net cash</span>
+          <span class="verdict-pill caution">Free cash flow falls to $41bn in FY2027 before it recovers</span>
         </div>
         <h4><a href="cases/three-statement.html">Microsoft Three-Statement Model</a></h4>
-        <p class="project-context"><span>Public data</span><span>FY2025 reported base, forecast through FY2030E</span></p>
-        <p class="project-short">Segment assumptions carried through the income statement, balance sheet and cash flow, to see what happens to cash as capex keeps climbing.</p>
+        <p class="project-context"><span>Public data</span><span>FY2026 10-K and the September 2026 quarter; forecast to FY2031</span></p>
+        <p class="project-short">Microsoft's income statement, balance sheet and cash flow carried to 2031, to see what more than $200bn of capital spending a year does to margins, cash and returns.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>$428.36bn</strong><span>FY2030E revenue</span></div>
-          <div class="card-metric"><strong>$158.03bn</strong><span>FY2030E free cash flow</span></div>
-          <div class="card-metric"><strong>$36.41bn</strong><span>FY2030E ending cash</span></div>
+          <div class="card-metric"><strong>$396.1bn</strong><span>FY2027E revenue</span></div>
+          <div class="card-metric"><strong>$41.0bn</strong><span>FY2027E free cash flow</span></div>
+          <div class="card-metric"><strong>$20.05</strong><span>FY2027E earnings per share</span></div>
         </div>
       </article>
       <article class="project-card" data-group="corporate-finance" data-reveal>
         <div class="project-topline">
           <span class="project-category">Budgeting and FP&amp;A</span>
-          <span class="verdict-pill positive">The downside plan still ends with $14.98bn of cash</span>
+          <span class="verdict-pill caution">Profit is $1,055m ahead of budget, and $51m of that is underlying</span>
         </div>
         <h4><a href="cases/budgeting-fpa.html">Walmart Budget, Variance and Cash Forecast</a></h4>
-        <p class="project-context"><span>Walmart's public figures</span><span>FY2026 reported base and a hypothetical FY2027 plan</span></p>
-        <p class="project-short">A year of Walmart planned month by month: budget against scenario, each variance explained, and cash rolled forward.</p>
+        <p class="project-context"><span>Public data</span><span>Fiscal 2027, nine months to October 31, 2026</span></p>
+        <p class="project-short">Walmart's February guidance turned into a budget by segment and quarter, then set against nine months of results to see how much of the profit beat will last.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>$734.67bn</strong><span>Budget revenue</span></div>
-          <div class="card-metric"><strong>$10.90bn</strong><span>Planning free cash flow</span></div>
-          <div class="card-metric"><strong>$21.63bn</strong><span>Ending cash</span></div>
+          <div class="card-metric"><strong>+$1,055m</strong><span>Profit against budget</span></div>
+          <div class="card-metric"><strong>$51m</strong><span>Underlying beat</span></div>
+          <div class="card-metric"><strong>$4.6bn</strong><span>Capital spending over budget</span></div>
         </div>
       </article>
       <article class="project-card" data-group="corporate-finance" data-reveal>
         <div class="project-topline">
           <span class="project-category">Corporate finance</span>
-          <span class="verdict-pill positive">The base case retains €6.48bn after a 40% distribution</span>
+          <span class="verdict-pill positive">The spin-off leaves net cash and about €24bn of room to borrow</span>
         </div>
         <h4><a href="cases/siemens-corporate-finance.html">Siemens Corporate Finance and Capital Allocation</a></h4>
-        <p class="project-context"><span>Academic group project</span><span>FY2025 reported base; Q3 FY2026 results published August 6, 2026</span></p>
-        <p class="project-short">How much of what Siemens earns goes back to shareholders, and how much it keeps to spend on itself.</p>
+        <p class="project-context"><span>Public data</span><span>Fiscal 2026 results; prices at December 23, 2026</span></p>
+        <p class="project-short">Siemens plans to hand 34% of Healthineers to its shareholders and get about €12bn of loans repaid. This works out how much it could then borrow, and what the money is best spent on.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>€84.42bn</strong><span>FY2026E revenue proxy</span></div>
-          <div class="card-metric"><strong>€10.80bn</strong><span>FY2026E free cash flow</span></div>
-          <div class="card-metric"><strong>€6.48bn</strong><span>Retained free cash flow</span></div>
+          <div class="card-metric"><strong>€23.7bn</strong><span>Room to borrow</span></div>
+          <div class="card-metric"><strong>€4.3bn</strong><span>Industrial net cash</span></div>
+          <div class="card-metric"><strong>+2.1%</strong><span>Gain from a €10bn buyback</span></div>
         </div>
       </article>
       </div>
@@ -494,35 +494,35 @@
           <p class="section-kicker">07</p>
           <h3>Portfolio management, risk and sustainable investing</h3>
         </div>
-        <p>Allocation, drawdown, factor, climate and asset-liability analysis.</p>
+        <p>Attribution, risk, stress tests, pension funding and climate analysis.</p>
       </div>
       <div class="projects-grid">
       <article class="project-card" data-group="portfolio-risk" data-reveal>
         <div class="project-topline">
           <span class="project-category">Portfolio management</span>
-          <span class="verdict-pill caution">A method case on synthetic data, not a track record</span>
+          <span class="verdict-pill neutral">Foreign shares explain why the fund trailed a plain 60/40</span>
         </div>
-        <h4><a href="cases/portfolio-management.html">Multi-Asset Portfolio and Risk</a></h4>
-        <p class="project-context"><span>Synthetic index levels</span><span>Monthly, January 31, 2021 to June 30, 2026</span></p>
-        <p class="project-short">Six synthetic proxies stand in for real asset classes to work through return, drawdown, tracking risk, correlation and contribution.</p>
+        <h4><a href="cases/portfolio-management.html">Multi-Asset Portfolio Attribution and Risk</a></h4>
+        <p class="project-context"><span>Public data</span><span>Seven years to October 31, 2026</span></p>
+        <p class="project-short">Seven years of a $3.9bn 60/40 fund rebuilt from its SEC filings: what drove the return, where the risk sits, and what a smaller share weight does on J.P. Morgan's forecasts.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>12.82%</strong><span>Modeled annualized return</span></div>
-          <div class="card-metric"><strong>7.32%</strong><span>Modeled annualized volatility</span></div>
-          <div class="card-metric"><strong>1.22</strong><span>Modeled Sharpe ratio</span></div>
+          <div class="card-metric"><strong>8.0%</strong><span>Fund return</span></div>
+          <div class="card-metric"><strong>9.7%</strong><span>Plain 60/40</span></div>
+          <div class="card-metric"><strong>86%</strong><span>Risk from shares</span></div>
         </div>
       </article>
       <article class="project-card" data-group="portfolio-risk" data-reveal>
         <div class="project-topline">
-          <span class="project-category">Sustainable finance and investment management</span>
-          <span class="verdict-pill caution">The return-seeking mix raises the carbon-intensity proxy</span>
+          <span class="project-category">Sustainable finance and ALM</span>
+          <span class="verdict-pill neutral">About £4.8bn can go back at a 10% chance of a deficit in six years</span>
         </div>
-        <h4><a href="cases/sustainable-finance.html">Sustainable Portfolio and ALM Review</a></h4>
-        <p class="project-context"><span>Hypothetical pension scheme</span><span>2026 long-term capital-market assumptions; sources through July 20, 2026</span></p>
-        <p class="project-short">A pension scheme reaching for return, with the expected gain set against volatility, downside risk, the carbon it picks up and where the funded ratio ends up.</p>
+        <h4><a href="cases/sustainable-finance.html">USS Pension Surplus and Climate Review</a></h4>
+        <p class="project-context"><span>Public data</span><span>Valuation at March 31, 2026</span></p>
+        <p class="project-short">The UK universities' pension scheme has a £16.9bn surplus. This tests how much could go back to members and employers, how the investment mix changes the risk, and what a carbon price would cost.</p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
-          <div class="card-metric"><strong>111.25</strong><span>Current WACI</span></div>
-          <div class="card-metric"><strong>129.85</strong><span>Return-seeking WACI</span></div>
-          <div class="card-metric"><strong>55.62</strong><span>2030 target WACI</span></div>
+          <div class="card-metric"><strong>£16.9bn</strong><span>Surplus</span></div>
+          <div class="card-metric"><strong>£4.8bn</strong><span>Can be given back</span></div>
+          <div class="card-metric"><strong>5%</strong><span>Chance of a deficit</span></div>
         </div>
       </article>
       </div>

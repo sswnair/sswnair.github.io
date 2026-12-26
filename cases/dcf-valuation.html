@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I valued Apple from forecast unlevered cash flow using Gordon-growth and exit-multiple terminal values, then reconciled enterprise value to equity value.">
+  <meta name="description" content="A ten-year Apple DCF in three cases, with a reverse DCF that shows the growth and return built into the market price.">
   <meta name="theme-color" content="#0b1f33">
   <meta property="og:title" content="Apple DCF Valuation | Sanjay Nair, CFA">
-  <meta property="og:description" content="I valued Apple from forecast unlevered cash flow using Gordon-growth and exit-multiple terminal values, then reconciled enterprise value to equity value.">
+  <meta property="og:description" content="A ten-year Apple DCF in three cases, with a reverse DCF that shows the growth and return built into the market price.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sswnair.github.io/cases/dcf-valuation.html">
   <meta property="og:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Sanjay Nair, CFA finance portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Apple DCF Valuation | Sanjay Nair, CFA">
-  <meta name="twitter:description" content="I valued Apple from forecast unlevered cash flow using Gordon-growth and exit-multiple terminal values, then reconciled enterprise value to equity value.">
+  <meta name="twitter:description" content="A ten-year Apple DCF in three cases, with a reverse DCF that shows the growth and return built into the market price.">
   <meta name="twitter:image" content="https://sswnair.github.io/assets/social-card.jpg?v=3">
   <title>Apple DCF Valuation | Sanjay Nair, CFA</title>
   <link rel="canonical" href="https://sswnair.github.io/cases/dcf-valuation.html">
@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Apple DCF Valuation","description":"I valued Apple from forecast unlevered cash flow using Gordon-growth and exit-multiple terminal values, then reconciled enterprise value to equity value.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/dcf-valuation.html","about":"Apple","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Apple DCF Valuation","description":"A ten-year Apple DCF in three cases, with a reverse DCF that shows the growth and return built into the market price.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/dcf-valuation.html","about":"Apple","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -53,37 +53,37 @@
           <div>
             <p class="case-eyebrow">Equity valuation · Apple</p>
             <h1>Apple DCF Valuation</h1>
-            <p class="case-summary">Unlevered cash flow projected forward, two terminal values, then the walk from enterprise value down to equity, and why the answer lands so far below the market.</p>
-            <p class="case-context"><span>Public data</span><span>FY2025 financial base; July 27, 2026 share price</span></p>
+            <p class="case-summary">Ten years of Apple cash flows in three cases, discounted at 9.8%, then run backward to see how much growth the share price needs.</p>
+            <p class="case-context"><span>Public data</span><span>FY2026 10-K; share price at December 24, 2026</span></p>
           </div>
           <aside class="decision-card" aria-label="Valuation question">
             <span>Valuation question</span>
-            <p>What share value is supported by the model's cash-flow forecast and terminal assumptions?</p>
+            <p>What is Apple worth on its own cash flows, and what does the market price assume?</p>
           </aside>
         </div>
         <div class="case-metrics">
     <div class="case-metric">
-      <strong>$127.64</strong>
-      <span>Implied share price</span>
-      <em>Selected terminal methods</em>
+      <strong>$177.50</strong>
+      <span>Value per share</span>
+      <em>Weighted average of three cases</em>
     </div>
 
     <div class="case-metric">
-      <strong>$336.91</strong>
-      <span>Market price</span>
-      <em>July 27, 2026 close</em>
+      <strong>$345.67</strong>
+      <span>Share price</span>
+      <em>December 24, 2026</em>
     </div>
 
     <div class="case-metric">
-      <strong>62.1%</strong>
-      <span>Discount to market</span>
-      <em>Base DCF</em>
+      <strong>14.9%</strong>
+      <span>Growth the price needs</span>
+      <em>Free cash flow, a year for ten years</em>
     </div>
 
     <div class="case-metric">
-      <strong>8.91%</strong>
+      <strong>9.8%</strong>
       <span>WACC</span>
-      <em>Base case</em>
+      <em>Growth after FY2036: 3.5%</em>
     </div>
   </div>
       </div>
@@ -93,35 +93,45 @@
       <div class="container case-layout">
         <article class="case-main">
           <section class="verdict-box">
-            <span class="verdict-label caution">The DCF supports $127.64 per share, well below the July market price</span>
-            <h2>Valuation result</h2>
-            <p>At an 8.91% WACC, the selected terminal methods produce $1.88tn of enterprise value, $1.92tn of equity value and $127.64 per share. That is 62.1% below the $336.91 price used in the case.</p><p>The Gordon-growth cases range from $90.14 to $171.82 per share. Every displayed case remains below the market input, and the result moves sharply with WACC, terminal growth and long-run margin assumptions.</p>
+            <span class="verdict-label caution">My cases average $177.50 a share against a price of $345.67</span>
+            <h2>What Apple is worth on these numbers</h2>
+            <p>The base case gives $186 a share, the downside $119 and the upside $244. At $345.67 the market is paying 86% more than my base case, and more than the upside.</p><p>Run backward, the price needs free cash flow to grow 14.9% a year for ten years. It grew 4.4% a year from FY2022 to FY2026. Someone buying at this price earns about 6.8% a year on my forecast. A 10-year Treasury at 5.0% does much of the damage: half a point off the discount rate adds about $15 a share.</p>
           </section>
 
 
 
           <section>
             <p class="section-kicker">Work completed</p>
-            <h2>How I moved from operations to value</h2>
+            <h2>How the value is built</h2>
             <div class="two-col-lists">
-              <div><h3>Valuation build</h3><ul class="clean-list"><li>Historical financials</li><li>Five-year operating forecast</li><li>Unlevered free cash flow</li><li>Cost of capital</li><li>Two terminal-value methods</li><li>Enterprise-to-equity bridge</li></ul></div>
-              <div><h3>Sensitivity work</h3><ul class="clean-list"><li>WACC and terminal growth</li><li>WACC and exit multiple</li><li>Revenue growth and EBITDA margin</li></ul></div>
+              <div><h3>Valuation build</h3><ul class="clean-list"><li>Five years of 10-K figures</li><li>Sales by product line, margins and stock pay</li><li>Downside, base and upside cases worked out side by side</li><li>Cost of capital from a 60-month beta</li><li>Terminal value that pays for its own growth</li><li>Reverse DCF for the growth and return in the price</li></ul></div>
+              <div><h3>Sensitivity work</h3><ul class="clean-list"><li>WACC and long-run growth</li><li>WACC and operating margin</li><li>What common shortcuts would do to the value</li></ul></div>
             </div>
           </section>
 
           <section>
-            <p class="section-kicker">Valuation views</p>
-            <h2>Cash flow, bridge and sensitivity</h2>
-            <p>Forecast cash flow and the equity bridge sit beside the terminal assumptions that drive the valuation range.</p>
+            <p class="section-kicker">Selected sheets</p>
+            <h2>Cases, value and sensitivity</h2>
+            <p>The three cases run side by side. The last table shows what common shortcuts would do to the answer.</p>
             <div class="gallery">
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/dcf-valuation-dashboard.png?v=20261019-1" data-lightbox-alt="Valuation, market-price comparison and equity bridge">
-      <img src="../assets/models/dcf-valuation-dashboard.png?v=20261019-1" alt="Valuation, market-price comparison and equity bridge" loading="lazy">
-      <span>01 &nbsp; Valuation, market-price comparison and equity bridge. View full size</span>
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/dcf-valuation-summary.svg?v=20261226-1" data-lightbox-alt="Value per share in three cases against the market price">
+      <img src="../assets/models/dcf-valuation-summary.svg?v=20261226-1" alt="Value per share in three cases against the market price" loading="lazy">
+      <span>01 &nbsp; Value per share in three cases against the market price. View full size</span>
     </button>
 
-    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/dcf-valuation-controls.png?v=20261019-1" data-lightbox-alt="Debt, equity value and scenario checks">
-      <img src="../assets/models/dcf-valuation-controls.png?v=20261019-1" alt="Debt, equity value and scenario checks" loading="lazy">
-      <span>02 &nbsp; Debt, equity value and scenario checks. View full size</span>
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/dcf-valuation-cases.svg?v=20261226-1" data-lightbox-alt="Downside, base and upside forecasts to FY2036">
+      <img src="../assets/models/dcf-valuation-cases.svg?v=20261226-1" alt="Downside, base and upside forecasts to FY2036" loading="lazy">
+      <span>02 &nbsp; Downside, base and upside forecasts to FY2036. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/dcf-valuation-value.svg?v=20261226-1" data-lightbox-alt="From free cash flow to enterprise value and value per share">
+      <img src="../assets/models/dcf-valuation-value.svg?v=20261226-1" alt="From free cash flow to enterprise value and value per share" loading="lazy">
+      <span>03 &nbsp; From free cash flow to enterprise value and value per share. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/models/dcf-valuation-sensitivity.svg?v=20261226-1" data-lightbox-alt="Value per share by WACC, long-run growth and margin">
+      <img src="../assets/models/dcf-valuation-sensitivity.svg?v=20261226-1" alt="Value per share by WACC, long-run growth and margin" loading="lazy">
+      <span>04 &nbsp; Value per share by WACC, long-run growth and margin. View full size</span>
     </button>
   </div>
           </section>
@@ -129,7 +139,7 @@
           <section>
             <p class="section-kicker">Valuation limits</p>
             <h2>What could change the valuation</h2>
-            <ul class="clean-list"><li>Forecasts are my assumptions and are not Apple guidance.</li><li>Terminal value is highly sensitive to WACC, terminal growth and margin assumptions.</li><li>The market price and risk inputs remain fixed at their stated July 2026 dates.</li></ul>
+            <ul class="clean-list"><li>Growth, margins, long-run growth and the case weights are my assumptions. Yellow cells mark them.</li><li>The terminal value is 56% of enterprise value.</li><li>Lower interest rates or a new source of growth would close part of the gap.</li><li>This is my own work for my portfolio and is not investment advice.</li></ul>
           </section>
 
           <section class="case-actions">
@@ -141,13 +151,13 @@
         <aside class="case-sidebar" aria-label="Case resources">
           <div class="sidebar-inner">
             <div class="side-card"><h3>Sources</h3><ul class="source-list">
-    <li><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm" target="_blank" rel="noopener noreferrer">Apple FY2025 Form 10-K</a></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/" target="_blank" rel="noopener noreferrer">Apple 10-K, FY2026</a></li>
 
-    <li><a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener noreferrer">FRED 10-year Treasury</a></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/" target="_blank" rel="noopener noreferrer">Apple 10-K, FY2025</a></li>
 
-    <li><a href="https://pages.stern.nyu.edu/~adamodar/" target="_blank" rel="noopener noreferrer">Damodaran data</a></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/" target="_blank" rel="noopener noreferrer">Apple 10-K, FY2024</a></li>
 
-    <li><a href="https://investor.apple.com/stock-price/" target="_blank" rel="noopener noreferrer">Apple stock price history</a></li>
+    <li><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm" target="_blank" rel="noopener noreferrer">Damodaran, equity risk premium</a></li>
   </ul></div>
 
           </div>
@@ -162,7 +172,7 @@
           <button class="lightbox-close" type="button" data-lightbox-close>Close</button>
         </div>
         <div class="lightbox-viewport" tabindex="0" data-lightbox-viewport>
-          <img src="../assets/models/dcf-valuation-dashboard.png?v=20261019-1" alt="" data-lightbox-image>
+          <img src="../assets/models/dcf-valuation-summary.svg?v=20261226-1" alt="" data-lightbox-image>
         </div>
       </div>
     </div>

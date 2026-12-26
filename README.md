@@ -2,7 +2,7 @@
 
 This repository hosts 22 finance case studies across corporate finance, equity research, investment banking, private markets, credit, real estate and portfolio management, and the pages for ten Python projects, each with its own repository.
 
-Each case presents its origin and model period alongside the question, structure, selected outputs, conclusion, public sources and limitations. Each case says whether it is academic work, the dissertation, or my own work on public data or hypothetical figures. Excel workbooks are kept private and are not included in this repository.
+Each case presents its origin and model period alongside the question, structure, selected outputs, conclusion, public sources and limitations. Every case is about a real company, fund, property or deal, and each says where the work came from and which public sources it uses. Excel workbooks are kept private and are not included in this repository.
 
 Project metadata and case pages are maintained as static site files.
 

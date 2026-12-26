@@ -5,92 +5,114 @@ window.portfolioProjects = [
     "title": "NEXT and JD Sports Financial Statement Analysis",
     "eyebrow": "Financial statement analysis",
     "company": "NEXT plc and JD Sports Fashion plc",
-    "decision": "Which retailer showed stronger profitability, capital efficiency and balance-sheet resilience through 2025?",
-    "short": "Two UK retailers compared over three years of accounts on margins, DuPont returns, liquidity and solvency.",
+    "decision": "Which retailer earns the better return on its capital, and does the profit turn into cash?",
+    "short": "Two UK retailers compared on what they earn on capital, where the gap in returns comes from, and how far the headline profit can be trusted.",
     "featured": true,
-    "verdict": "NEXT led JD Sports on both margin and return on equity in 2025",
+    "verdict": "NEXT earns 29% on invested capital against 10% at JD Sports",
     "verdictTone": "positive",
     "conclusion": [
-      "NEXT produced a 12.03% net margin and 41.96% return on equity in 2025, compared with 4.28% and 14.53% for JD Sports. NEXT also recorded 1.26x asset turnover versus 1.15x for JD Sports.",
-      "NEXT's return on equity fell from 61.08% in 2023 as leverage declined, while debt to assets improved from 48.10% to 33.22%. The stronger 2025 profitability therefore came with a less leveraged balance sheet, although this remains a historical comparison rather than an investment recommendation."
+      "NEXT kept 19% of sales as operating profit before one-off items over the last twelve months, against 8% at JD Sports. In the year to January 2026 the margin explains 84% of the gap in return on equity. Borrowing explains none of it, because JD carries slightly more assets for each pound of equity.",
+      "JD's headline profit needs care. It led with £852m for January 2026, 35% above the figure it reported, and the add-backs return each year. Cash does back the profit at both, with free cash flow at 89% of profit for NEXT and 98% for JD. The shares trade at 18.1 and 7.5 times this year's earnings. JD is cheap for a reason: it has cut its forecast twice in four months."
     ],
     "metrics": [
       [
-        "NEXT net margin",
-        "12.03%",
-        "FY2025"
+        "NEXT return on capital",
+        "29.2%",
+        "After tax, last twelve months"
       ],
       [
-        "JD Sports net margin",
-        "4.28%",
-        "FY2025"
+        "JD Sports return on capital",
+        "9.5%",
+        "After tax, last twelve months"
       ],
       [
-        "NEXT return on equity",
-        "41.96%",
-        "FY2025"
+        "JD headline above reported",
+        "35%",
+        "Profit before tax, January 2026"
       ],
       [
-        "NEXT debt to assets",
-        "33.22%",
-        "FY2025"
+        "Price / earnings",
+        "18.1x and 7.5x",
+        "NEXT and JD, this year's forecast"
       ]
     ],
     "architecture": [
-      "Income statement and margin review",
-      "Balance-sheet and cash-flow review",
-      "Three-part DuPont analysis",
-      "Liquidity and solvency ratios",
-      "Source and arithmetic checks"
+      "Five income periods and six balance sheets for each company",
+      "Margins, debt, interest cover and inventory days",
+      "Return on equity split into five steps",
+      "Return on invested capital, worked out from both sides of the balance sheet",
+      "NEXT's loan book separated from its shops",
+      "Cash conversion, accruals and the Beneish M-score"
     ],
     "tested": [
-      "Reporting-period alignment",
-      "Adjusted versus reported measures",
-      "Ratio and DuPont tie-outs"
+      "Profit, assets and net debt against the published accounts",
+      "JD's free cash flow against its own £462m",
+      "NEXT's earnings per share against its own forecast"
     ],
     "risks": [
-      "NEXT and JD Sports do not report every measure on the same basis or on identical fiscal calendars.",
-      "Lease accounting, adjusted measures and business mix affect the comparison.",
-      "The analysis is historical and does not forecast either retailer."
+      "The two companies define one-off items in different ways. I follow each company's own disclosure.",
+      "NEXT lends to its customers, so part of its debt and profit belongs to a loan book.",
+      "The value of options held by JD's minority owners moves its profit every year. I leave that out of operating profit.",
+      "This is my own reading of the accounts and is not investment advice."
     ],
     "sources": [
       [
-        "NEXT 2024/25 reports and presentations",
-        "https://www.nextplc.co.uk/investors/reports-and-presentations/2024-25"
+        "NEXT results, year to January 2026",
+        "https://www.nextplc.co.uk/~/media/Files/N/next-plc-v4/documents/2026/year-end-results-january2026.pdf"
       ],
       [
-        "JD Sports reports and presentations",
-        "https://www.jdplc.com/investors/reports-presentations/"
+        "NEXT half-year results, July 2026",
+        "https://www.nextplc.co.uk/~/media/Files/N/next-plc-v4/documents/2026/half-year-results-july2026.pdf"
+      ],
+      [
+        "NEXT trading statement, November 2026",
+        "https://www.nextplc.co.uk/~/media/Files/N/next-plc-v4/documents/2026/trading-statement-nov-26.pdf"
+      ],
+      [
+        "JD Sports full-year results 2025/26",
+        "https://www.jdplc.com/wp-content/uploads/2026/05/20260507-2025_26-Full-year-results_RNS_vF.pdf"
+      ],
+      [
+        "JD Sports half-year results 2026/27",
+        "https://www.jdplc.com/half-year-results-2026-27/"
+      ],
+      [
+        "JD Sports trading statement, November 2026",
+        "https://www.jdplc.com/q3-2026-27-trading-statement/"
       ]
     ],
     "images": [
       [
-        "assets/models/financial-statement-analysis-comparison.png",
-        "2025 DuPont comparison for NEXT and JD Sports"
+        "assets/models/financial-statement-analysis-summary.svg",
+        "Summary of margins, returns, debt and price multiples"
       ],
       [
-        "assets/models/financial-statement-analysis-liquidity.png",
-        "NEXT liquidity trend and JD Sports comparison"
+        "assets/models/financial-statement-analysis-dupont.svg",
+        "Return on equity in five steps, and where the gap comes from"
       ],
       [
-        "assets/models/financial-statement-analysis-solvency.png",
-        "NEXT solvency and interest-coverage trend"
+        "assets/models/financial-statement-analysis-roic.svg",
+        "Return on invested capital for both companies"
+      ],
+      [
+        "assets/models/financial-statement-analysis-cash-quality.svg",
+        "Cash conversion, accruals and headline profit against reported"
       ]
     ],
-    "findingTitle": "What the comparison shows",
-    "contribution": "This was an academic team assignment. I present the submitted result as team work because ownership was not tracked by section.",
+    "findingTitle": "What the accounts show",
+    "contribution": "This began as a team assignment during my MSc. The model on this page is a full rebuild from December 2026, using the two companies' own reports.",
     "contributionKicker": "Project context",
-    "contributionTitle": "Team assignment",
-    "architectureTitle": "Analysis completed",
-    "testedTitle": "Comparability checks",
+    "contributionTitle": "Where it started",
+    "architectureTitle": "Analysis",
+    "testedTitle": "Checks",
     "limitsTitle": "Limits to the comparison",
-    "buildTitle": "What the team compared",
-    "outputsKicker": "Selected exhibits",
-    "outputsTitle": "Ratio and DuPont exhibits",
-    "outputsIntro": "Side-by-side ratios isolate the profitability gap; the solvency trend shows how NEXT's balance sheet changed.",
+    "buildTitle": "How I compared them",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Ratios, returns and cash",
+    "outputsIntro": "The five-step sheet shows how much of the gap comes from margin. The cash sheet shows what JD adds back to reach its headline profit.",
     "limitsKicker": "Comparison limits",
-    "basis": "Academic group project",
-    "asOf": "FY2023 to FY2025 annual reports; sources accessed August 25, 2026"
+    "basis": "Public data",
+    "asOf": "Accounts to August 1, 2026; prices at December 24, 2026"
   },
   {
     "id": "three-statement",
@@ -98,186 +120,215 @@ window.portfolioProjects = [
     "title": "Microsoft Three-Statement Model",
     "eyebrow": "Integrated financial modeling",
     "company": "Microsoft",
-    "decision": "How do segment growth, margins, working capital and capital expenditure flow through the three statements?",
-    "short": "Segment assumptions carried through the income statement, balance sheet and cash flow, to see what happens to cash as capex keeps climbing.",
+    "decision": "What does capital spending on this scale do to Microsoft's margins, cash flow and return on capital?",
+    "short": "Microsoft's income statement, balance sheet and cash flow carried to 2031, to see what more than $200bn of capital spending a year does to margins, cash and returns.",
     "featured": true,
-    "verdict": "The FY2025 forecast reaches $158.03bn of free cash flow in 2030 and ends with net cash",
-    "verdictTone": "positive",
+    "verdict": "Free cash flow falls to $41bn in FY2027 before it recovers",
+    "verdictTone": "caution",
     "conclusion": [
-      "In this FY2025-vintage planning case, revenue grows from $281.72bn in FY2025A to $428.36bn in FY2030E. Free cash flow reaches $158.03bn after correcting the scenario drivers and cash-flow assumption references.",
-      "The case ends FY2030E with $36.41bn of cash and $8.79bn of debt. Balance-sheet, cash-flow, retained-earnings, debt and working-capital controls reconcile across every displayed period."
+      "Capital spending, leases included, goes from $141bn in FY2026 to $207bn in FY2027. Depreciation follows it, and gross margin slips from 67.9% to 64.8% by FY2028. Operating margin still edges up to 48.0%, because operating expenses grow more slowly than revenue.",
+      "Free cash flow drops to $41bn in FY2027, 27% of net income. Count leased data centers as spending and it is $12bn. By FY2031 free cash flow is back to $232bn, but return on invested capital settles at 28%, down from 33%. My FY2027 earnings of $20.05 a share are 3 cents below the average analyst estimate."
     ],
     "metrics": [
       [
-        "FY2030E revenue",
-        "$428.36bn",
-        "FY2025-vintage forecast"
+        "FY2027E revenue",
+        "$396.1bn",
+        "19.4% above FY2026"
       ],
       [
-        "FY2030E free cash flow",
-        "$158.03bn",
-        "FY2025-vintage forecast"
+        "FY2027E free cash flow",
+        "$41.0bn",
+        "$67.0bn in FY2026"
       ],
       [
-        "FY2030E ending cash",
-        "$36.41bn",
-        "FY2025-vintage forecast"
+        "FY2027E earnings per share",
+        "$20.05",
+        "Analysts' average: $20.08"
       ],
       [
-        "FY2030E ending debt",
-        "$8.79bn",
-        "FY2025-vintage forecast"
+        "Return on invested capital",
+        "28.1%",
+        "FY2031E, from 33.0% in FY2026"
       ]
     ],
     "architecture": [
-      "Segment revenue drivers",
-      "Margin and operating-cost assumptions",
-      "Working capital",
-      "Capital expenditure and depreciation",
-      "Debt, cash and equity",
-      "Integrated statements and balance checks"
+      "Revenue in three cases: slower demand, base and stronger demand",
+      "Capital spending, finance leases and depreciation",
+      "Working capital, unearned revenue and deferred tax",
+      "Buybacks, dividends and share count",
+      "New bonds when cash falls below a set minimum",
+      "Three linked statements for eight fiscal years"
     ],
     "tested": [
-      "Cloud growth and margin",
-      "Capital expenditure intensity",
-      "Cash flow and balance-sheet tie-outs"
+      "Balance sheet and cash tie in every year",
+      "Reported years against the 10-K totals",
+      "The September 2026 quarter against the full-year forecast"
     ],
     "risks": [
-      "Cloud demand and data-center capital spending may not follow the assumed path.",
-      "Other long-term liabilities are used as a residual forecast category in this simplified public-data model.",
-      "FY2026E is an archived analyst scenario, not current actual results.",
-      "Forecast assumptions are analytical estimates rather than Microsoft guidance."
+      "Everything rests on demand for AI capacity. The slower case shows what happens to returns if it fades.",
+      "Microsoft changed its segments in September 2026 and has not restated full years, so I forecast from the split between products and services.",
+      "No gains or losses on the OpenAI stake are forecast.",
+      "The forecast is mine and is not Microsoft guidance."
     ],
     "sources": [
       [
-        "Microsoft FY2025 annual report",
-        "https://www.microsoft.com/investor/reports/ar25/"
+        "Microsoft 10-K, FY2026",
+        "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/"
       ],
       [
-        "Microsoft FY2024 annual report",
-        "https://www.microsoft.com/investor/reports/ar24/"
+        "Microsoft 10-K, FY2025",
+        "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/"
+      ],
+      [
+        "Microsoft 10-Q, September 2026",
+        "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/"
+      ],
+      [
+        "Microsoft earnings call, October 2026",
+        "https://stockanalysis.com/stocks/msft/transcripts/718712-q1-2027/"
       ]
     ],
     "images": [
       [
-        "assets/models/three-statement-dashboard.png",
-        "Revenue, free cash flow, cash and leverage summary"
+        "assets/models/three-statement-summary.svg",
+        "Forecast summary with capital spending, margins and return on capital"
       ],
       [
-        "assets/models/three-statement-forecast.png",
-        "Integrated forecast output through FY2030E"
+        "assets/models/three-statement-income-statement.svg",
+        "Income statement from FY2024 to FY2031"
       ],
       [
-        "assets/models/three-statement-controls.png",
-        "Statement, debt and working-capital controls"
+        "assets/models/three-statement-balance-sheet.svg",
+        "Balance sheet from FY2024 to FY2031"
+      ],
+      [
+        "assets/models/three-statement-cash-flow.svg",
+        "Cash flow statement and free cash flow after leases"
       ]
     ],
-    "findingTitle": "Forecast result",
+    "findingTitle": "What the forecast says",
     "architectureTitle": "Linked schedules",
-    "testedTitle": "Model controls",
-    "limitsTitle": "Forecast risks",
+    "testedTitle": "Model checks",
+    "limitsTitle": "What could change the forecast",
     "buildTitle": "How the statements link",
-    "outputsKicker": "Forecast views",
-    "outputsTitle": "Forecast, cash flow and control views",
-    "outputsIntro": "Operating assumptions flow through to cash generation, with a separate control view for the statement tie-outs.",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "The summary and the three statements",
+    "outputsIntro": "Blue cells are typed inputs, black cells are formulas and green cells link to another sheet.",
     "limitsKicker": "Forecast limits",
     "basis": "Public data",
-    "asOf": "FY2025 reported base, forecast through FY2030E"
+    "asOf": "FY2026 10-K and the September 2026 quarter; forecast to FY2031"
   },
   {
     "id": "budgeting-fpa",
     "group": "corporate-finance",
     "title": "Walmart Budget, Variance and Cash Forecast",
     "eyebrow": "Budgeting and FP&A",
-    "company": "Walmart benchmark case",
-    "decision": "Does the annual plan fund operations and maintain liquidity after working-capital movements and capital expenditure?",
-    "short": "A year of Walmart planned month by month: budget against scenario, each variance explained, and cash rolled forward.",
+    "company": "Walmart",
+    "decision": "Walmart is ahead of budget after nine months. How much of that will last, and where will the year end?",
+    "short": "Walmart's February guidance turned into a budget by segment and quarter, then set against nine months of results to see how much of the profit beat will last.",
     "featured": false,
-    "verdict": "The downside plan still ends with $14.98bn of cash",
-    "verdictTone": "positive",
+    "verdict": "Profit is $1,055m ahead of budget, and $51m of that is underlying",
+    "verdictTone": "caution",
     "conclusion": [
-      "The FY2027 base plan produces $734.67bn of revenue, $29.39bn of operating income and $10.90bn of planning free cash flow. Ending cash reaches $21.63bn.",
-      "The downside still generates $4.25bn of planning free cash flow and ends with $14.98bn of cash, while the upside reaches $16.07bn and $26.79bn. The first-half comparison is a modeled operating scenario, not reported monthly actuals."
+      "Adjusted operating income for the nine months to October 2026 is $24.8bn against a budget of $23.8bn. Tariff refunds gave about $584m of the difference and a weaker dollar gave $419m. What is left is 0.2% of the budget.",
+      "Cash is the weak spot. Capital spending is already $4.6bn over budget, so I expect free cash flow to end the year about $4.2bn short even with profit ahead. My forecast for adjusted earnings is $2.89 a share, against $2.83 in the budget and November guidance of $2.84 to $2.89."
     ],
     "metrics": [
       [
-        "Budget revenue",
-        "$734.67bn",
-        "FY2027 base plan"
+        "Profit against budget",
+        "+$1,055m",
+        "Adjusted operating income, nine months"
       ],
       [
-        "Planning free cash flow",
-        "$10.90bn",
-        "FY2027 base plan"
+        "Underlying beat",
+        "$51m",
+        "Without tariff refunds and currency"
       ],
       [
-        "Ending cash",
-        "$21.63bn",
-        "FY2027 base plan"
+        "Capital spending over budget",
+        "$4.6bn",
+        "Nine months"
       ],
       [
-        "Downside ending cash",
-        "$14.98bn",
-        "Hypothetical plan"
+        "Full-year earnings per share",
+        "$2.89",
+        "My forecast; budget $2.83"
       ]
     ],
     "architecture": [
-      "Annual budget",
-      "Monthly revenue and margin drivers",
-      "First-half scenario comparison",
-      "Working capital",
-      "Capital expenditure",
-      "Rolling cash forecast"
+      "February guidance spread by segment and quarter",
+      "Results adjusted for one-off items the way Walmart does it",
+      "Variances by segment, line and quarter",
+      "Profit bridge: sales, gross margin, other income and operating costs",
+      "U.S. sales split into transactions and average ticket",
+      "Fourth-quarter forecast, cash flow and working capital"
     ],
     "tested": [
-      "Revenue and EBITDA variance",
-      "Working-capital timing",
-      "Minimum cash and year-end liquidity"
+      "Sales, profit and earnings per share against each earnings release",
+      "The bridge from budget to reported operating income",
+      "Budget and outlook inside Walmart's published ranges"
     ],
     "risks": [
-      "The first-half comparison is a modeled reference scenario, not reported monthly actuals.",
-      "Working-capital timing and capital expenditure can move monthly cash sharply.",
-      "Public Walmart data anchors the annual case, while the monthly planning assumptions are hypothetical and are not company guidance."
+      "Walmart does not publish a budget. I use its guidance of February 19, 2026, the plan it gave investors.",
+      "The split by segment and quarter is mine and follows last year's pattern.",
+      "The tariff refund is worked out from what Walmart said about growth with and without it, so it is approximate.",
+      "The fourth quarter is my forecast."
     ],
     "sources": [
       [
-        "Walmart FY2026 Form 10-K",
-        "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-26-000055/wmt-20260131.htm"
+        "Walmart release, Q4 fiscal 2026",
+        "https://www.sec.gov/Archives/edgar/data/104169/000010416926000032/"
       ],
       [
-        "Walmart FY2027 guidance",
-        "https://stock.walmart.com/sec-filings/all-sec-filings/content/0000104169-26-000032/earningsreleasefy26q4.htm"
+        "Walmart release, Q1 fiscal 2027",
+        "https://www.sec.gov/Archives/edgar/data/104169/000010416926000095/"
       ],
       [
-        "Walmart balance sheet",
-        "https://stock.walmart.com/financial-information/balance-sheet"
+        "Walmart release, Q2 fiscal 2027",
+        "https://www.sec.gov/Archives/edgar/data/104169/000010416926000145/"
+      ],
+      [
+        "Walmart release, Q3 fiscal 2027",
+        "https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/"
+      ],
+      [
+        "Walmart 10-K, fiscal 2026",
+        "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/"
+      ],
+      [
+        "Walmart 10-Q, October 2026",
+        "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/"
       ]
     ],
     "images": [
       [
-        "assets/models/budgeting-fpa-dashboard.png",
-        "FY2027 plan and monthly cash path"
+        "assets/models/budgeting-fpa-summary.svg",
+        "Nine months against budget and the full-year outlook"
       ],
       [
-        "assets/models/budgeting-fpa-scenarios.png",
-        "Downside, base and upside cash outcomes"
+        "assets/models/budgeting-fpa-variance.svg",
+        "Actual against budget by segment and quarter"
       ],
       [
-        "assets/models/budgeting-fpa-variance.png",
-        "Budget versus first-half modeled scenario"
+        "assets/models/budgeting-fpa-profit-bridge.svg",
+        "Bridge from budget to actual profit"
+      ],
+      [
+        "assets/models/budgeting-fpa-cash-and-capex.svg",
+        "Capital spending, cash flow and working capital against budget"
       ]
     ],
-    "findingTitle": "Plan result",
+    "findingTitle": "What the variances show",
     "architectureTitle": "Planning schedules",
-    "testedTitle": "Management checks",
-    "limitsTitle": "What would move the cash plan",
-    "buildTitle": "How the plan rolls forward",
-    "outputsKicker": "Planning views",
-    "outputsTitle": "Budget, variance and cash views",
-    "outputsIntro": "The annual plan sits beside the first-half modeled scenario and the monthly cash path.",
+    "testedTitle": "Checks",
+    "limitsTitle": "Limits to the budget",
+    "buildTitle": "How the variances are explained",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Budget, variances and cash",
+    "outputsIntro": "The bridge splits the profit beat by segment into sales, gross margin, other income, costs and currency.",
     "limitsKicker": "Planning limits",
-    "basis": "Walmart's public figures",
-    "asOf": "FY2026 reported base and a hypothetical FY2027 plan"
+    "basis": "Public data",
+    "asOf": "Fiscal 2027, nine months to October 31, 2026"
   },
   {
     "id": "siemens-corporate-finance",
@@ -285,93 +336,114 @@ window.portfolioProjects = [
     "title": "Siemens Corporate Finance and Capital Allocation",
     "eyebrow": "Corporate finance",
     "company": "Siemens",
-    "decision": "Can Siemens fund strategic investment and shareholder returns while protecting cash generation?",
-    "short": "How much of what Siemens earns goes back to shareholders, and how much it keeps to spend on itself.",
+    "decision": "After the Healthineers spin-off, how much could Siemens borrow, and what should it do with the room?",
+    "short": "Siemens plans to hand 34% of Healthineers to its shareholders and get about €12bn of loans repaid. This works out how much it could then borrow, and what the money is best spent on.",
     "featured": false,
-    "verdict": "The base case retains €6.48bn after a 40% distribution",
+    "verdict": "The spin-off leaves net cash and about €24bn of room to borrow",
     "verdictTone": "positive",
     "conclusion": [
-      "At 7% comparable growth, a 15.5% Industrial Business margin and 0.85x cash conversion, the base case produces a €84.42bn revenue proxy and €10.80bn of free cash flow. A 40% distribution leaves €6.48bn of retained free cash flow.",
-      "The decision rule is explicit: if comparable growth falls below 3% or Industrial Business margin falls below 13.5%, reduce discretionary distributions and pace acquisitions. The severe downside produces €5.98bn of free cash flow."
+      "Healthineers repays about €12bn of loans. That turns €4.8bn of industrial net debt into net cash of €4.3bn by September 2027. On my plan Siemens could borrow €23.7bn more by fiscal 2028 and stay inside its own limit of 1.5 times EBITDA and S&P's level for the AA- rating. That is 13% of its market value after the spin-off.",
+      "A further €10bn buyback would add 2.1% to fiscal 2028 earnings per share. That is modest, because the shares trade at 23 times earnings. Growth looks like the better use: the remaining businesses earned 17.6% on capital in fiscal 2026 against a cost of about 9.9%. The market already expects a lot, since the price needs free cash flow to grow 5.3% a year forever."
     ],
     "metrics": [
       [
-        "FY2026E revenue proxy",
-        "€84.42bn",
-        "Base case"
+        "Room to borrow",
+        "€23.7bn",
+        "Fiscal 2028, inside both limits"
       ],
       [
-        "FY2026E free cash flow",
-        "€10.80bn",
-        "Base case"
+        "Industrial net cash",
+        "€4.3bn",
+        "September 2027E"
       ],
       [
-        "Retained free cash flow",
-        "€6.48bn",
-        "After 40% distribution"
+        "Gain from a €10bn buyback",
+        "+2.1%",
+        "Fiscal 2028 earnings per share"
       ],
       [
-        "Severe downside FCF",
-        "€5.98bn",
-        "0% growth, 12% margin"
+        "Cost of capital",
+        "9.9%",
+        "Return on capital: 17.6%"
       ]
     ],
     "architecture": [
-      "Reported FY2025 base",
-      "FY2026 operating scenarios",
-      "Free-cash-flow conversion",
-      "Distribution capacity",
-      "Retained cash and investment capacity"
+      "Four years of results, with and without Healthineers",
+      "Cost of capital at different levels of debt",
+      "Forecast to fiscal 2029 for the three remaining businesses",
+      "Spin-off: loans repaid and value handed to shareholders",
+      "Net debt after dividends, buybacks and acquisitions",
+      "Room to borrow under Siemens' limit and S&P's"
     ],
     "tested": [
-      "Revenue growth",
-      "Industrial Business margin",
-      "Cash conversion",
-      "Distribution rate"
+      "Net debt, profit and ROCE against the annual report",
+      "Fiscal 2027 inside company guidance and S&P's EBITDA range",
+      "Buybacks of €5bn to €20bn"
     ],
     "risks": [
-      "Comparable growth is applied to FY2025 group revenue as a planning proxy, so currency and portfolio effects can create a gap to reported revenue.",
-      "Cash conversion, distribution rates and investment allocations are analytical cases rather than Siemens policy.",
-      "Integration costs and working-capital pressure can reduce cash available for acquisitions and shareholder returns."
+      "Shareholders vote on the spin-off in February 2027. Everything after that date assumes it goes ahead.",
+      "Healthineers owes €13.9bn but may repay less than face value. I use the €12bn Siemens shows in its presentation.",
+      "Growth and margins after fiscal 2027 are my assumptions.",
+      "This is a study of the balance sheet and is not investment advice."
     ],
     "sources": [
       [
-        "Siemens FY2025 results",
-        "https://press.siemens.com/global/en/pressrelease/earnings-release-and-financial-results-q4-fy-2025"
+        "Siemens Annual Financial Report, fiscal 2026",
+        "https://assets.new.siemens.com/siemens/assets/api/uuid:314c9563-af4a-46dd-9a40-542ee9913955/Annual-Financial-Report-FY2026.pdf"
       ],
       [
-        "Siemens Q3 FY2026 results",
-        "https://press.siemens.com/global/en/pressrelease/earnings-release-and-financial-results-q3-fy-2026"
+        "Siemens Q4 earnings release",
+        "https://assets.new.siemens.com/siemens/assets/api/uuid:16651110-e5c9-4b73-91bd-e6fa7217c75f/2026-q4-earnings-release-en.pdf"
+      ],
+      [
+        "Siemens results presentation",
+        "https://assets.new.siemens.com/siemens/assets/api/uuid:9ae98ef3-c21e-4485-906c-6d4264960796/4-and-Full-Year-FY-2026-Presentation.pdf"
+      ],
+      [
+        "Spin-off agreement",
+        "https://www.siemens-healthineers.com/press/releases/separation"
+      ],
+      [
+        "Siemens Healthineers Annual Report 2026",
+        "https://assets.new.siemens.com/siemens/assets/api/uuid:3439fcfc-9d6b-483c-add4-c25966096117/siemens-healthineers-ir-annual-report-2026.pdf"
+      ],
+      [
+        "Damodaran, equity risk premium",
+        "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm"
       ]
     ],
     "images": [
       [
-        "assets/models/siemens-corporate-finance-summary.png",
-        "FY2026 operating and capital-allocation conclusion"
+        "assets/models/siemens-corporate-finance-summary.svg",
+        "Summary of net debt, earnings and room to borrow"
       ],
       [
-        "assets/models/siemens-corporate-finance-scenarios.png",
-        "Severe downside, downside, base and upside cases"
+        "assets/models/siemens-corporate-finance-outlook.svg",
+        "Forecast for the three remaining businesses"
       ],
       [
-        "assets/models/siemens-corporate-finance-capital-allocation.png",
-        "Distributions, retained cash and investment capacity"
+        "assets/models/siemens-corporate-finance-spin-off.svg",
+        "What the spin-off does to net debt and the share price"
+      ],
+      [
+        "assets/models/siemens-corporate-finance-capital-plan.svg",
+        "Net debt plan, borrowing limits and extra buybacks"
       ]
     ],
-    "findingTitle": "Scenario result",
-    "contribution": "This was an academic team assignment. I present the submitted result as team work because ownership was not tracked by section.",
+    "findingTitle": "What the spin-off changes",
+    "contribution": "This began as a team assignment during my MSc. The model on this page is a full rebuild from December 2026, using Siemens' own reports.",
     "contributionKicker": "Project context",
-    "contributionTitle": "Team assignment",
-    "architectureTitle": "Scenario build",
-    "testedTitle": "Decision tests",
-    "limitsTitle": "What could weaken cash capacity",
-    "buildTitle": "How the cash capacity was framed",
-    "outputsKicker": "Scenario views",
-    "outputsTitle": "Base case and downside exhibits",
-    "outputsIntro": "Operating cases feed the free-cash-flow bridge, distributions and cash left for strategic investment.",
+    "contributionTitle": "Where it started",
+    "architectureTitle": "Analysis",
+    "testedTitle": "Checks",
+    "limitsTitle": "What the plan depends on",
+    "buildTitle": "How I sized the room to borrow",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Forecast, spin-off and capital plan",
+    "outputsIntro": "The capital plan shows net debt after dividends, buybacks and acquisitions, and what an extra buyback does to earnings per share.",
     "limitsKicker": "Capital allocation limits",
-    "basis": "Academic group project",
-    "asOf": "FY2025 reported base; Q3 FY2026 results published August 6, 2026"
+    "basis": "Public data",
+    "asOf": "Fiscal 2026 results; prices at December 23, 2026"
   },
   {
     "id": "dcf-valuation",
@@ -379,438 +451,443 @@ window.portfolioProjects = [
     "title": "Apple DCF Valuation",
     "eyebrow": "Equity valuation",
     "company": "Apple",
-    "decision": "What share value is supported by the model's cash-flow forecast and terminal assumptions?",
-    "short": "Unlevered cash flow projected forward, two terminal values, then the walk from enterprise value down to equity, and why the answer lands so far below the market.",
+    "decision": "What is Apple worth on its own cash flows, and what does the market price assume?",
+    "short": "Ten years of Apple cash flows in three cases, discounted at 9.8%, then run backward to see how much growth the share price needs.",
     "featured": true,
-    "verdict": "The DCF supports $127.64 per share, well below the July market price",
+    "verdict": "My cases average $177.50 a share against a price of $345.67",
     "verdictTone": "caution",
     "conclusion": [
-      "At an 8.91% WACC, the selected terminal methods produce $1.88tn of enterprise value, $1.92tn of equity value and $127.64 per share. That is 62.1% below the $336.91 price used in the case.",
-      "The Gordon-growth cases range from $90.14 to $171.82 per share. Every displayed case remains below the market input, and the result moves sharply with WACC, terminal growth and long-run margin assumptions."
+      "The base case gives $186 a share, the downside $119 and the upside $244. At $345.67 the market is paying 86% more than my base case, and more than the upside.",
+      "Run backward, the price needs free cash flow to grow 14.9% a year for ten years. It grew 4.4% a year from FY2022 to FY2026. Someone buying at this price earns about 6.8% a year on my forecast. A 10-year Treasury at 5.0% does much of the damage: half a point off the discount rate adds about $15 a share."
     ],
     "metrics": [
       [
-        "Implied share price",
-        "$127.64",
-        "Selected terminal methods"
+        "Value per share",
+        "$177.50",
+        "Weighted average of three cases"
       ],
       [
-        "Market price",
-        "$336.91",
-        "July 27, 2026 close"
+        "Share price",
+        "$345.67",
+        "December 24, 2026"
       ],
       [
-        "Discount to market",
-        "62.1%",
-        "Base DCF"
+        "Growth the price needs",
+        "14.9%",
+        "Free cash flow, a year for ten years"
       ],
       [
         "WACC",
-        "8.91%",
-        "Base case"
+        "9.8%",
+        "Growth after FY2036: 3.5%"
       ]
     ],
     "architecture": [
-      "Historical financials",
-      "Five-year operating forecast",
-      "Unlevered free cash flow",
-      "Cost of capital",
-      "Two terminal-value methods",
-      "Enterprise-to-equity bridge"
+      "Five years of 10-K figures",
+      "Sales by product line, margins and stock pay",
+      "Downside, base and upside cases worked out side by side",
+      "Cost of capital from a 60-month beta",
+      "Terminal value that pays for its own growth",
+      "Reverse DCF for the growth and return in the price"
     ],
     "tested": [
-      "WACC and terminal growth",
-      "WACC and exit multiple",
-      "Revenue growth and EBITDA margin"
+      "WACC and long-run growth",
+      "WACC and operating margin",
+      "What common shortcuts would do to the value"
     ],
     "risks": [
-      "Forecasts are my assumptions and are not Apple guidance.",
-      "Terminal value is highly sensitive to WACC, terminal growth and margin assumptions.",
-      "The market price and risk inputs remain fixed at their stated July 2026 dates."
+      "Growth, margins, long-run growth and the case weights are my assumptions. Yellow cells mark them.",
+      "The terminal value is 56% of enterprise value.",
+      "Lower interest rates or a new source of growth would close part of the gap.",
+      "This is my own work for my portfolio and is not investment advice."
     ],
     "sources": [
       [
-        "Apple FY2025 Form 10-K",
-        "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+        "Apple 10-K, FY2026",
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
       ],
       [
-        "FRED 10-year Treasury",
-        "https://fred.stlouisfed.org/series/DGS10"
+        "Apple 10-K, FY2025",
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/"
       ],
       [
-        "Damodaran data",
-        "https://pages.stern.nyu.edu/~adamodar/"
+        "Apple 10-K, FY2024",
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/"
       ],
       [
-        "Apple stock price history",
-        "https://investor.apple.com/stock-price/"
+        "Damodaran, equity risk premium",
+        "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm"
       ]
     ],
     "images": [
       [
-        "assets/models/dcf-valuation-dashboard.png",
-        "Valuation, market-price comparison and equity bridge"
+        "assets/models/dcf-valuation-summary.svg",
+        "Value per share in three cases against the market price"
       ],
       [
-        "assets/models/dcf-valuation-controls.png",
-        "Debt, equity value and scenario checks"
+        "assets/models/dcf-valuation-cases.svg",
+        "Downside, base and upside forecasts to FY2036"
+      ],
+      [
+        "assets/models/dcf-valuation-value.svg",
+        "From free cash flow to enterprise value and value per share"
+      ],
+      [
+        "assets/models/dcf-valuation-sensitivity.svg",
+        "Value per share by WACC, long-run growth and margin"
       ]
     ],
-    "findingTitle": "Valuation result",
+    "findingTitle": "What Apple is worth on these numbers",
     "architectureTitle": "Valuation build",
     "testedTitle": "Sensitivity work",
     "limitsTitle": "What could change the valuation",
-    "buildTitle": "How I moved from operations to value",
-    "outputsKicker": "Valuation views",
-    "outputsTitle": "Cash flow, bridge and sensitivity",
-    "outputsIntro": "Forecast cash flow and the equity bridge sit beside the terminal assumptions that drive the valuation range.",
+    "buildTitle": "How the value is built",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Cases, value and sensitivity",
+    "outputsIntro": "The three cases run side by side. The last table shows what common shortcuts would do to the answer.",
     "limitsKicker": "Valuation limits",
     "basis": "Public data",
-    "asOf": "FY2025 financial base; July 27, 2026 share price"
+    "asOf": "FY2026 10-K; share price at December 24, 2026"
   },
   {
     "id": "comparable-companies",
     "group": "equity-research",
     "title": "Microsoft Comparable Companies",
     "eyebrow": "Trading comparables",
-    "company": "Microsoft peer valuation",
-    "decision": "What valuation range is supported by selected software, cloud and large-cap technology peers?",
-    "short": "Nine software, cloud and large-cap technology peers on five multiples: where Microsoft trades rich, where it doesn't, and what the middle of the range implies.",
+    "company": "Microsoft and eight listed peers",
+    "decision": "Is Microsoft priced like a cloud platform or like a software company?",
+    "short": "Four cloud platforms and four software companies, all on the last twelve months and all after stock pay, to see which group the market puts Microsoft in.",
     "featured": false,
-    "verdict": "The selected 16.22x EV/EBITDA multiple implies $360.24 per share",
+    "verdict": "The market prices Microsoft like a cloud platform",
     "verdictTone": "neutral",
     "conclusion": [
-      "The selected 16.22x median EV/EBITDA multiple implies $360.24 per Microsoft share. EPS reconciles to net income and diluted shares, and every market observation and financial row has a recorded date or period.",
-      "All ten closing prices are synchronized to June 26, 2026. The operating inputs still span FY2024 and FY2025, so this remains a valuation-method case rather than a live trading recommendation."
+      "Microsoft trades at 21.0 times 2027 earnings after stock pay. The cloud platforms sit at 20.8 times and application software at 14.1 times. Peer multiples put a share at $289 to $469 with a middle of $378, against a price of $466.63.",
+      "Software has been marked down hard. Adobe trades at 8.7 times and Salesforce at 12.6 times, because investors doubt that revenue sold by the seat survives AI agents. If that view reached Microsoft 365, the software multiple points to about $313 a share."
     ],
     "metrics": [
       [
-        "Peer EV/EBITDA",
-        "16.22x",
-        "Selected median"
+        "Peer value per share",
+        "$378",
+        "Middle of $289 to $469"
       ],
       [
-        "Implied share price",
-        "$360.24",
-        "EV/EBITDA method"
+        "Share price",
+        "$466.63",
+        "December 24, 2026"
       ],
       [
-        "Peer set",
-        "9",
-        "Excluding Microsoft"
+        "Microsoft price / earnings",
+        "21.0x",
+        "2027, after stock pay"
       ],
       [
-        "Market date",
-        "June 26",
-        "2026 close for all companies"
+        "Software median",
+        "14.1x",
+        "Cloud platforms: 20.8x"
       ]
     ],
     "architecture": [
-      "Peer rationale",
-      "Market and financial data",
-      "Enterprise-value bridge",
-      "Trading multiples",
-      "Implied valuation range"
+      "Last twelve months for nine companies, from their own filings",
+      "Enterprise value after leases, preferred stock and private stakes",
+      "Analyst estimates moved to calendar 2027",
+      "Multiples with stock pay treated as a cost",
+      "Regression of revenue multiples on growth plus margin",
+      "Sum of the parts on segment profit"
     ],
     "tested": [
-      "Observation-date consistency",
-      "LTM versus forecast-period alignment",
-      "Outlier treatment",
-      "Selected-multiple sensitivity"
+      "Twelve-month revenue against four quarters as announced",
+      "Equity value against market data",
+      "Any peer can be switched off to see the effect"
     ],
     "risks": [
-      "The target and peers share a market date but not a common financial period.",
-      "Several EBITDA inputs are reference estimates rather than directly reported GAAP measures.",
-      "The peer set spans software, cloud platforms and large-cap technology with different margins and growth rates."
+      "Eight peers is a small group, and the list is my judgment.",
+      "Amazon's depreciation includes video content and leases, which flatters its EBITDA. EV/EBIT avoids that.",
+      "Private AI stakes come out of enterprise value at the figure each company reports.",
+      "This is a study of multiples and is not investment advice."
     ],
     "sources": [
       [
-        "Microsoft FY2025 annual report",
-        "https://www.microsoft.com/investor/reports/ar25/"
+        "Microsoft filings",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=789019"
       ],
       [
-        "Apple FY2025 Form 10-K",
-        "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+        "Alphabet filings",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1652044"
       ],
       [
-        "Alphabet investor relations",
-        "https://abc.xyz/investor/"
+        "Amazon filings",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1018724"
       ],
       [
-        "Amazon annual reports",
-        "https://ir.aboutamazon.com/annual-reports-proxies-and-shareholder-letters/default.aspx"
+        "Meta filings",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1326801"
       ],
       [
-        "Meta Platforms investor relations",
-        "https://investor.atmeta.com/home/default.aspx"
+        "Oracle filings",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1341439"
       ],
       [
-        "Oracle investor relations",
-        "https://investor.oracle.com/home/default.aspx"
+        "Salesforce filings",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1108524"
       ],
       [
-        "Salesforce investor relations",
-        "https://investor.salesforce.com/overview/default.aspx"
+        "Adobe filings",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=796343"
       ],
       [
-        "Adobe investor relations",
-        "https://www.adobe.com/investor-relations.html"
+        "ServiceNow filings",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1373715"
       ],
       [
-        "ServiceNow investor relations",
-        "https://investor.servicenow.com/overview/default.aspx"
-      ],
-      [
-        "Intuit investor relations",
-        "https://investors.intuit.com/"
-      ],
-      [
-        "Microsoft historical quotes",
-        "https://finance.yahoo.com/quote/MSFT/history/"
+        "Intuit filings",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=896878"
       ]
     ],
     "images": [
       [
-        "assets/models/comparable-companies-dashboard.png",
-        "Microsoft comp valuation summary"
+        "assets/models/comparable-companies-summary.svg",
+        "Multiples by peer group and the value of a Microsoft share"
       ],
       [
-        "assets/models/comparable-companies-valuation.png",
-        "Selected multiples and implied valuation"
+        "assets/models/comparable-companies-multiples.svg",
+        "Trading multiples for Microsoft and eight peers"
       ],
       [
-        "assets/models/comparable-companies-ebitda-sensitivity.png",
-        "EV to EBITDA implied share-price sensitivity"
+        "assets/models/comparable-companies-regression.svg",
+        "EV / revenue against growth plus margin"
       ],
       [
-        "assets/models/comparable-companies-market-dates.png",
-        "Market observations, dates and source links"
+        "assets/models/comparable-companies-valuation.svg",
+        "Value per share by method, with a sum of the parts"
       ]
     ],
-    "findingTitle": "Selected trading reference",
+    "findingTitle": "What the multiples say",
     "architectureTitle": "Peer analysis",
-    "testedTitle": "Screening checks",
+    "testedTitle": "Checks",
     "limitsTitle": "Where the comparison can mislead",
-    "buildTitle": "How I selected and normalized the peer set",
-    "outputsKicker": "Peer evidence",
-    "outputsTitle": "Peer multiples and implied valuation",
-    "outputsIntro": "The peer table shows the operating differences behind the multiples before those references are applied to Microsoft.",
+    "buildTitle": "How the peers are compared",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Multiples and value per share",
+    "outputsIntro": "Any peer can be switched off in the yellow column. The regression leaves Microsoft out, then reads its multiple off the line.",
     "limitsKicker": "Peer-set limits",
     "basis": "Public data",
-    "asOf": "Market prices as of June 26, 2026; financials from FY2024 and FY2025"
+    "asOf": "Prices at December 24, 2026; last twelve months from SEC filings"
   },
   {
     "id": "precedent-transactions",
     "group": "investment-banking",
     "title": "Software Precedent Transactions",
     "eyebrow": "Transaction valuation",
-    "company": "Software and infrastructure M&A",
-    "decision": "How should completed control transactions inform the value of a profitable software target?",
-    "short": "Most of the deal set failed the screen for status, profitability and data quality. The four deals that passed carry the whole valuation.",
+    "company": "Salesforce's offer for Braze",
+    "decision": "Is $47.50 a share a fair price for Braze?",
+    "short": "Salesforce agreed in October 2026 to buy Braze for $47.50 a share. This sets the offer against 143 software deals since 2011, most of them taken from the lists advisers publish in merger filings.",
     "featured": false,
-    "verdict": "The selected four-deal set supports $43.54 per share",
+    "verdict": "The $47.50 offer is 11% below the middle of what past deals suggest",
     "verdictTone": "neutral",
     "conclusion": [
-      "Four profitable completed transactions support a 25.90x median EV/EBITDA and a $43.54 implied share price for the hypothetical target. Missing equity values display as not meaningful instead of false zero P/E multiples.",
-      "The selected EV/EBITDA range is 14.68x to 37.04x. Exact unaffected-price dates were not recorded, so the reference premium table is excluded from the conclusion."
+      "Past deals put a Braze share between $38 and $60, with a middle of $53. Since 2023 buyers have paid a median 6.5 times next year's revenue for software companies growing at a similar pace. Salesforce is paying 5.7 times, and only 3 of those 15 deals were cheaper.",
+      "Marketing software is the counterargument. Adobe paid 3.4 times for Semrush and Publicis 2.4 times for LiveRamp, both within a year of this deal. The 58% premium also flatters the offer: the stock had fallen to $15.79 in February 2026, and the board decided not to contact other buyers. I would call the price acceptable but not generous."
     ],
     "metrics": [
       [
-        "Selected deals",
-        "4",
-        "Profitable completed transactions"
+        "Middle value per share",
+        "$53.29",
+        "Range $38.30 to $60.45"
       ],
       [
-        "EV/EBITDA",
-        "25.90x",
-        "Selected median"
+        "Offer",
+        "$47.50",
+        "58% premium, in cash"
       ],
       [
-        "Implied share price",
-        "$43.54",
-        "EV/EBITDA method"
+        "Offer multiple",
+        "5.7x",
+        "Next-12-month revenue"
       ],
       [
-        "Selected EV range",
-        "14.68x to 37.04x",
-        "EV/EBITDA"
+        "Deals in the list",
+        "143",
+        "Software, 2011 to 2026"
       ]
     ],
     "architecture": [
-      "Transaction universe",
-      "Deal and target data",
-      "Status and profitability screen",
-      "Input provenance",
-      "Implied valuation"
+      "Deals from the advisers' lists in six merger filings",
+      "Seven recent deals worked out from the filings themselves",
+      "Filters for date, expected growth and type of buyer",
+      "Medians and quartiles by group, year and growth rate",
+      "Value per share after net cash and dilution",
+      "The bank's cash flow range rebuilt from Braze's plan"
     ],
     "tested": [
-      "Strategic versus sponsor buyers",
-      "Completed versus terminated deals",
-      "Revenue and EBITDA valuation cross-checks"
+      "The rebuilt cash flow range of $34.78 to $50.54 against the published $34.75 to $50.55",
+      "Enterprise value against Salesforce's own figure",
+      "My recent multiples against the advisers' ranges"
     ],
     "risks": [
-      "The target and its financials are hypothetical.",
-      "Several deal metrics are normalized reference inputs because completion releases do not disclose every trailing figure.",
-      "Control-premium inputs are excluded from the conclusion because their exact unaffected-price dates are not documented.",
-      "The small selected set makes the valuation sensitive to screening choices."
+      "Next-year revenue in the lists is analysts' view on the day of each deal, so it carries the mood of the time.",
+      "Growth is worked out from multiples rounded to one decimal, so it is approximate.",
+      "Ten of the 14 deals on the bank's marketing list are from 2018 or before.",
+      "The deal had not closed when this was written. This is a study of the price, not advice on how to vote or invest."
     ],
     "sources": [
       [
-        "Synopsys acquisition of Ansys completion",
-        "https://news.synopsys.com/2025-07-17-Synopsys-Completes-Acquisition-of-Ansys"
+        "Braze merger proxy",
+        "https://www.sec.gov/Archives/edgar/data/1676238/000114036126045933/"
       ],
       [
-        "IBM acquisition of HashiCorp completion",
-        "https://newsroom.ibm.com/2025-02-27-ibm-completes-acquisition-of-hashicorp%2C-creates-comprehensive%2C-end-to-end-hybrid-cloud-platform"
+        "Salesforce and Braze 8-K",
+        "https://www.sec.gov/Archives/edgar/data/1676238/000095010326015850/"
       ],
       [
-        "Cisco acquisition of Splunk completion",
-        "https://investor.cisco.com/news/news-details/2024/Cisco-Completes-Acquisition-of-Splunk/default.aspx"
+        "CyberArk 6-K, deal list",
+        "https://www.sec.gov/Archives/edgar/data/1598110/000110465925106346/"
       ],
       [
-        "Broadcom acquisition of VMware completion",
-        "https://investors.broadcom.com/news-releases/news-release-details/broadcom-completes-acquisition-vmware"
+        "PROS proxy, deal list",
+        "https://www.sec.gov/Archives/edgar/data/1392972/000119312525262697/"
       ],
       [
-        "Thoma Bravo acquisition of Anaplan completion",
-        "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-anaplan"
+        "Splunk proxy, deal list",
+        "https://www.sec.gov/Archives/edgar/data/1353283/000114036123050211/"
       ],
       [
-        "Citrix acquisition completion",
-        "https://www.cloud.com/news/vista-equity-partners-and-evergreen-coast-capital-complete-transaction-to-acquire-citrix-and-combine-with-tibco"
+        "Semrush proxy, deal list",
+        "https://www.sec.gov/Archives/edgar/data/1831840/000162828025059012/"
       ],
       [
-        "Oracle acquisition of Cerner completion",
-        "https://www.oracle.com/news/announcement/oracle-completes-acquisition-of-cerner-2022-06-07/"
-      ],
-      [
-        "Salesforce acquisition of Slack completion",
-        "https://investor.salesforce.com/news/news-details/2021/Salesforce-Completes-Acquisition-of-Slack/default.aspx"
-      ],
-      [
-        "Silver Lake and CPP Investments acquisition of Qualtrics completion",
-        "https://www.qualtrics.com/news/silver-lake-and-cpp-investments-complete-acquisition-of-qualtrics/"
+        "OneStream information statement",
+        "https://www.sec.gov/Archives/edgar/data/1889956/000119312526079612/"
       ]
     ],
     "images": [
       [
-        "assets/models/precedent-transactions-valuation.png",
-        "Selected precedent multiples and implied valuation"
+        "assets/models/precedent-transactions-summary.svg",
+        "Value of a Braze share by method against the offer"
       ],
       [
-        "assets/models/precedent-transactions-statistics.png",
-        "Included transaction statistics and selected ranges"
+        "assets/models/precedent-transactions-statistics.svg",
+        "Revenue multiples by group, year, growth and buyer"
       ],
       [
-        "assets/models/precedent-transactions-sensitivity.png",
-        "Implied share-price sensitivity"
+        "assets/models/precedent-transactions-valuation.svg",
+        "From deal multiples to a price per share"
+      ],
+      [
+        "assets/models/precedent-transactions-bank-check.svg",
+        "The bank's price ranges and cash flow value rebuilt"
       ]
     ],
-    "findingTitle": "Selected transaction reference",
+    "findingTitle": "How the offer compares",
     "architectureTitle": "Transaction analysis",
-    "testedTitle": "Deal-screening checks",
+    "testedTitle": "Checks",
     "limitsTitle": "Limits of the deal set",
-    "buildTitle": "How I screened the deal set",
-    "outputsKicker": "Transaction evidence",
-    "outputsTitle": "Deal universe and implied value",
-    "outputsIntro": "The deal universe stays visible so the four retained valuation observations can be traced to the selected multiples.",
+    "buildTitle": "How the deals are chosen and used",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Deal multiples and implied value",
+    "outputsIntro": "The last sheet rebuilds the bank's published price ranges, which confirms the share count, net cash and revenue behind them.",
     "limitsKicker": "Deal-set limits",
-    "basis": "Hypothetical target, real deals",
-    "asOf": "Deals through July 17, 2025"
+    "basis": "Public data",
+    "asOf": "Offer of October 19, 2026; share price at December 24, 2026"
   },
   {
     "id": "option-pricing",
     "group": "equity-research",
     "title": "Apple Option Pricing and Greeks",
     "eyebrow": "Derivatives valuation",
-    "company": "Apple option case",
-    "decision": "What are the Black-Scholes values and risk exposures for the selected Apple call and put assumptions?",
-    "short": "One call and one put, both priced with Black-Scholes. Put-call parity holds, and the Greeks show what moves when the inputs change.",
+    "company": "Apple options",
+    "decision": "What risk are Apple options pricing, and can a model match the quoted prices?",
+    "short": "132 Apple option quotes solved for implied volatility, American puts priced on a binomial tree and tested against the market, then a collar on 100 shares.",
     "featured": false,
-    "verdict": "The pricing checks reconcile, but the inputs aren't calibrated to market prices",
-    "verdictTone": "neutral",
+    "verdict": "The model prices 6 of 8 American puts inside the market's bid and ask",
+    "verdictTone": "positive",
     "conclusion": [
-      "At a $336.91 spot price, $335 strike and 27.68% volatility, Black-Scholes produces a $26.47 call and $19.82 put. The ten-step binomial call is $26.12, and put-call parity reconciles within rounding.",
-      "The downside, base and upside call values are $10.37, $26.47 and $60.96. No dated option-chain midquote is embedded, so these are model outputs under the stated inputs rather than a claim about a live quoted option."
+      "Two-month options price volatility at 25.1%. Apple has moved at 21.7% over the last 60 days, so options look expensive against recent history. The jump in variance across the January expiries points to a move of about 3.4% on results day, or $12 a share.",
+      "The right to exercise early is worth $1.72 on the December 2027 350 put. Using only the call quotes, the tree puts 6 of 8 puts at that expiry inside the quoted bid and ask, with an average gap to the middle of $0.24. A European formula misses by $1.88."
     ],
     "metrics": [
       [
-        "Call value",
-        "$26.47",
-        "Black-Scholes"
+        "Implied volatility",
+        "25.1%",
+        "February 2027, at the forward"
       ],
       [
-        "Put value",
-        "$19.82",
-        "Black-Scholes"
+        "Move priced for results",
+        "3.4%",
+        "January 2027, one standard deviation"
       ],
       [
-        "Call delta",
-        "0.58",
-        "Base case"
+        "Early exercise",
+        "$1.72",
+        "December 2027 350 put"
       ],
       [
-        "Binomial call",
-        "$26.12",
-        "Ten-step cross-check"
+        "Collar to June 2027",
+        "-10.5% to +12.6%",
+        "Costs 0.2% of the share price"
       ]
     ],
     "architecture": [
-      "Market inputs and contract terms",
-      "Black-Scholes call and put",
-      "Put-call parity",
-      "Greeks",
-      "Payoff and sensitivity tables"
+      "Quotes at nine expiries, from three weeks to two years",
+      "Forwards from put-call parity and from dividends and rates",
+      "Implied volatility solved quote by quote",
+      "A fitted smile for each expiry",
+      "60-step binomial tree for American prices",
+      "Greeks and a collar for a holder of 100 shares"
     ],
     "tested": [
-      "Stock-price shock",
-      "Volatility shock",
-      "Parity and implied-volatility checks"
+      "The tree against Black-Scholes and a closed-form American price",
+      "Delta and vega by formula and by moving the price",
+      "Put prices built without looking at the put quotes"
     ],
     "risks": [
-      "No dated option-chain midquote is embedded, so the inputs are not calibrated to market prices.",
-      "The European-style framework does not model early exercise, volatility skew or discrete dividends.",
-      "The ten-step tree is a coarse cross-check rather than a production lattice."
+      "Quotes are from the close of a shortened session. They are fine for a study and too stale to trade on.",
+      "The smile uses the European formula on out-of-the-money quotes, where early exercise is worth little.",
+      "Commissions and tax are left out of the collar.",
+      "The figures belong to December 24, 2026. Volatility and rates move every day."
     ],
     "sources": [
       [
-        "Federal Reserve H.15",
-        "https://www.federalreserve.gov/releases/h15/"
+        "Apple option chain, Yahoo Finance",
+        "https://finance.yahoo.com/quote/AAPL/options"
       ],
       [
-        "Nasdaq Apple option chain",
-        "https://www.nasdaq.com/market-activity/stocks/aapl/option-chain"
+        "Treasury yields, Yahoo Finance",
+        "https://finance.yahoo.com/quote/%5ETNX"
       ],
       [
-        "Yahoo Finance Apple statistics",
-        "https://finance.yahoo.com/quote/AAPL/key-statistics/"
-      ],
-      [
-        "Apple stock price history",
-        "https://investor.apple.com/stock-price/"
+        "SOFR, New York Fed",
+        "https://www.newyorkfed.org/markets/reference-rates/sofr"
       ]
     ],
     "images": [
       [
-        "assets/models/option-pricing-dashboard.png",
-        "Option values, delta, parity and payoff profile"
+        "assets/models/option-pricing-summary.svg",
+        "Implied volatility, the priced contract and the collar"
       ],
       [
-        "assets/models/option-pricing-scenarios.png",
-        "Downside, base and upside option values"
+        "assets/models/option-pricing-term-structure.svg",
+        "Forwards, volatility and smile by expiry"
+      ],
+      [
+        "assets/models/option-pricing-greeks.svg",
+        "Greeks and profit on one contract by price and volatility"
+      ],
+      [
+        "assets/models/option-pricing-collar.svg",
+        "Cost and payoff of the collar"
       ]
     ],
-    "findingTitle": "Pricing result",
+    "findingTitle": "What the quotes say",
     "architectureTitle": "Option-pricing build",
-    "testedTitle": "Checks and shocks",
-    "limitsTitle": "Limits of the pricing framework",
-    "buildTitle": "How I tested price and risk",
-    "outputsKicker": "Pricing views",
-    "outputsTitle": "Pricing, parity and volatility",
-    "outputsIntro": "Contract inputs lead to the Black-Scholes values, parity check and scenario prices shown here.",
+    "testedTitle": "Checks",
+    "limitsTitle": "Limits of the pricing",
+    "buildTitle": "How the options are priced",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Volatility, Greeks and the collar",
+    "outputsIntro": "The volatility curve and the smile come from the solved quotes. The Greeks show what one contract gains or loses as price and volatility move.",
     "limitsKicker": "Pricing limits",
     "basis": "Public data",
-    "asOf": "Valuation date July 28, 2026; July 27, 2026 share-price close"
+    "asOf": "132 option quotes at the December 24, 2026 close"
   },
   {
     "id": "ma-merger",
@@ -818,95 +895,111 @@ window.portfolioProjects = [
     "title": "Cisco and Splunk Merger Analysis",
     "eyebrow": "M&A",
     "company": "Cisco acquisition of Splunk",
-    "decision": "How do purchase accounting, financing and synergy delivery affect Cisco's pro forma EPS?",
-    "short": "Cisco bought Splunk in March 2024. This rebuilds the deal after the fact, from the purchase price and financing through goodwill and synergies, to see where the earnings land.",
+    "decision": "Did Splunk add to Cisco's earnings, and was it worth $157 a share?",
+    "short": "Cisco paid about $28bn for Splunk in March 2024. This rebuilds the deal from the merger proxy and the filings since: purchase accounting, earnings per share, value, and how it has gone.",
     "featured": true,
-    "verdict": "Every FY2026 case shown is dilutive",
-    "verdictTone": "caution",
+    "verdict": "Adjusted EPS gains 13 cents in fiscal 2026 and reported EPS loses 24",
+    "verdictTone": "neutral",
     "conclusion": [
-      "The $27.09bn consideration reconciles exactly to the $157 offer price through 172.55m implied transaction shares. Splunk's standalone diluted share count is shown separately from the deal share count.",
-      "FY2026 dilution is 7.2% in the core case, 9.7% in the downside and 5.4% in the upside. Even the strongest displayed financing and synergy case does not turn accretive."
+      "Cisco paid 21.8 times Splunk's planned operating income for the first full year, a 31% premium. On the main forecast Splunk was worth about $165 a share, so $157 already gave its holders nearly all of the value in the plan. On the most careful forecast it was worth $121.",
+      "The gain in adjusted earnings comes from cheap funding. The debt costs 3.7% after tax and Splunk's plan earns 5.6% on the price. After stock pay, the return in fiscal 2026 is 3.9%, far below the 12.6% cost of capital Splunk's own advisers used. I estimate that Splunk ran 4% ahead of plan in fiscal 2025 and 11% behind it in fiscal 2026, as customers moved from licenses to cloud subscriptions."
     ],
     "metrics": [
       [
-        "Purchase consideration",
-        "$27.09bn",
-        "Final modeled consideration"
+        "Adjusted EPS, fiscal 2026",
+        "+$0.13",
+        "On plan; leaves out stock pay and amortization"
       ],
       [
-        "Transaction shares",
-        "172.55m",
-        "Implied at $157 per share"
+        "Reported EPS, fiscal 2026",
+        "($0.24)",
+        "After stock pay and amortization"
       ],
       [
-        "FY2026 dilution",
-        "7.2%",
-        "Core case"
+        "Value per Splunk share",
+        "$165",
+        "Main forecast; price paid $157"
       ],
       [
-        "Goodwill",
-        "$19.30bn",
-        "Purchase accounting"
+        "New goodwill",
+        "$19.3bn",
+        "At closing"
       ]
     ],
     "architecture": [
-      "Offer value and consideration",
-      "Sources and uses",
-      "Purchase accounting",
-      "Goodwill and intangibles",
-      "Synergy schedule",
-      "Pro forma earnings and share count"
+      "Price, sources and uses of cash, and seven series of notes",
+      "Purchase accounting and the combined balance sheet",
+      "Splunk's three board forecasts moved to Cisco's fiscal year",
+      "Adjusted and reported EPS to fiscal 2027",
+      "Cash flow value and the return on the price paid",
+      "Splunk's results since closing, estimated"
     ],
     "tested": [
-      "Cost-synergy timing",
-      "Debt-funded consideration",
-      "Interest rate",
-      "Intangible amortization"
+      "Purchase price and goodwill against the 10-K",
+      "The fiscal 2024 effect on reported EPS against Cisco's own figure",
+      "Value per share inside Morgan Stanley's published ranges"
     ],
     "risks": [
-      "The earnings forecast is a historical case vintage, not current company guidance.",
-      "Purchase-accounting estimates simplify the final transaction disclosures.",
-      "The sensitivity framework holds purchase-accounting amortization constant while financing and synergy inputs move."
+      "Cisco published the effect on earnings for fiscal 2024 only. Later years are my estimates, built on Splunk's plan.",
+      "Cisco no longer reports Splunk on its own. My estimate rests on how fast Cisco's other security products grew.",
+      "Cisco has not published synergies, so the model carries none.",
+      "The 12.6% discount rate is the middle of the range Morgan Stanley used."
     ],
     "sources": [
       [
-        "Cisco acquisition completion",
-        "https://investor.cisco.com/news/news-details/2024/Cisco-Completes-Acquisition-of-Splunk/default.aspx"
+        "Splunk merger proxy",
+        "https://www.sec.gov/Archives/edgar/data/1353283/000114036123050211/"
       ],
       [
-        "Cisco FY2025 Form 10-K",
-        "https://www.sec.gov/Archives/edgar/data/858877/000085887725000111/csco-20250726.htm"
+        "Cisco 10-K, fiscal 2024",
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887724000017/"
       ],
       [
-        "Splunk FY2024 results",
-        "https://www.splunk.com/en_us/newsroom/press-releases/2024/splunk-announces-fiscal-fourth-quarter-and-full-year-2024-financial-results.html"
+        "Cisco 8-K on the deal",
+        "https://www.sec.gov/Archives/edgar/data/858877/000119312523239165/"
+      ],
+      [
+        "Cisco 8-K on the senior notes",
+        "https://www.sec.gov/Archives/edgar/data/858877/000119312524046231/"
+      ],
+      [
+        "Cisco Q4 fiscal 2024 release",
+        "https://www.sec.gov/Archives/edgar/data/858877/000119312524200636/"
+      ],
+      [
+        "Cisco 10-Q, October 2026",
+        "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/"
       ]
     ],
     "images": [
       [
-        "assets/models/cisco-splunk-dashboard.png",
-        "Purchase price, funding and earnings dilution"
+        "assets/models/ma-merger-summary.svg",
+        "Effect on EPS and value per Splunk share"
       ],
       [
-        "assets/models/cisco-splunk-scenarios.png",
-        "Downside, core and upside dilution"
+        "assets/models/ma-merger-eps.svg",
+        "What Splunk adds to Cisco's adjusted and reported EPS"
       ],
       [
-        "assets/models/cisco-splunk-sensitivity.png",
-        "Premium, synergies, debt mix and rate sensitivities"
+        "assets/models/ma-merger-value.svg",
+        "Value of Splunk on its three forecasts"
+      ],
+      [
+        "assets/models/ma-merger-since-closing.svg",
+        "Splunk revenue against plan since closing"
       ]
     ],
-    "findingTitle": "Accretion result",
+    "findingTitle": "What the deal did",
     "architectureTitle": "Transaction build",
-    "testedTitle": "Deal sensitivities",
-    "limitsTitle": "What could change the earnings result",
+    "testedTitle": "Checks",
+    "limitsTitle": "What could change the result",
     "buildTitle": "How I rebuilt the transaction",
-    "outputsKicker": "Transaction views",
-    "outputsTitle": "Funding, purchase accounting and dilution",
-    "outputsIntro": "Funding and purchase accounting feed directly into goodwill, synergies and the earnings result.",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Earnings, value and results since closing",
+    "outputsIntro": "The EPS sheet goes from Splunk's plan to Cisco's adjusted and reported earnings. The last sheet sets that plan against what has happened.",
     "limitsKicker": "Deal limits",
     "basis": "Public data",
-    "asOf": "Deal completed March 18, 2024; forecasts for FY2026E to FY2028E"
+    "asOf": "Closed March 18, 2024; results through fiscal 2026"
   },
   {
     "id": "listed-private-equity-dissertation",
@@ -1032,395 +1125,445 @@ window.portfolioProjects = [
   {
     "id": "leveraged-buyout",
     "group": "private-markets",
-    "title": "Academy Sports LBO",
+    "title": "Electronic Arts LBO",
     "eyebrow": "Leveraged buyout",
-    "company": "Academy Sports and Outdoors",
-    "decision": "Does a take-private at 8.5x entry EBITDA produce an acceptable sponsor return?",
-    "short": "A take-private built from public filings: the entry price, two tranches of debt, a cash sweep, the exit, and what the sponsor clears at the end.",
+    "company": "Electronic Arts",
+    "decision": "What return can the new owners of Electronic Arts expect at $210 a share?",
+    "short": "The $55bn buyout of Electronic Arts rebuilt from the merger proxy and the closing filings: seven debt tranches, a cash sweep, three operating cases and the return at each exit.",
     "featured": true,
-    "verdict": "A 12.4% IRR does not justify the modeled entry price",
+    "verdict": "My base case returns 11.1% a year at the $210 price",
     "verdictTone": "caution",
     "conclusion": [
-      "An 8.5x entry multiple and 8.0x exit multiple produce a 1.79x MOIC and 12.4% sponsor IRR. Sources and uses show $5.66bn of entry enterprise value and $2.42bn of sponsor equity.",
-      "The downside case falls to a negative 2.7% IRR. The upside reaches 25.2%, but only with faster growth, margin expansion and a higher exit multiple. Entry price and an executable operating plan have to do more of the work."
+      "At $210 a share the owners paid 19.8 times trailing EBITDA. My base case returns 11.1% a year to March 2031, or 1.63 times the money. The forecast in the merger proxy gives 16.3%, and the downside loses 0.6% a year. A buyout fund that wants 20% could have paid about $167.",
+      "The deal suits an owner with a long horizon, which describes the Public Investment Fund. It put in most of the $35.6bn of equity. Interest takes 42% of EBITDA after staff awards in fiscal 2028. That year also decides the outcome, because management plans 21% growth in bookings. In the downside, debt is still 7.2 times EBITDA at the end of it."
     ],
     "metrics": [
       [
+        "Base case IRR",
+        "11.1%",
+        "Sale in March 2031"
+      ],
+      [
+        "MOIC",
+        "1.63x",
+        "Base case"
+      ],
+      [
         "Entry multiple",
-        "8.5x",
-        "Entry EBITDA"
-      ],
-      [
-        "Sponsor IRR",
-        "12.4%",
-        "Core case"
-      ],
-      [
-        "Sponsor MOIC",
-        "1.79x",
-        "Core case"
+        "19.8x",
+        "EV / fiscal 2026 EBITDA"
       ],
       [
         "Downside IRR",
-        "(2.7%)",
-        "Downside case"
+        "(0.6%)",
+        "0.97x money back"
       ]
     ],
     "architecture": [
-      "Entry valuation and sources and uses",
-      "Operating forecast",
-      "Debt tranches and cash sweep",
-      "Exit enterprise value",
-      "Sponsor cash flows",
-      "Returns and checks"
+      "Sources and uses from the closing filings",
+      "Seven debt tranches in dollars and euros, with forward rates",
+      "Management, base and downside cases",
+      "Cash tax with the limit on interest deductions",
+      "Cash sweep on the term loans",
+      "Exit value, IRR and where the gain comes from"
     ],
     "tested": [
-      "Entry and exit multiple",
-      "Exit EBITDA growth",
-      "Initial leverage",
-      "Revenue growth and margin"
+      "Exit multiple and exit year",
+      "Price paid and exit multiple",
+      "Highest price at each return an owner might want"
     ],
     "risks": [
-      "The share-price date was not recorded in the source file and must be refreshed before live use.",
-      "Lease liabilities, seasonal inventory and executed credit-agreement definitions are simplified.",
-      "This is a historical underwriting case, not a current Academy Sports forecast."
+      "Electronic Arts stopped reporting after closing. Everything after June 2026 is a forecast.",
+      "Fees are my estimate, and the margin on term loan A is not public.",
+      "No terms for a management share plan have been published, so none is modeled. A typical plan would take one to two points off the IRR.",
+      "Interest is charged on opening balances, which overstates it slightly in years with large repayments."
     ],
     "sources": [
       [
-        "Academy FY2024 results",
-        "https://investors.academy.com/news-releases/news-release-details/academy-sports-outdoors-reports-fourth-quarter-and-fiscal-2024"
+        "Electronic Arts merger proxy",
+        "https://www.sec.gov/Archives/edgar/data/712515/000114036125042872/"
       ],
       [
-        "Academy investor relations",
-        "https://investors.academy.com/"
+        "Electronic Arts 8-K on closing",
+        "https://www.sec.gov/Archives/edgar/data/712515/000114036126031157/"
+      ],
+      [
+        "Electronic Arts 10-K, fiscal 2026",
+        "https://www.sec.gov/Archives/edgar/data/712515/000162828026033617/"
+      ],
+      [
+        "Electronic Arts 10-Q, June 2026",
+        "https://www.sec.gov/Archives/edgar/data/712515/000162828026051829/"
+      ],
+      [
+        "SOFR, New York Fed",
+        "https://www.newyorkfed.org/markets/reference-rates/sofr"
       ]
     ],
     "images": [
       [
-        "assets/models/leveraged-buyout-dashboard.png",
-        "Entry value, sponsor returns and debt paydown"
+        "assets/models/leveraged-buyout-summary.svg",
+        "Price, debt and returns in three cases"
       ],
       [
-        "assets/models/leveraged-buyout-scenarios.png",
-        "Downside, core and upside sponsor returns"
+        "assets/models/leveraged-buyout-deal.svg",
+        "Price, debt terms and sources and uses"
       ],
       [
-        "assets/models/leveraged-buyout-entry-exit-sensitivity.png",
-        "Entry multiple versus exit multiple IRR"
+        "assets/models/leveraged-buyout-base-case.svg",
+        "Base case: operations, cash flow, debt and returns"
       ],
       [
-        "assets/models/leveraged-buyout-leverage-sensitivity.png",
-        "Leverage versus exit multiple IRR"
+        "assets/models/leveraged-buyout-returns.svg",
+        "IRR by exit multiple, exit year and price paid"
       ]
     ],
-    "findingTitle": "Sponsor return",
+    "findingTitle": "What the price allows",
     "architectureTitle": "LBO build",
     "testedTitle": "Return sensitivities",
-    "limitsTitle": "What the case would need",
-    "buildTitle": "How the sponsor case is wired",
-    "outputsKicker": "Underwriting views",
-    "outputsTitle": "Returns, debt paydown and sensitivity",
-    "outputsIntro": "Entry capitalization and the cash sweep lead to debt at exit and sponsor returns under each operating case.",
+    "limitsTitle": "What the case leaves open",
+    "buildTitle": "How the buyout is put together",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Funding, base case and returns",
+    "outputsIntro": "The price sheet has every debt tranche with the sources and uses. The returns sheet shows the highest price the base case supports at each return.",
     "limitsKicker": "Underwriting limits",
     "basis": "Public data",
-    "asOf": "FY2024 filings; forecasts for 2025E to 2029E"
+    "asOf": "Closed August 4, 2026; forecast to March 2031"
   },
   {
     "id": "private-equity-fund",
     "group": "private-markets",
-    "title": "Private Equity Fund Cash Flow and Waterfall",
+    "title": "Private Equity Fund Stake: Hold or Sell",
     "eyebrow": "Private equity fund modeling",
-    "company": "Hypothetical $750m fund",
-    "decision": "Do the call, distribution, fee and carry assumptions produce an acceptable outcome for limited partners?",
-    "short": "A closed-end fund followed from first close to final distribution, with the waterfall deciding who keeps what.",
+    "company": "NB Crossroads Private Markets Fund V",
+    "decision": "Should an investor in this 2018 fund keep the stake or sell it on the secondary market?",
+    "short": "A Neuberger Berman fund of private equity funds followed through 17 half-year reports: its return against the stock market, the carry worked out again, and whether an investor should hold or sell.",
     "featured": false,
-    "verdict": "The whole-fund waterfall gives LPs an 8.3% net IRR and the GP $77.9m of carry",
+    "verdict": "A stake is worth about 85% of NAV to a holder who wants 10% a year",
     "verdictTone": "caution",
     "conclusion": [
-      "The detailed schedule produces a 13.3% gross IRR and an 8.3% net IRR after $93.9m of management fees and $77.9m of carried interest. LP distributions are $953.1m and TVPI is 1.49x.",
-      "The waterfall uses a period-end cash-flow convention, so a capital call does not earn a full year of preferred return on the date it is funded. Distribution, GP-entitlement and ending-preference checks reconcile."
+      "On paper the fund looks good, at 2.09 times the money paid in and 12.2% a year after carry. But only 61 cents of each dollar has come back, and the IRR has slid from 32% in March 2022. Its investments gained 3% a year over the last three and a half years. The same cash in a world share fund on the same days would now be worth more.",
+      "On my base case a stake is worth 85% of NAV to a holder who asks for 10% a year. Secondary buyers paid an average of 87% in the first half of 2026, so selling at that price beats holding. Carry is not due in cash until investors have had 125% of their money back, which the base case reaches in September 2028."
     ],
     "metrics": [
       [
-        "LP distributions",
-        "$953.1m",
-        "Detailed fund schedule"
-      ],
-      [
-        "Net IRR",
-        "8.3%",
-        "Detailed fund schedule"
-      ],
-      [
         "TVPI",
-        "1.49x",
-        "Detailed fund schedule"
+        "2.09x",
+        "DPI 0.61x so far"
       ],
       [
-        "Carried interest",
-        "$77.9m",
-        "Whole-fund waterfall"
+        "IRR after carry",
+        "12.2%",
+        "32% in March 2022"
+      ],
+      [
+        "Public market equivalent",
+        "0.94x",
+        "World shares, after carry"
+      ],
+      [
+        "Worth to hold",
+        "85%",
+        "Of NAV, at 10% a year"
       ]
     ],
     "architecture": [
-      "Commitment and drawdown schedule",
-      "Portfolio investments",
-      "Exit timing and proceeds",
-      "Management fees",
-      "Waterfall and carried interest",
-      "LP cash flows and performance metrics"
+      "Capital calls, distributions and NAV for 17 half-years",
+      "DPI, TVPI, IRR and a public market equivalent",
+      "Carry and fees worked out again at each of four feeder funds",
+      "Exit forecast in three cases, to December 2030",
+      "Growth and required return tested in a price table",
+      "The price at which holding and selling are equal"
     ],
     "tested": [
-      "Exit multiple",
-      "Exit timing",
-      "Management-fee base",
-      "Downside and upside cases"
+      "NAV rebuilt against every report",
+      "Carry against the reported balance at each feeder",
+      "My IRR against the fund's own"
     ],
     "risks": [
-      "The investments and exit multiples are assumptions, not data reported by a fund manager.",
-      "Fund IRR is sensitive to the timing of calls and distributions.",
-      "The simplified scenario table should not be confused with the detailed whole-fund waterfall."
+      "The fund values its holdings at what the underlying managers report, usually a quarter late.",
+      "Growth and the timing of exits are my assumptions.",
+      "The 87% price is the market average from Jefferies. This stake could fetch more or less.",
+      "Each feeder fund pays its own costs, so an investor earns less than the fund. This is a study and is not investment advice."
     ],
     "sources": [
       [
-        "ILPA Principles 3.0",
-        "https://ilpa.org/wp-content/uploads/2019/06/ILPA-Principles-3.0_2019.pdf"
+        "Fund reports to the SEC",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001702885&type=N-CSR"
       ],
       [
-        "ILPA private equity glossary",
-        "https://ilpa.org/resources-tools/private-equity-101/private-equity-glossary/"
+        "Feeder fund reports",
+        "https://www.sec.gov/cgi-bin/browse-edgar?company=nb+crossroads+private+markets+fund+v&type=N-CSRS"
       ],
       [
-        "Duane Morris fund waterfall reference",
-        "https://www.duanemorris.com/site/static/private_equity_fund_distribution_waterfalls.pdf"
+        "Jefferies, secondary market review",
+        "https://www.jefferies.com/wp-content/uploads/sites/4/2026/07/Jefferies-Global-Secondary-Market-Review-July-2026.pdf"
+      ],
+      [
+        "J.P. Morgan long-term assumptions",
+        "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/portfolio-insights/ltcma/noindex/ltcma-2027-report.pdf"
       ]
     ],
     "images": [
       [
-        "assets/models/private-equity-fund-metrics.png",
-        "Fund economics and LP return metrics"
+        "assets/models/private-equity-fund-summary.svg",
+        "Fund results, forecasts and value to hold"
       ],
       [
-        "assets/models/private-equity-fund-scenarios.png",
-        "Downside, base and upside fund returns"
+        "assets/models/private-equity-fund-returns.svg",
+        "Multiples, returns and comparison with the stock market"
       ],
       [
-        "assets/models/private-equity-fund-sensitivity.png",
-        "Net IRR and TVPI sensitivities"
+        "assets/models/private-equity-fund-carry.svg",
+        "Carry and fees worked out at each feeder fund"
+      ],
+      [
+        "assets/models/private-equity-fund-hold-or-sell.svg",
+        "Value to hold, price table and the decision"
       ]
     ],
-    "findingTitle": "Fund return",
-    "architectureTitle": "Fund mechanics",
-    "testedTitle": "Return sensitivities",
-    "limitsTitle": "Where fund outcomes can diverge",
-    "buildTitle": "How commitments become LP cash flows",
-    "outputsKicker": "Fund views",
-    "outputsTitle": "Fund cash flows, waterfall and return cases",
-    "outputsIntro": "Capital calls and realizations feed fees, the waterfall and the LP return profile.",
+    "findingTitle": "What the reports show",
+    "architectureTitle": "Fund analysis",
+    "testedTitle": "Checks",
+    "limitsTitle": "What could change the answer",
+    "buildTitle": "How the fund is followed and valued",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Returns, carry and stake value",
+    "outputsIntro": "Carry worked out again at each feeder fund matches the reported balance. The last sheet has the price at which holding and selling are equal.",
     "limitsKicker": "Fund limits",
-    "basis": "Hypothetical fund",
-    "asOf": "Fund schedule from 2026 to 2037"
+    "basis": "Public data",
+    "asOf": "Fund reports to September 30, 2026"
   },
   {
     "id": "startup-venture-capital",
     "group": "private-markets",
-    "title": "SaaS Funding and Cap Table Mechanics",
+    "title": "Figma Funding Rounds and Cap Table",
     "eyebrow": "Startup and venture capital",
-    "company": "Hypothetical SaaS company",
-    "decision": "How do the planned rounds and seed top-up affect runway and founder ownership?",
-    "short": "Seed to Series C, priced round by round, while the cash need grows and the founders' share shrinks.",
+    "company": "Figma",
+    "decision": "Who made money on Figma between the seed round and the IPO, and what is a share worth now?",
+    "short": "Every Figma round from 9 cents a share in 2013 to the $33 IPO: who owned what, who gets paid first in a sale, and what each investor's money has become.",
     "featured": false,
-    "verdict": "The plan needs a $38.61m top-up and leaves founders at 24.03%",
-    "verdictTone": "caution",
+    "verdict": "Seed investors hold 161 times their cost, and IPO buyers hold 0.43 times",
+    "verdictTone": "neutral",
     "conclusion": [
-      "The operating plan needs a $38.61m seed top-up in 2026 to keep cash above the modeled minimum. Across Seed, Series A, B and C plus the top-up, total new money is $343.61m.",
-      "The top-up is priced from an $80m pre-money valuation and gives the additional investor 32.55%. Founders move from 85.0% initially to 24.03% at exit. The growth case exists to drive the financing mechanics and is not presented as an investment forecast."
+      "The money was made early. At $14.13 a share, seed investors hold 161 times what they paid and Series A 71 times. The last two private rounds are under water at 0.66 and 0.61 times. Listing also cost Series E its liquidation preference. In a private sale at today's value it would be paid back first and get $198m. As ordinary stock the same shares are worth $131m.",
+      "Sales grew 43% last quarter. The weak spots are AI costs, which took the gross margin from 92% to 82% in under two years, and staff stock: the taxes on it used $211m in nine months, more than the $183m of free cash flow. My three cases put a share at $4, $14 and $28, or $15.04 weighted, so the price looks fair."
     ],
     "metrics": [
       [
-        "Additional financing",
-        "$38.61m",
-        "Modeled seed top-up"
+        "Seed round, 2013",
+        "161x",
+        "Paid 9 cents a share"
       ],
       [
-        "Total new money",
-        "$343.61m",
-        "All modeled rounds"
+        "Series E, 2021",
+        "0.66x",
+        "Paid $21.30 a share"
       ],
       [
-        "Founder ownership",
-        "24.03%",
-        "At exit"
+        "My value per share",
+        "$15.04",
+        "Weighted average of three cases"
       ],
       [
-        "Top-up investor",
-        "32.55%",
-        "Post-money ownership"
+        "Share price",
+        "$14.13",
+        "December 24, 2026"
       ]
     ],
     "architecture": [
-      "Operating plan and cash burn",
-      "Minimum cash requirement",
-      "Sequential financing rounds",
-      "Round-by-round cap table",
-      "Runway status",
-      "Ownership checks"
+      "Price, shares and company value at eight rounds",
+      "Ownership after every round, down to staff stock",
+      "What $1 put in at each round has become",
+      "Who gets paid first at eight sale prices",
+      "Quarterly growth, margins and the cost of staff stock",
+      "Three cases to 2031, and what an IPO buyer now needs"
     ],
     "tested": [
-      "Round size and valuation",
-      "Minimum cash threshold",
-      "Ownership dilution"
+      "Money raised and share counts against the prospectus",
+      "The payout adds back to the sale price in all eight cases",
+      "Four quarters against the yearly accounts"
     ],
     "risks": [
-      "The company and its operating, financing and exit assumptions are hypothetical.",
-      "The cap table omits liquidation preferences, convertibles, option-pool refreshes and follow-on rights.",
-      "Scenario ownership stays fixed, so operating outcomes do not trigger additional funding rounds."
+      "Company values for Series A to E are press figures. Fully diluted share counts for those rounds follow from them.",
+      "The return table ignores tax and any selling along the way.",
+      "Some Series E and 2024 buyers also bought earlier, so their own returns can be higher.",
+      "Growth, margins and exit multiples are my assumptions. This is a study and is not investment advice."
     ],
     "sources": [
       [
-        "Datadog S-1",
-        "https://www.sec.gov/Archives/edgar/data/1561550/000119312519227783/d745413ds1.htm"
+        "Figma IPO prospectus",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001579878&type=424B4"
       ],
       [
-        "Datadog FY2019 results",
-        "https://investors.datadoghq.com/news-releases/news-release-details/datadog-announces-fourth-quarter-and-full-year-2019-results/"
+        "Figma 10-Q, September 2026",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001579878&type=10-Q"
       ],
       [
-        "NVCA model term sheet",
-        "https://nvca.org/wp-content/uploads/2019/06/NVCA-Model-Term-Sheet-1.doc"
+        "Figma 10-K, 2025",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001579878&type=10-K"
+      ],
+      [
+        "Figma Q3 2026 release",
+        "https://www.sec.gov/Archives/edgar/data/1579878/000162828026070133/q326pressrelease.htm"
+      ],
+      [
+        "PitchBook data, Yahoo Finance",
+        "https://finance.yahoo.com/news/adobe-pay-record-setting-20b-050000081.html"
+      ],
+      [
+        "IPO price, CNBC",
+        "https://www.cnbc.com/2025/07/30/figma-prices-ipo-at-33-above-expected-range.html"
       ]
     ],
     "images": [
       [
-        "assets/models/startup-funding-rounds.png",
-        "Financing rounds and sequential top-up pricing"
+        "assets/models/startup-venture-capital-summary.svg",
+        "What each round's money has become, and value per share"
       ],
       [
-        "assets/models/startup-cash-runway.png",
-        "Cash needs, funding proceeds and runway"
+        "assets/models/startup-venture-capital-cap-table.svg",
+        "Ownership after every round"
       ],
       [
-        "assets/models/startup-cap-table.png",
-        "Founder and investor ownership through each round"
+        "assets/models/startup-venture-capital-exit-waterfall.svg",
+        "Who gets paid first at eight sale prices"
+      ],
+      [
+        "assets/models/startup-venture-capital-forecast.svg",
+        "Three cases to 2031 and the value of a share today"
       ]
     ],
-    "findingTitle": "Funding and ownership result",
-    "architectureTitle": "Financing mechanics",
-    "testedTitle": "Cap-table checks",
-    "limitsTitle": "What the cap table leaves out",
-    "buildTitle": "How cash needs change ownership",
-    "outputsKicker": "Venture views",
-    "outputsTitle": "Funding rounds, runway and dilution",
-    "outputsIntro": "Cash needs set the round size, sequential pricing sets new-investor ownership and the cap table carries that dilution through exit.",
+    "findingTitle": "Who made money",
+    "architectureTitle": "Venture analysis",
+    "testedTitle": "Checks",
+    "limitsTitle": "What the numbers leave out",
+    "buildTitle": "How the rounds are followed",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Rounds, ownership and value",
+    "outputsIntro": "The payout sheet runs eight sale prices, from $250m to $20bn, through the order in which each round is paid.",
     "limitsKicker": "Cap-table limits",
-    "basis": "Hypothetical company, public SaaS benchmarks",
-    "asOf": "Model date August 25, 2026; forecast through 2031E"
+    "basis": "Public data",
+    "asOf": "Seed round in 2013 to the December 24, 2026 close"
   },
   {
     "id": "european-defence-ma",
     "group": "investment-banking",
-    "title": "European Defense M&A Target Screen",
-    "eyebrow": "M&A screening",
-    "company": "Thales, Rheinmetall and RENK",
-    "decision": "Do the modeled Rheinmetall or RENK acquisition cases create value for Thales?",
-    "short": "Two German defense companies run through DCF, trading comps, precedents, synergies, financing, leverage and accretion.",
+    "title": "European Defense M&A: Two Deals of 2026",
+    "eyebrow": "M&A valuation",
+    "company": "Rheinmetall and NVL, RENK and David Brown Defence",
+    "decision": "Did Rheinmetall and RENK pay fair prices for the companies they bought in 2026?",
+    "short": "Rheinmetall bought the warship builder NVL, and RENK bought the gear maker David Brown Defence. Each is valued on cash flows, listed peers and past deals, then set against the price.",
     "featured": false,
-    "verdict": "Neither target clears the modeled screen at the stated terms",
-    "verdictTone": "caution",
+    "verdict": "NVL is worth €3.3bn on analysts' forecasts against €1.6bn paid",
+    "verdictTone": "positive",
     "conclusion": [
-      "Rheinmetall's proposed terms imply an 88.3% premium to blended DCF, 81.9% first-year dilution and 8.00x pro forma net debt to EBITDA. It fails the price, earnings and leverage screens by a wide margin.",
-      "RENK is less leveraged at 1.56x, but still carries a 34.6% premium to blended DCF and 7.7% first-year dilution. At these case terms, the better response is to reprice or restructure rather than proceed."
+      "Rheinmetall paid €1,586m for NVL in February 2026. Four months later Germany dropped the F126 frigates, and €2.2bn of orders went with them, 39% of the order book. I still think the price was good. NVL is worth €3.3bn on analysts' average forecasts, €2.4bn on their lowest, and €1.7bn if sales only keep up with inflation.",
+      "RENK has not said what it paid for David Brown Defence. I use €192m, the average of the DZ Bank and Bloomberg estimates. My case makes the business worth €230m. If margins stay where they are it is worth €158m, and RENK would need savings of about €3m a year to get its money back."
     ],
     "metrics": [
       [
-        "Rheinmetall DCF",
-        "€1,118.52",
-        "Blended value per share"
+        "Paid for NVL",
+        "€1.60bn",
+        "With deal costs"
       ],
       [
-        "Rheinmetall leverage",
-        "8.00x",
-        "Pro forma net debt/EBITDA"
+        "NVL, analysts' average",
+        "€3.25bn",
+        "Range of five cases: €1.7bn to €5.4bn"
       ],
       [
-        "RENK DCF",
-        "€58.44",
-        "Blended value per share"
+        "Return on NVL",
+        "8.6%",
+        "2027, against an 8.3% cost of capital"
       ],
       [
-        "RENK leverage",
-        "1.56x",
-        "Pro forma net debt/EBITDA"
+        "David Brown, my case",
+        "€230m",
+        "Price estimated at €192m"
       ]
     ],
     "architecture": [
-      "Target operating cases",
-      "DCF and market valuation",
-      "Offer premium",
-      "Synergy assumptions",
-      "Financing and leverage",
-      "Accretion and dilution"
+      "Price, purchase accounting and order book at NVL",
+      "Five forecasts for NVL, from the takeover plan to no real growth",
+      "Three forecasts for David Brown Defence",
+      "Listed peers and six past defense deals",
+      "Return on the price against the cost of capital",
+      "Effect on each buyer's earnings and debt"
     ],
     "tested": [
-      "Offer price",
-      "Synergy capture",
-      "Debt funding and interest cost"
+      "NVL's price, goodwill and cash outflow against Rheinmetall's report",
+      "Cost of capital, margins and fewer ships sold",
+      "The fall in sales that would give back the price"
     ],
     "risks": [
-      "Unaffected share prices and acquisition premiums are editable case assumptions, not current quotes.",
-      "Synergies and financing terms are academic inputs rather than announced transaction terms.",
-      "Execution, regulation and defense-sector policy require separate diligence."
+      "RENK's price is not public, so the David Brown result rests on two press estimates.",
+      "Rheinmetall calls its purchase accounting provisional, and the final price was still being settled at June 30, 2026.",
+      "Margin matters most at NVL. I assume 10% in the long run, the listed yards earn 6%, and each point is worth about €223m.",
+      "Orders in hand cover 42% of the sales analysts expect to 2030. The rest still has to be won."
     ],
     "sources": [
       [
-        "Rheinmetall FY2025 results",
-        "https://www.rheinmetall.com/en/media/news-watch/news/2026/03/2026-03-11-rheinmetall-presents-annual-report-for-2025"
+        "Rheinmetall half-year report 2026",
+        "https://www.rheinmetall.com/Rheinmetall%20Group/Investor%20Relations/Ver%C3%B6ffentlichungen/2026/Q2/Rheinmetall-Half-Yearly-Financial-Report-2026.pdf"
       ],
       [
-        "Thales FY2025 results",
-        "https://www.thalesgroup.com/en/news-centre/press-releases/thales-reports-its-2025-full-year-results"
+        "Rheinmetall third-quarter statement 2026",
+        "https://www.rheinmetall.com/Rheinmetall%20Group/Investor%20Relations/Ver%C3%B6ffentlichungen/2026/Q3/Rheinmetall-Quarterly-Statement-2026-Q3.pdf"
       ],
       [
-        "RENK FY2025 results",
-        "https://ir.renk.com/news-releases/news-release-details/fiscal-year-2025-renk-group-ag-achieves-annual-targets-new"
+        "Vara Research, analyst averages",
+        "https://vara-services.com/rheinmetall/"
       ],
       [
-        "European Central Bank data portal",
-        "https://data.ecb.europa.eu/"
+        "RENK on David Brown Defence",
+        "https://www.presseportal.de/pm/171595/6307648"
+      ],
+      [
+        "RENK on the closing",
+        "https://defence-industry.eu/renk-acquires-david-brown-defence-to-expand-naval-propulsion-business-in-the-uk/"
+      ],
+      [
+        "Price estimates, Option Finance",
+        "https://www.optionfinance.fr/info-financiere-en-continu/d/2026-07-03-renk-rachete-david-brown-defence-dz-bank-reagit.html"
+      ],
+      [
+        "Damodaran, equity risk premium",
+        "https://pages.stern.nyu.edu/~adamodar/"
       ]
     ],
     "images": [
       [
-        "assets/models/european-defence-ma-summary.png",
-        "Rheinmetall and RENK transaction conclusions"
+        "assets/models/european-defence-ma-summary.svg",
+        "Value against price for NVL and David Brown Defence"
       ],
       [
-        "assets/models/european-defence-ma-rhm-dcf.png",
-        "Rheinmetall DCF outputs and sensitivities"
+        "assets/models/european-defence-ma-nvl-price.svg",
+        "What Rheinmetall paid for NVL, what came with it and the order book"
       ],
       [
-        "assets/models/european-defence-ma-renk-dcf.png",
-        "RENK DCF outputs and sensitivities"
+        "assets/models/european-defence-ma-david-brown.svg",
+        "David Brown Defence in three cases"
       ],
       [
-        "assets/models/european-defence-ma-transactions.png",
-        "Rheinmetall leverage, valuation and dilution diagnostics"
+        "assets/models/european-defence-ma-value-ranges.svg",
+        "Value of both businesses by method"
       ]
     ],
-    "findingTitle": "Target-screen result",
-    "contribution": "This was an academic team assignment. I present the submitted result as team work because ownership was not tracked by section.",
+    "findingTitle": "Were they worth the price?",
+    "contribution": "The first version was an academic exercise that tested invented takeovers of Rheinmetall and RENK. This one, from December 2026, values two deals that went through.",
     "contributionKicker": "Project context",
-    "contributionTitle": "Team assignment",
-    "architectureTitle": "Target analysis",
-    "testedTitle": "Deal checks",
-    "limitsTitle": "What the screen does not establish",
-    "buildTitle": "How the two targets were compared",
-    "outputsKicker": "Target views",
-    "outputsTitle": "Target valuation and transaction impact",
-    "outputsIntro": "Both targets face the same valuation, financing and earnings-impact tests before the terms are compared.",
-    "limitsKicker": "Screening limits",
-    "basis": "Academic case study",
-    "asOf": "Valuation date July 20, 2026 using FY2025 reporting and FY2026 guidance"
+    "contributionTitle": "Where it started",
+    "architectureTitle": "Deal analysis",
+    "testedTitle": "Checks",
+    "limitsTitle": "What the valuation depends on",
+    "buildTitle": "How the two deals are valued",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Price paid and value by method",
+    "outputsIntro": "Each method gives a low, a middle and a high value, with the price at the foot of the table.",
+    "limitsKicker": "Deal limits",
+    "basis": "Public data",
+    "asOf": "Deals closed in February and November 2026; prices at December 23, 2026"
   },
   {
     "id": "credit-analysis",
@@ -1428,94 +1571,111 @@ window.portfolioProjects = [
     "title": "Verizon Credit Analysis",
     "eyebrow": "Corporate credit",
     "company": "Verizon Communications",
-    "decision": "Does recurring cash generation provide enough capacity to reduce leverage and preserve coverage?",
-    "short": "Cash flow, leverage, coverage and debt capacity, each measured against thresholds set out on the page.",
+    "decision": "Is BBB+ still the right rating for Verizon after it bought Frontier?",
+    "short": "Verizon after the Frontier deal: debt rebuilt the way each rating agency counts it, a price war as the downside, and how far EBITDA can fall before a downgrade.",
     "featured": true,
-    "verdict": "The base and downside cases stay inside all three internal credit thresholds",
-    "verdictTone": "positive",
+    "verdict": "BBB+ looks right. Baa1 is at risk in a price war",
+    "verdictTone": "neutral",
     "conclusion": [
-      "The 2026E base case carries 2.73x net leverage against a 3.75x maximum, 7.63x interest coverage against a 4.00x minimum and 2.97x DSCR against a 1.30x minimum. Net leverage declines to 2.22x by 2030E.",
-      "The 2026 downside reaches 3.10x net leverage and 5.73x interest coverage, still within the analytical limits. High absolute debt, capital intensity and shareholder distributions remain the principal constraints."
+      "Buying Frontier took net unsecured debt from 2.2 times EBITDA to 2.6 times in March 2026. It was back to 2.3 times by September, and my base case reaches 2.2 times in 2027, inside Verizon's own target of 2.0 to 2.25 times.",
+      "Moody's has the tighter limit. On its measure I get 2.8 times in 2027 against a limit of 3.0, so EBITDA could fall 8% before a downgrade. S&P's limit leaves room for 19%. In a price war, leverage on Moody's basis reaches 3.2 times even with buybacks stopped from 2028."
     ],
     "metrics": [
       [
-        "2026E net leverage",
-        "2.73x",
-        "3.75x internal maximum"
+        "Net unsecured debt / EBITDA",
+        "2.3x",
+        "September 2026; 2.2x in 2027E"
       ],
       [
-        "2026E interest coverage",
-        "7.63x",
-        "4.00x internal minimum"
+        "Leverage on Moody's basis",
+        "2.8x",
+        "2027E; limit 3.0x"
       ],
       [
-        "2026E DSCR",
-        "2.97x",
-        "1.30x internal minimum"
+        "Room before a downgrade",
+        "8%",
+        "Fall in EBITDA that reaches Moody's limit"
       ],
       [
-        "Downside net leverage",
-        "3.10x",
-        "2026 downside"
+        "Sources / uses of cash",
+        "1.42x",
+        "Next twelve months"
       ]
     ],
     "architecture": [
-      "Reported financial base",
-      "Cash-flow forecast",
-      "Debt and maturity schedule",
-      "Leverage and coverage",
-      "Internal thresholds and sensitivities"
+      "Reported results from 2022 and balance sheets from 2023",
+      "Base and price-war forecasts to 2030 with full balance sheets",
+      "Debt by type, maturities and junior notes",
+      "Leverage rebuilt on S&P's and Moody's basis",
+      "Sources and uses of cash for the next twelve months",
+      "Tests against each agency's limits"
     ],
     "tested": [
-      "Revenue and EBITDA pressure",
-      "Capital expenditure",
-      "Interest cost",
-      "Debt reduction"
+      "EBITDA, net income and debt against the filings",
+      "Balance sheets that balance in every year of both cases",
+      "Lower EBITDA against larger buybacks"
     ],
     "risks": [
-      "The thresholds are analytical screens, not contractual covenants or agency criteria.",
-      "Capital intensity, spectrum spending and shareholder distributions can slow deleveraging.",
-      "Reported and adjusted debt definitions require reconciliation before comparison with company or agency leverage measures."
+      "The agencies do not publish every adjustment. I rebuild their measures and add the average gap to S&P's own numbers.",
+      "The last twelve months hold about eight months of Frontier, so full-year leverage is slightly better than shown.",
+      "Verizon's bonds and credit line have no leverage covenant. The rating is what limits its borrowing.",
+      "Buybacks of $9bn to $10bn a year from 2027 are my assumption."
     ],
     "sources": [
       [
-        "Verizon FY2025 earnings release",
-        "https://www.verizon.com/about/news/verizon-delivers-2025-financial-guidance-highest-quarterly-net-adds"
+        "Verizon 10-K, 2025",
+        "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/"
       ],
       [
-        "Verizon 2025 Form 10-K",
-        "https://www.verizon.com/about/sites/default/files/2025-Annual-Report-on-Form-10k.pdf"
+        "Verizon 10-Q, September 2026",
+        "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/"
       ],
       [
-        "SEC filing",
-        "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm"
+        "Verizon Q3 2026 release",
+        "https://www.sec.gov/Archives/edgar/data/732712/000073271226000049/"
+      ],
+      [
+        "S&P on Verizon and Frontier",
+        "https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3505671"
+      ],
+      [
+        "Moody's on Verizon",
+        "https://ratings.moodys.com/ratings-news/448347"
+      ],
+      [
+        "Verizon fixed income page",
+        "https://www.verizon.com/about/investors/feed/fixed-income"
       ]
     ],
     "images": [
       [
-        "assets/models/credit-analysis-dashboard.png",
-        "Leverage, coverage, free cash flow and threshold headroom"
+        "assets/models/credit-analysis-summary.svg",
+        "Leverage, cash flow and rating tests in both cases"
       ],
       [
-        "assets/models/credit-analysis-thresholds.png",
-        "Internal leverage, coverage and DSCR thresholds"
+        "assets/models/credit-analysis-base-forecast.svg",
+        "Base forecast to 2030: earnings, cash flow, balance sheet and credit measures"
       ],
       [
-        "assets/models/credit-analysis-downside.png",
-        "Downside leverage, coverage and free cash flow"
+        "assets/models/credit-analysis-debt-and-liquidity.svg",
+        "Debt by type, maturities and cash needs"
+      ],
+      [
+        "assets/models/credit-analysis-rating-tests.svg",
+        "Distance to S&P's and Moody's limits"
       ]
     ],
     "findingTitle": "Credit view",
     "architectureTitle": "Credit build",
-    "testedTitle": "Downside checks",
+    "testedTitle": "Checks",
     "limitsTitle": "What could weaken the credit view",
     "buildTitle": "How the credit case is built",
-    "outputsKicker": "Credit views",
-    "outputsTitle": "Leverage, coverage and downside",
-    "outputsIntro": "Debt and cash flow reconcile before leverage, coverage and the internal downside thresholds are tested.",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Forecast, debt and rating tests",
+    "outputsIntro": "Red cells on the rating sheet are above a limit.",
     "limitsKicker": "Credit limits",
     "basis": "Public data",
-    "asOf": "FY2025 reported base, forecasts through 2030E"
+    "asOf": "Results to September 30, 2026; forecast to 2030"
   },
   {
     "id": "rolls-royce-credit-treasury",
@@ -1523,274 +1683,331 @@ window.portfolioProjects = [
     "title": "Rolls-Royce Credit and Treasury Review",
     "eyebrow": "Credit and treasury",
     "company": "Rolls-Royce Holdings",
-    "decision": "Are liquidity and leverage strong enough to support the current refinancing and distribution plans?",
-    "short": "Rolls-Royce is paying shareholders again. This follows the cash, debt, liquidity and maturity wall to see how much room is left if the downside case arrives.",
+    "decision": "How much cash should Rolls-Royce hold before it agrees the next buyback?",
+    "short": "Rolls-Royce plans to buy back £7bn to £9bn of shares by 2028. This asks how much cash it would need if air travel fell the way it did in 2020, and whether the plan leaves enough.",
     "featured": true,
-    "verdict": "Cash-floor coverage is 1.43x, below the 1.50x guardrail",
+    "verdict": "It needs £6.4bn before a shock and is on course for £5.8bn",
     "verdictTone": "caution",
     "conclusion": [
-      "Pro forma gross liquidity is £8.56bn and gross sources-to-uses coverage is 2.47x. After preserving the £5.00bn cash floor, coverage falls to 1.43x and misses the 1.50x internal guardrail.",
-      "The current 2026 distribution plan equals 101% of FY2025 free cash flow and rises to 194% of free cash flow in the downside. Capping distributions at 50% of prior-year free cash flow would retain about £1.67bn for maturities and operating resilience."
+      "Rolls-Royce earns enough to pay for its buyback. From 2026 to 2028 my forecast buys back £8.6bn of shares, repays every bond that falls due and still ends with £5.3bn of cash.",
+      "A repeat of 2020 is the harder test. If flying hours fell to 55% of 2019 levels in 2027, free cash flow would swing to an outflow of £1.4bn and cash would drop to £1.6bn. Getting through that without the credit line takes £6.4bn at the start of 2027, and my forecast is £0.6bn short. I would spread the next buyback over the year and leave the credit line alone."
     ],
     "metrics": [
       [
-        "Cash-floor coverage",
-        "1.43x",
-        "Below 1.50x guardrail"
+        "Cash to hold",
+        "£6.4bn",
+        "Before a shock in 2027"
       ],
       [
-        "Gross liquidity",
-        "£8.56bn",
-        "Transaction-only pro forma"
+        "Cash forecast",
+        "£5.8bn",
+        "December 2026"
       ],
       [
-        "Current distributions",
-        "101%",
-        "Of FY2025 free cash flow"
+        "Free cash flow in the shock",
+        "(£1.4bn)",
+        "2027, hours at 55% of 2019"
       ],
       [
-        "Downside distributions",
-        "194%",
-        "Of 2026 downside free cash flow"
+        "Free cash flow, base case",
+        "£3.9bn",
+        "2026E; £5.1bn in 2028E"
       ]
     ],
     "architecture": [
-      "Historical cash flow",
-      "Debt and maturity schedule",
-      "Liquidity bridge",
-      "Base and downside cases",
-      "Distribution guardrails",
-      "Credit and source checks"
+      "Profit, free cash flow and net cash from 2024",
+      "Bonds, maturities and the 2027 repayment",
+      "Base forecast to 2028 with buybacks and dividends",
+      "An air travel shock measured on 2020 and 2021",
+      "The dollar hedge book and its effect on profit",
+      "Rating limits and the other two big engine makers"
     ],
     "tested": [
-      "Cash conversion",
-      "Distribution level",
-      "Downside leverage and maturity coverage"
+      "Revenue, profit and cash flow against the releases",
+      "Flying hours of 43% to 100% of 2019 against five levels of cash",
+      "Forecast against 2026 guidance and the 2028 target"
     ],
     "risks": [
-      "Free cash flow can benefit from long-term service-agreement balances and working-capital timing.",
-      "The FFO proxy, credit view and policy guardrails are analytical measures rather than agency or management calculations.",
-      "The May 2026 bond issuance extends tenor, but using that capacity for distributions would weaken liquidity resilience."
+      "The shock gives no credit for cost cuts or lower tax, so it is harsh by design.",
+      "The 2028 targets will be reviewed with the results on February 25, 2027.",
+      "Old currency hedges running off lift profit through 2028. That help ends when the hedge book reaches $1.33 to the pound.",
+      "The leverage measures are my estimates from the accounts. The S&P limit is the last one it published, from December 2025."
     ],
     "sources": [
       [
-        "Rolls-Royce 2025 annual report",
-        "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2026/rolls-royce-holdings-plc-annual-report-2025-accessible.pdf"
+        "Rolls-Royce full-year results 2025",
+        "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/investors/results/2025-full-year-results/rr-holdings-plc-2025-full-year-results-press-release.pdf"
       ],
       [
-        "Rolls-Royce H1 FY2026 results",
-        "https://www.rolls-royce.com/media/press-releases/2026/30-07-2026-rr-holdings-plc-2026-half-year-results.aspx"
+        "Rolls-Royce half-year results 2026",
+        "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/investors/rr-holdings-plc-2026-half-year-results-press-release.pdf"
       ],
       [
-        "Rolls-Royce debt securities",
-        "https://www.rolls-royce.com/investors/debt-securities.aspx"
+        "Trading update, November 2026",
+        "https://www.rolls-royce.com/media/press-releases/2026/12-11-2026-rr-holdings-plc-trading-update.aspx"
       ],
       [
-        "Rolls-Royce May 2026 bond issuance",
-        "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/investors/debt-securities/rolls-royce-holdings-plc-issues-euro-bonds-may-2026.pdf"
+        "Annual Report 2025",
+        "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/annual-report/2026/2025-annual-report-interactive.pdf"
+      ],
+      [
+        "Full-year results 2020",
+        "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/investors/2020-full-year-press-release.pdf"
+      ],
+      [
+        "S&P research update",
+        "https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3625264"
       ]
     ],
     "images": [
       [
-        "assets/models/rolls-royce-credit-treasury-dashboard.png",
-        "Credit conclusion, liquidity and capital-allocation actions"
+        "assets/models/rolls-royce-credit-treasury-summary.svg",
+        "Base case, air travel shock and the cash test"
       ],
       [
-        "assets/models/rolls-royce-credit-treasury-liquidity.png",
-        "Cash-floor-adjusted sources and uses"
+        "assets/models/rolls-royce-credit-treasury-shock.svg",
+        "Cash flow and balance sheet if flying halves in 2027"
       ],
       [
-        "assets/models/rolls-royce-credit-treasury-scenarios.png",
-        "Downside, base and upside credit cases"
+        "assets/models/rolls-royce-credit-treasury-cash-needed.svg",
+        "Cash needed to get through the shock"
+      ],
+      [
+        "assets/models/rolls-royce-credit-treasury-stress-grid.svg",
+        "Cash left by flying hours and starting cash"
       ]
     ],
     "findingTitle": "Treasury view",
     "architectureTitle": "Credit and liquidity build",
-    "testedTitle": "Treasury cases",
-    "limitsTitle": "What could reduce liquidity headroom",
-    "buildTitle": "How cash and maturities were linked",
-    "outputsKicker": "Treasury views",
-    "outputsTitle": "Liquidity, distributions and downside",
-    "outputsIntro": "The maturity schedule and scenario cash flow show how distributions change liquidity headroom.",
+    "testedTitle": "Checks",
+    "limitsTitle": "What the cash test leaves out",
+    "buildTitle": "How the cash need is worked out",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Shock, cash need and stress grid",
+    "outputsIntro": "On the grid, dark red means cash runs out without outside money. Light red means the credit line would be needed.",
     "limitsKicker": "Treasury limits",
     "basis": "Public data",
-    "asOf": "Information through August 25, 2026, including H1 FY2026 results"
+    "asOf": "Results to June 30, 2026; forecast to 2028"
   },
   {
     "id": "portfolio-management",
     "group": "portfolio-risk",
-    "title": "Multi-Asset Portfolio and Risk",
+    "title": "Multi-Asset Portfolio Attribution and Risk",
     "eyebrow": "Portfolio management",
-    "company": "Synthetic six-asset policy portfolio",
-    "decision": "How do policy weights feed modeled return, volatility, drawdown and contribution to risk?",
-    "short": "Six synthetic proxies stand in for real asset classes to work through return, drawdown, tracking risk, correlation and contribution.",
+    "company": "iShares Core 60/40 Balanced Allocation ETF",
+    "decision": "Why did a global 60/40 fund trail a plain US one, and what would I change now?",
+    "short": "Seven years of a $3.9bn 60/40 fund rebuilt from its SEC filings: what drove the return, where the risk sits, and what a smaller share weight does on J.P. Morgan's forecasts.",
     "featured": false,
-    "verdict": "A method case on synthetic data, not a track record",
-    "verdictTone": "caution",
+    "verdict": "Foreign shares explain why the fund trailed a plain 60/40",
+    "verdictTone": "neutral",
     "conclusion": [
-      "The embedded six-asset proxy series produces a modeled 12.82% annualized return, 7.32% volatility, 1.22 Sharpe ratio and 4.40% maximum drawdown.",
-      "Every exposure and benchmark is a synthetic proxy. The workbook demonstrates portfolio mechanics and must be rerun with dated market data before any historical-performance claim."
+      "The fund returned 8.0% a year. A plain mix of 60% in an S&P 500 fund and 40% in US bonds returned 9.7%. The fund did its job, trailing its own index by 0.13% a year, about its fee. Foreign shares cost 1.5% a year against the plain mix, though they have added 2.8% since the start of 2025.",
+      "Shares are 62% of the money and 86% of the risk. J.P. Morgan expects them to beat bonds by only 2.0% a year, so I would cut shares to 57%. That costs 0.09% a year of expected return and improves a one-in-twenty year by 0.7%. For a client who spends from the pot, 4.5% a year, raised with inflation, lasted 25 years in 9 paths out of 10."
     ],
     "metrics": [
       [
-        "Modeled annualized return",
-        "12.82%",
-        "Synthetic series"
+        "Fund return",
+        "8.0%",
+        "A year, seven years to October 2026"
       ],
       [
-        "Modeled annualized volatility",
-        "7.32%",
-        "Synthetic series"
+        "Plain 60/40",
+        "9.7%",
+        "S&P 500 and US bond funds"
       ],
       [
-        "Modeled Sharpe ratio",
-        "1.22",
-        "Synthetic series"
+        "Risk from shares",
+        "86%",
+        "On 62% of the money"
       ],
       [
-        "Modeled maximum drawdown",
-        "(4.40%)",
-        "Synthetic portfolio"
+        "Worst fall from a peak",
+        "(20.8%)",
+        "Monthly figures"
       ]
     ],
     "architecture": [
-      "Asset-class proxies and weights",
-      "Synthetic monthly index levels",
-      "Modeled monthly returns",
-      "Modeled performance and drawdown",
-      "Correlation and risk contribution",
-      "Allocation scenarios"
+      "Holdings at 29 quarter ends from SEC filings",
+      "Monthly weights and returns for seven underlying funds",
+      "Return explained by holding and linked over seven years",
+      "Risk by holding, correlations and past bad spells",
+      "Expected return and risk on J.P. Morgan's forecasts",
+      "300 spending paths of 25 years"
     ],
     "tested": [
-      "Equity sell-off",
-      "Rate shock",
-      "Inflation surprise",
-      "Growth rally and dollar weakness"
+      "Rebuilt returns against the fund's own for 2021 to 2025",
+      "Monthly effects that leave nothing over",
+      "Falls in shares against moves in bond yields"
     ],
     "risks": [
-      "The embedded monthly levels are synthetic, not observed adjusted-close quotations.",
-      "The case omits taxes, transaction costs, trading slippage and implementation constraints.",
-      "Every output must be rerun with dated market data before investment use."
+      "Seven years is one sample, and it suited US shares.",
+      "Past returns are after fund fees and before tax and dealing costs.",
+      "The forecast returns are J.P. Morgan's. The weights and limits are my choices.",
+      "With 300 paths, a 10% chance is good to about 2 points either way. This is a study and is not investment advice."
     ],
-    "sources": [],
-    "images": [
+    "sources": [
       [
-        "assets/models/portfolio-management-dashboard.png",
-        "Synthetic-series return, risk, allocation and scenario summary"
+        "The fund's holdings filings",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001100663&type=NPORT-P"
       ],
       [
-        "assets/models/portfolio-management-controls.png",
-        "Formula, drawdown and frontier checks"
+        "iShares prospectus",
+        "https://www.blackrock.com/americas-offshore/en/literature/prospectus/p-ishares-allocation-7-31.pdf"
+      ],
+      [
+        "iShares fact sheet",
+        "https://www.ishares.com/us/literature/fact-sheet/aor-ishares-core-60-40-balanced-allocation-etf-fund-fact-sheet-en-us.pdf"
+      ],
+      [
+        "J.P. Morgan long-term assumptions",
+        "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/portfolio-insights/ltcma/noindex/ltcma-2027-report.pdf"
       ]
     ],
-    "findingTitle": "Portfolio result",
+    "images": [
+      [
+        "assets/models/portfolio-management-summary.svg",
+        "Fund return, forecast and what made the gap"
+      ],
+      [
+        "assets/models/portfolio-management-attribution.svg",
+        "Gap to a plain 60/40 by year and by holding"
+      ],
+      [
+        "assets/models/portfolio-management-risk.svg",
+        "Correlations and share of the risk by holding"
+      ],
+      [
+        "assets/models/portfolio-management-stress-tests.svg",
+        "Past bad spells and a grid of share and yield moves"
+      ]
+    ],
+    "findingTitle": "What the seven years show",
     "architectureTitle": "Portfolio analysis",
-    "testedTitle": "Scenario work",
-    "limitsTitle": "Limits of the synthetic series",
-    "buildTitle": "How the calculation method works",
-    "outputsKicker": "Portfolio views",
-    "outputsTitle": "Modeled return, risk and contribution",
-    "outputsIntro": "The synthetic-series outputs show how weights feed modeled return, drawdown, benchmark risk and contribution to risk.",
-    "limitsKicker": "Method limits",
-    "basis": "Synthetic index levels",
-    "asOf": "Monthly, January 31, 2021 to June 30, 2026",
-    "accessTitle": "Data basis",
-    "accessNote": "All asset names and index levels are synthetic proxies made for this case. No external security series, fund return history or benchmark record is embedded."
+    "testedTitle": "Checks",
+    "limitsTitle": "Limits of the analysis",
+    "buildTitle": "How the return is explained",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Attribution, risk and stress tests",
+    "outputsIntro": "The gap to the plain mix is worked out month by month and linked, so the parts add up to the whole.",
+    "limitsKicker": "Portfolio limits",
+    "basis": "Public data",
+    "asOf": "Seven years to October 31, 2026"
   },
   {
     "id": "sustainable-finance",
     "group": "portfolio-risk",
-    "title": "Sustainable Portfolio and ALM Review",
-    "eyebrow": "Sustainable finance and investment management",
-    "company": "Hypothetical €1.0bn pension portfolio",
-    "decision": "Can the portfolio improve risk-adjusted return and funded-ratio resilience while meeting its climate objectives?",
-    "short": "A pension scheme reaching for return, with the expected gain set against volatility, downside risk, the carbon it picks up and where the funded ratio ends up.",
+    "title": "USS Pension Surplus and Climate Review",
+    "eyebrow": "Sustainable finance and ALM",
+    "company": "Universities Superannuation Scheme",
+    "decision": "How much of a £16.9bn pension surplus can be given back?",
+    "short": "The UK universities' pension scheme has a £16.9bn surplus. This tests how much could go back to members and employers, how the investment mix changes the risk, and what a carbon price would cost.",
     "featured": false,
-    "verdict": "The return-seeking mix raises the carbon-intensity proxy",
-    "verdictTone": "caution",
+    "verdict": "About £4.8bn can go back at a 10% chance of a deficit in six years",
+    "verdictTone": "neutral",
     "conclusion": [
-      "Current weighted average carbon intensity is 111.25, compared with 129.85 for the return-seeking mix. Coverage is 85% and 96%, so the result is directionally useful but not a complete portfolio footprint.",
-      "A 50% reduction from the current proxy sets a 2030 target of 55.62. After correcting the lognormal percentile calculation, the 2030 funded ratio ranges from 0.903x at P10 to 1.131x at P50 and 1.416x at P90."
+      "At a 10% chance of a deficit in six years, USS could spend about £4.8bn today, or £2.6bn if contributions also drop to cost. Spending everything above 115% funded would raise the chance to 14%. Markets did most of the work since 2023, with 74% of the rise coming from returns above plan, and a bad spell could undo it. If growth assets fell 30% and yields fell 2 points, £0.5bn would be left.",
+      "Moving growth assets from 60% to 40% cuts the chance of a deficit from 5% to 2% and costs about £0.3bn a year of expected return. Carbon per pound invested is down 63% since 2019, ahead of target. A £150 carbon price, half of it passed on to customers, would cost the fund £1.8bn."
     ],
     "metrics": [
       [
-        "Current WACI",
-        "111.25",
-        "85% proxy coverage"
+        "Surplus",
+        "£16.9bn",
+        "127% funded, technical provisions"
       ],
       [
-        "Return-seeking WACI",
-        "129.85",
-        "96% proxy coverage"
+        "Can be given back",
+        "£4.8bn",
+        "At a 10% chance of a deficit"
       ],
       [
-        "2030 target WACI",
-        "55.62",
-        "50% reduction"
+        "Chance of a deficit",
+        "5%",
+        "Current plan, in six years"
       ],
       [
-        "2030 funded ratio",
-        "1.131x",
-        "P50 return-seeking case"
+        "Carbon per £ invested",
+        "63% lower",
+        "December 2025 against 2019"
       ]
     ],
     "architecture": [
-      "Capital-market assumptions",
-      "Correlation and covariance",
-      "Current and modeled allocations",
-      "Scenario analysis",
-      "Funded-ratio path",
-      "Climate proxy measures"
+      "The surplus from £7.4bn in 2023 to £16.9bn",
+      "A risk model set to match USS's published results",
+      "Three strategies USS tested, and one of mine",
+      "Spending against the contribution rate",
+      "Growth assets against rate hedging",
+      "Carbon path, carbon price and greener share indexes"
     ],
     "tested": [
-      "Rate cuts",
-      "Stagflation",
-      "Climate stress and surplus volatility"
+      "Surplus and funding ratios against the consultation",
+      "36 published USS figures, with an average miss of 0.7",
+      "Risk figures from real fund returns since 2018"
     ],
     "risks": [
-      "Carbon intensity, financed emissions and temperature figures are proxies with incomplete asset coverage.",
-      "EU Taxonomy alignment remains blank because the workbook does not contain a supportable input.",
-      "The asset-liability case uses a lognormal approximation, static correlations and long-term assumptions rather than a full stochastic liability model."
+      "USS's figures are provisional until the trustee signs off the valuation.",
+      "The chance of a deficit counts only where the scheme stands in six years. It could dip below on the way.",
+      "Listed funds stand in for USS's unlisted holdings in the market check.",
+      "The carbon price table leaves out slower growth across the economy, which is the larger climate risk."
     ],
     "sources": [
       [
-        "J.P. Morgan long-term capital market assumptions",
-        "https://am.jpmorgan.com/us/en/asset-management/institutional/insights/portfolio-insights/ltcma/"
+        "USS consultation, July 2026",
+        "https://www.uss.co.uk/-/media/project/ussmainsite/files/about-us/valuations_yearly/2026-valuation/consultation-on-proposed-technical-provisions-15-july-2026.pdf"
       ],
       [
-        "NGFS climate scenarios documentation",
-        "https://www.ngfs.net/system/files/2025-01/NGFS%20Climate%20Scenarios%20Technical%20Documentation.pdf"
+        "USS supporting information",
+        "https://www.uss.co.uk/-/media/project/ussmainsite/files/about-us/valuations_yearly/2026-valuation/consultation-supporting-information-15-july-2026.pdf"
       ],
       [
-        "MSCI index carbon footprint metrics",
-        "https://www.msci.com/documents/1296102/18370713/MSCI-IndexCarbonFootprintMetrics-cfs-en.pdf"
+        "USS climate report 2026",
+        "https://www.uss.co.uk/-/media/project/ussmainsite/files/how-we-invest/tcfd-report-2026.pdf"
       ],
       [
-        "BIS climate-risk scenario analysis",
-        "https://www.bis.org/fsi/fsisummaries/climate_risks_sa.htm"
+        "UCU on the 2026 valuation",
+        "https://www.ucu.org.uk/article/14446/2026-USS-valuation"
+      ],
+      [
+        "MSCI World SRI factsheet",
+        "https://www.msci.com/documents/10199/255599/msci-world-sri-index-eur-net.pdf"
+      ],
+      [
+        "MSCI Climate Paris Aligned factsheet",
+        "https://www.msci.com/documents/10199/255599/msci-world-climate-Paris-aligned-index-eur-net.pdf"
+      ],
+      [
+        "J.P. Morgan long-term assumptions",
+        "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/portfolio-insights/ltcma/noindex/ltcma-2027-report.pdf"
       ]
     ],
     "images": [
       [
-        "assets/models/sustainable-finance-climate-metrics.png",
-        "Carbon-intensity proxies, coverage and 2030 target"
+        "assets/models/sustainable-finance-summary.svg",
+        "Strategies, chance of a deficit and what can be given back"
       ],
       [
-        "assets/models/sustainable-finance-alm-percentiles.png",
-        "Funded-ratio percentiles and surplus risk"
+        "assets/models/sustainable-finance-surplus-walk.svg",
+        "How the surplus grew from 2023 to 2026"
+      ],
+      [
+        "assets/models/sustainable-finance-using-the-surplus.svg",
+        "Chance of a deficit by spending and contribution rate"
+      ],
+      [
+        "assets/models/sustainable-finance-climate.svg",
+        "Carbon per pound invested and the cost of a carbon price"
       ]
     ],
-    "findingTitle": "Allocation result",
+    "findingTitle": "What the model says",
     "architectureTitle": "Allocation and ALM build",
-    "testedTitle": "Stress cases",
-    "limitsTitle": "Limits of the climate and ALM inputs",
-    "buildTitle": "How the allocation and liabilities were joined",
-    "outputsKicker": "Allocation views",
-    "outputsTitle": "Allocation, stress and funded-ratio views",
-    "outputsIntro": "Climate proxies and the funded-ratio distribution show the trade-off between the two allocations.",
+    "testedTitle": "Checks",
+    "limitsTitle": "Limits of the pension and climate figures",
+    "buildTitle": "How the risk is modeled",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Surplus, spending and carbon",
+    "outputsIntro": "Red cells on the spending grid are above the 10% chance of a deficit I would accept.",
     "limitsKicker": "Mandate limits",
-    "basis": "Hypothetical pension scheme",
-    "asOf": "2026 long-term capital-market assumptions; sources through July 20, 2026"
+    "basis": "Public data",
+    "asOf": "Valuation at March 31, 2026"
   },
   {
     "id": "multifamily-acquisition-the-louisa",
@@ -1992,94 +2209,115 @@ window.portfolioProjects = [
     "title": "NJ Asden Multifamily Portfolio Asset Management and Hold/Sell",
     "eyebrow": "Portfolio asset management",
     "company": "Six-property New Jersey portfolio",
-    "decision": "Do modeled hold cash flows and refinance capacity justify retaining the 1,011-unit portfolio?",
-    "short": "Six New Jersey assets under one loan, with the present value of holding them set against selling.",
+    "decision": "Should the owners sell six towers now or keep them until the loan falls due in April 2030?",
+    "short": "Six New Jersey towers under one $90m loan. Income is ahead of the lender's plan and costs are further ahead, so the model weighs a sale today against holding to 2030.",
     "featured": true,
-    "verdict": "The portfolio-level screen favors a sale review",
-    "verdictTone": "caution",
+    "verdict": "Hold: staying in to 2030 earns 17.9% a year on the cash a sale would bring",
+    "verdictTone": "neutral",
     "conclusion": [
-      "Latest T12 NOI is $7.76m and NCF DSCR is 1.33x. Modeled 2029 refinance capacity is $89.03m against a $90.0m loan.",
-      "At a 10% discount rate and 6.25% exit cap, present value of hold cash flows is $7.80m below modeled net sale equity. The result supports a portfolio-level sale review, not an asset-level directive."
+      "A sale today would bring about $24m after costs. Staying in to April 2030 earns 17.9% a year on that money in my base case, because the 6.13% loan cannot be repaid yet and is cheaper than anything new. The answer changes if cap rates pass 7.1% by 2030. I assume 6.8%.",
+      "I value the portfolio at $118m against a $143.4m appraisal in 2025, so the loan is now 76% of value. Income is 7% above what the lender expected and costs are 17% above. In 2030 a new lender would be $8m short of the $90m due, or $22m if costs keep rising, so the owners need a plan for that now."
     ],
     "metrics": [
       [
-        "Latest T12 NOI",
-        "$7.76m",
-        "Twelve months to September 2025"
+        "Return from holding",
+        "17.9%",
+        "A year, on the cash from a sale today"
       ],
       [
-        "NCF DSCR",
-        "1.33x",
-        "Latest T12"
+        "Portfolio value",
+        "$118m",
+        "Appraised at $143.4m in 2025"
       ],
       [
-        "Refinance capacity",
-        "$89.03m",
-        "Modeled for 2029"
+        "Coverage of debt service",
+        "1.32x",
+        "September 2026; trigger 1.18x"
       ],
       [
-        "Hold less sell",
-        "($7.80m)",
-        "Portfolio-level screen"
+        "Refinancing gap in 2030",
+        "$8.1m",
+        "Base case, on a $90m loan"
       ]
     ],
     "architecture": [
-      "Asset-level operating summary",
-      "NOI forecast and capital plan",
-      "Portfolio debt",
-      "Valuation and refinance",
-      "Hold-versus-sell cash flow",
-      "Ownership waterfall"
+      "Every apartment type and rent for 1,011 units",
+      "Results against the lender's figures from closing",
+      "Three forecasts to 2031",
+      "Value of each tower and of the whole",
+      "Sell now or keep it until the loan falls due",
+      "Rent control in three cities"
     ],
     "tested": [
-      "NOI growth",
-      "Refinance capacity",
-      "Discount rate and exit cap rate"
+      "Units, rents and income against the filings",
+      "Cost growth that would trip the lender's cash trigger",
+      "Cap rate in 2030 and the return an owner wants"
     ],
     "risks": [
-      "Asset-level NOI and debt are allocated using proxy shares.",
-      "The appraisal is dated 2025.",
-      "Partial releases are not permitted, so asset-level screens do not represent executable individual sales."
+      "Results after 2024 are reported as totals, so the split by tower follows the lender's 2025 figures.",
+      "The filings give no split of proceeds between the partners, so returns are for the owners as a whole.",
+      "The loan does not allow towers to be sold one by one.",
+      "My value adds 0.5 points to the 2025 appraisal cap rates. Local sales data is thin."
     ],
     "sources": [
       [
-        "SEC refinancing disclosure",
-        "https://www.sec.gov/Archives/edgar/data/2057363/000153949725001207/0001539497-25-001207-index.htm"
+        "Loan term sheet, BMO 2025-5C10",
+        "https://www.sec.gov/Archives/edgar/data/1861132/000153949725001199/n4988_x4-premrktts2.htm"
       ],
       [
-        "SEC April 2026 servicing report",
-        "https://www.sec.gov/Archives/edgar/data/2057363/000162829726000353/0001628297-26-000353-index.htm"
+        "BMO 2025-5C10 prospectus",
+        "https://www.sec.gov/Archives/edgar/data/2057363/000153949725001207/0001539497-25-001207-index.html"
+      ],
+      [
+        "Monthly loan reports to the SEC",
+        "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2057363&type=ABS-EE"
+      ],
+      [
+        "Matthews, Northern New Jersey",
+        "https://www.matthews.com/insights/northern-new-jersey-multifamily-q3-2026"
+      ],
+      [
+        "New Jersey cap rates by city",
+        "https://northeastdealintel.com/blog/2026-11-30-new-jersey-cap-rates-by-city.html"
+      ],
+      [
+        "Asbury Park rent rules",
+        "https://cityofasburypark.com/DocumentCenter/View/2500/Rent-Leveling-Guidance-Presentation?bidId="
+      ],
+      [
+        "East Orange code, chapter 218",
+        "https://ecode360.com/9565553"
       ]
     ],
     "images": [
       [
-        "assets/models/multifamily-portfolio-dashboard.png",
-        "Portfolio operating and leverage dashboard"
+        "assets/models/multifamily-portfolio-nj-asden-summary.svg",
+        "Portfolio results, return from holding and refinancing gap"
       ],
       [
-        "assets/models/multifamily-portfolio-hold-sell.png",
-        "Asset and portfolio hold-versus-sell screen"
+        "assets/models/multifamily-portfolio-nj-asden-performance.svg",
+        "Income and costs against the lender's figures"
       ],
       [
-        "assets/models/multifamily-portfolio-refinance.png",
-        "Refinance capacity and sale proceeds"
+        "assets/models/multifamily-portfolio-nj-asden-hold-or-sell.svg",
+        "Cash from a sale today against holding to 2030"
       ],
       [
-        "assets/models/multifamily-portfolio-sensitivity.png",
-        "Net sale equity sensitivity"
+        "assets/models/multifamily-portfolio-nj-asden-coverage-stress.svg",
+        "Coverage by income growth and cost growth"
       ]
     ],
     "findingTitle": "Hold-versus-sell result",
     "architectureTitle": "Portfolio analysis",
     "testedTitle": "Decision checks",
-    "limitsTitle": "Limits to the portfolio screen",
-    "buildTitle": "How I compared hold and sale value",
-    "outputsKicker": "Portfolio views",
-    "outputsTitle": "Dashboard, refinance and hold/sell",
-    "outputsIntro": "The operating base and debt position lead to the refinance, hold-value and net-sale-equity comparison.",
+    "limitsTitle": "Limits to the portfolio view",
+    "buildTitle": "How I compared holding and selling",
+    "outputsKicker": "Selected sheets",
+    "outputsTitle": "Results, hold or sell, and coverage",
+    "outputsIntro": "Light red cells on the coverage table are below the level at which the lender holds the cash. Dark red means income no longer covers the interest.",
     "limitsKicker": "Portfolio limits",
     "basis": "Public sources",
-    "asOf": "Prepared through April 2026"
+    "asOf": "Loan reports to September 30, 2026"
   },
   {
     "id": "multifamily-value-add-west-palm-gardens",
@@ -2191,12 +2429,12 @@ window.portfolioGroups = [
   {
     "id": "investment-banking",
     "title": "Investment banking and M&A",
-    "description": "Merger modeling, transaction valuation and deal screening."
+    "description": "Merger modeling, precedent transactions and deal valuation."
   },
   {
     "id": "credit-treasury",
     "title": "Credit analysis and treasury",
-    "description": "Leverage, coverage, liquidity, refinancing and distribution capacity."
+    "description": "Leverage, coverage, liquidity, rating limits and room for buybacks."
   },
   {
     "id": "equity-research",
@@ -2211,6 +2449,6 @@ window.portfolioGroups = [
   {
     "id": "portfolio-risk",
     "title": "Portfolio management, risk and sustainable investing",
-    "description": "Allocation, drawdown, factor, climate and asset-liability analysis."
+    "description": "Attribution, risk, stress tests, pension funding and climate analysis."
   }
 ];
