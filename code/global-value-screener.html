@@ -22,7 +22,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
-  <link rel="stylesheet" href="../assets/css/code.css?v=20261020-1">
+  <link rel="stylesheet" href="../assets/css/code.css?v=20261227-1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Global Value Screener", "description": "I built a Python screen that looks for undervalued stocks in the S&P 500, FTSE 100 and STOXX Europe 600 every weekday, from the companies' filed accounts and that day's prices, and tests the method on every S&P 500 month end since 2014.", "programmingLanguage": "Python", "codeRepository": "https://github.com/sswnair/global-value-screener", "author": {"@type": "Person", "name": "Sanjay Nair", "honorificSuffix": "CFA"}, "url": "https://sswnair.github.io/code/global-value-screener.html", "isPartOf": {"@type": "WebSite", "name": "Sanjay Nair Finance Portfolio", "url": "https://sswnair.github.io/"}}</script>
 </head>
@@ -55,7 +55,7 @@
             <p class="case-eyebrow">Python project · Equity research</p>
             <h1>Global Value Screener</h1>
             <p class="case-summary">Looks for undervalued stocks in the S&amp;P 500, FTSE 100 and STOXX Europe 600 every weekday, from the companies' own filed accounts and that day's prices. A cheap stock makes the list only if its earnings look sound and its price asks for less growth than the company has already delivered.</p>
-            <p class="case-context"><span>52 tests</span><!-- live:gvs-asof --><span>Prices of December 24, 2026, tested from January 2015 to November 2026</span><!-- /live:gvs-asof --></p>
+            <p class="case-context"><span>82 tests</span><!-- live:gvs-asof --><span>Prices of December 24, 2026, tested from January 2015 to November 2026</span><!-- /live:gvs-asof --><span><a href="#small-caps">Small caps: Russell 2000, FTSE SmallCap and MSCI Europe Small Cap</a></span></p>
           </div>
           <aside class="decision-card" aria-label="The question">
             <span>The question</span>
@@ -136,16 +136,77 @@
             <a class="report-link" href="reports/global-value-screener.html" target="_blank" rel="noopener">Open the latest report</a>
           </section>
 
+          <section id="small-caps">
+            <p class="section-kicker">Small caps</p>
+            <h2>The same screen on small companies</h2>
+            <p>The same checks run every weekday on the Russell 2000, the FTSE SmallCap and the MSCI Europe Small Cap. Each index is ranked on its own, so a small company is compared only with others in its market.</p>
+            <div class="case-metrics"><!-- live:gvs-small-metrics -->
+    <div class="case-metric">
+      <strong>93</strong>
+      <span>Small cap picks today</span>
+      <em>68 US, 1 UK, 24 European</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>−12.9%</strong>
+      <span>Growth priced into US picks</span>
+      <em>Median, against 1.7% delivered</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>2,316</strong>
+      <span>Companies scored</span>
+      <em>Of 2,844 in the three indexes</em>
+    </div>
+
+
+    <div class="case-metric">
+      <strong>93.5%</strong>
+      <span>Of the Russell 2000 scored</span>
+      <em>By index weight</em>
+    </div>
+  <!-- /live:gvs-small-metrics --></div>
+            <!-- live:gvs-small-text --><p>On December 24, 2026, the screen read 2,844 small companies and could score 2,316 from their filed accounts. 68 Russell 2000, 1 FTSE SmallCap and 24 MSCI Europe Small Cap stocks pass every check. For the median Russell 2000 pick outside financials, the price implies free cash flow shrinking 12.9% a year for ten years, against revenue growth of 1.7% a year over the last three. The widest gaps between the two are at Toyo Ltd, Nutex Health and ANI Pharmaceuticals in the Russell 2000; Future plc in the FTSE SmallCap; and Aker Solutions, Norwegian Air Shuttle and Bavarian Nordic in the MSCI Europe Small Cap.</p><!-- /live:gvs-small-text -->
+            <div class="check-table-wrap"><!-- live:gvs-small-table -->
+              <table class="check-table">
+                <thead><tr><th scope="col">Index</th><th scope="col">Russell 2000</th><th scope="col">FTSE SmallCap</th><th scope="col">MSCI Europe Small Cap</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Companies</th><td>1,951</td><td>82</td><td>811</td></tr>
+                  <tr><th scope="row">Scored</th><td>1,763</td><td>64</td><td>489</td></tr>
+                  <tr><th scope="row">Index weight scored</th><td>93.5%</td><td>73.1%</td><td>60.7%</td></tr>
+                  <tr><th scope="row">Cheap for the sector</th><td>132</td><td>3</td><td>52</td></tr>
+                  <tr><th scope="row">Sound accounts too</th><td>93</td><td>2</td><td>45</td></tr>
+                  <tr><th scope="row">Pass every check</th><td>68</td><td>1</td><td>24</td></tr>
+                </tbody>
+              </table>
+            <!-- /live:gvs-small-table --></div>
+            <p>Small caps have no test of past picks. Many small companies get bought or delisted, and free price data drops them, so a test would look better than it should.</p>
+            <div class="gallery"><!-- live:gvs-small-gallery -->
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/global-value-screener-growth_small_us.svg?v=20261224" data-lightbox-alt="Cheap, sound Russell 2000 stocks on December 24, 2026: growth the price asks for against growth delivered">
+      <img src="../assets/code/global-value-screener-growth_small_us.svg?v=20261224" alt="Cheap, sound Russell 2000 stocks on December 24, 2026: growth the price asks for against growth delivered" loading="lazy">
+      <span>01 &nbsp; Cheap, sound Russell 2000 stocks on December 24, 2026: growth the price asks for against growth delivered. View full size</span>
+    </button>
+
+    <button class="gallery-button" type="button" data-lightbox-src="../assets/code/global-value-screener-growth_small_europe.svg?v=20261224" data-lightbox-alt="Cheap, sound MSCI Europe Small Cap stocks on December 24, 2026: growth the price asks for against growth delivered">
+      <img src="../assets/code/global-value-screener-growth_small_europe.svg?v=20261224" alt="Cheap, sound MSCI Europe Small Cap stocks on December 24, 2026: growth the price asks for against growth delivered" loading="lazy">
+      <span>02 &nbsp; Cheap, sound MSCI Europe Small Cap stocks on December 24, 2026: growth the price asks for against growth delivered. View full size</span>
+    </button>
+  <!-- /live:gvs-small-gallery --></div>
+            <a class="report-link" href="reports/global-value-screener-small-caps.html" target="_blank" rel="noopener">Open the latest small cap report</a>
+          </section>
+
           <section>
             <p class="section-kicker">Code</p>
             <h2>How the code is organized</h2>
-            <dl class="module-list"><div><dt>universe.py</dt><dd>The iShares holdings feeds: members, sectors, countries and prices</dd></div><div><dt>xbrl.py</dt><dd>The line items, the XBRL concepts behind them, and parsers for SEC and xBRL-JSON facts</dd></div><div><dt>fundamentals.py</dt><dd>A company's figures as known on a date: trailing twelve months, the prior year and derived items</dd></div><div><dt>valuation.py</dt><dd>Yields, peer percentiles, the value score, CAPM, WACC, the reverse DCF and implied ROE</dd></div><div><dt>quality.py</dt><dd>Piotroski, Beneish, accruals, cash conversion and the quality filter</dd></div><div><dt>riskpremium.py</dt><dd>Damodaran's workbooks, read with the standard library, and yields on a date</dd></div><div><dt>returns.py</dt><dd>Monthly returns, exchange rates, betas and a check of each Yahoo listing</dd></div><div><dt>screen.py</dt><dd>Links to the filings, the company table, the screen and the picks</dd></div><div><dt>backtest.py</dt><dd>The monthly test, portfolio returns and statistics</dd></div><div><dt>sources.py</dt><dd>Downloads, each checked before it is kept</dd></div><div><dt>pipeline.py</dt><dd>The cache and the offline sample, read into one set of inputs</dd></div><div><dt>report.py</dt><dd>The HTML report with inline SVG charts, the CSV files and summary.json</dd></div></dl>
+            <dl class="module-list"><div><dt>universe.py</dt><dd>The iShares holdings feeds: members, sectors, countries and prices</dd></div><div><dt>xbrl.py</dt><dd>The line items, the XBRL concepts behind them, and parsers for SEC and xBRL-JSON facts</dd></div><div><dt>fundamentals.py</dt><dd>A company's figures as known on a date: trailing twelve months, the prior year and derived items</dd></div><div><dt>valuation.py</dt><dd>Yields, peer percentiles, the value score, CAPM, WACC, the reverse DCF and implied ROE</dd></div><div><dt>quality.py</dt><dd>Piotroski, Beneish, accruals, cash conversion and the quality filter</dd></div><div><dt>riskpremium.py</dt><dd>Damodaran's workbooks, read with the standard library, and yields on a date</dd></div><div><dt>returns.py</dt><dd>Monthly returns, exchange rates, betas and a check of each Yahoo listing</dd></div><div><dt>screen.py</dt><dd>Links to the filings, the company table, the screen and the picks</dd></div><div><dt>backtest.py</dt><dd>The monthly test, portfolio returns and statistics</dd></div><div><dt>sources.py</dt><dd>Downloads, each checked before it is kept</dd></div><div><dt>pipeline.py</dt><dd>The cache and the offline sample, read into one set of inputs</dd></div><div><dt>report.py</dt><dd>The HTML report with inline SVG charts, the CSV files and summary.json</dd></div><div><dt>small.py</dt><dd>The small caps' members, filings and prices</dd></div></dl>
           </section>
 
           <section>
             <p class="section-kicker">Limits</p>
             <h2>What it leaves out</h2>
-            <ul class="clean-list"><li>Most German, Swiss and Finnish companies, which don't publish on filings.xbrl.org. SAP, Novartis, UBS, Nokia and a few others are covered through their SEC filings.</li><li>Europe in the test of past picks. filings.xbrl.org has ESEF reports only from 2021.</li><li>Past S&amp;P 500 members whose SEC records could not be linked with confidence, mostly takeovers: 13.6% of the index's weight in December 2014, and 0.1% by November 2026.</li><li>Free cash flow where a company's filings tag capital spending with its own XBRL elements or split it over several lines. Without it the growth check can't run, so the company can't be a pick.</li><li>Trading costs, taxes and market impact. The portfolios are equal weighted and rebalanced monthly.</li><li>Judgment. A screen finds candidates; it doesn't read the annual reports.</li></ul>
+            <ul class="clean-list"><li>Most German, Swiss and Finnish companies, which don't publish on filings.xbrl.org. SAP, Novartis, UBS, Nokia and a few others are covered through their SEC filings.</li><li>Europe in the test of past picks. filings.xbrl.org has ESEF reports only from 2021.</li><li>Past S&amp;P 500 members whose SEC records could not be linked with confidence, mostly takeovers: 13.6% of the index's weight in December 2014, and 0.1% by November 2026.</li><li>Free cash flow where a company's filings tag capital spending with its own XBRL elements or split it over several lines. Without it the growth check can't run, so the company can't be a pick.</li><li>Trading costs, taxes and market impact. The portfolios are equal weighted and rebalanced monthly.</li><li>Judgment. A screen finds candidates; it doesn't read the annual reports.</li><li>The smallest FTSE SmallCap companies. No fund follows that index on its own, so its members come from State Street's FTSE All-Share fund, which doesn't hold all of them.</li><li>One-off gains. The yields use the last twelve months as reported, so one large payment can make a small company look cheap.</li><li>Debt that is tagged in a way the code can't read. A small company that pays more interest than the debt in its filings explains gets no EBIT yield and no growth check, so it can't be a pick.</li></ul>
           </section>
 
           <section class="case-actions">
@@ -159,13 +220,19 @@
             <div class="side-card"><h3>Code</h3><ul class="source-list">
     <li><a href="https://github.com/sswnair/global-value-screener" target="_blank" rel="noopener noreferrer">github.com/sswnair/global-value-screener</a></li>
     <!-- live:gvs-report --><li><a href="reports/global-value-screener.html" target="_blank" rel="noopener">Report for December 24, 2026</a></li><!-- /live:gvs-report -->
+    <!-- live:gvs-small-report --><li><a href="reports/global-value-screener-small-caps.html" target="_blank" rel="noopener">Small cap report for December 24, 2026</a></li><!-- /live:gvs-small-report -->
   </ul></div>
             <div class="side-card"><h3>Run it</h3><pre class="run-block">value-screener download
 value-screener run
 value-screener run --sample
-value-screener run --no-backtest</pre></div>
+value-screener run --no-backtest
+
+value-screener download --universe small
+value-screener run --universe small</pre></div>
             <div class="side-card"><h3>Data</h3><ul class="source-list">
     <li><a href="https://www.ishares.com/ch/individual/en/products/253743/" target="_blank" rel="noopener noreferrer">iShares fund holdings: CSPX, ISF and EXSA</a></li>
+    <li><a href="https://www.ishares.com/us/products/239710/ishares-russell-2000-etf" target="_blank" rel="noopener noreferrer">iShares fund holdings: IWM, ESCE and MIDD</a></li>
+    <li><a href="https://www.ssga.com/uk/en_gb/institutional/etfs/state-street-spdr-ftse-uk-all-share-ucits-etf-acc-spyf-gy" target="_blank" rel="noopener noreferrer">State Street FTSE All-Share fund holdings</a></li>
     <li><a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener noreferrer">SEC EDGAR company facts</a></li>
     <li><a href="https://filings.xbrl.org" target="_blank" rel="noopener noreferrer">filings.xbrl.org ESEF and UKSEF reports</a></li>
     <li><a href="https://www.gleif.org" target="_blank" rel="noopener noreferrer">GLEIF ISIN to LEI records</a></li>

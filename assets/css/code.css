@@ -201,3 +201,9 @@
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
+
+/* the small cap screen, on the value screener page */
+#small-caps { scroll-margin-top: 96px; }
+#small-caps .case-metrics { margin: 26px 0 28px; }
+#small-caps .check-table thead th { white-space: normal; vertical-align: bottom; }
+.case-context a { color: inherit; text-underline-offset: 3px; }

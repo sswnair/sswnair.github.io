@@ -6,7 +6,8 @@ name: Live data
 # funds' latest holdings and NAVs, the private credit project with that
 # day's FRED rates and spreads, the portfolio backtest with the latest
 # stock prices, the value screener with three funds' latest holdings and
-# the companies' latest filings, the performance review with that day's
+# the companies' latest filings (and the same for three small cap indexes),
+# the performance review with that day's
 # index fund prices and any report WSIB has posted since the last run, the
 # LP secondaries project with the S&P 500's latest close on FRED, the
 # asset allocation project with the latest prices of 20 index funds, and the
@@ -150,6 +151,22 @@ jobs:
           value-screener download --cache ~/value-screener-cache || echo "::warning::The download stopped early, so the run uses what the cache holds."
           value-screener run --cache ~/value-screener-cache --out "$RUNNER_TEMP/live/global-value-screener"
           python scripts/make_figures.py --run "$RUNNER_TEMP/live/global-value-screener" --out "$RUNNER_TEMP/live/global-value-screener/figures"
+
+      - name: Global value screener, small caps
+        id: screener_small
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          # The step above has installed the project. This one shares its cache:
+          # it fetches the three small cap funds, the filings of companies that
+          # have reported since the last run, and prices once a month.
+          cd "$RUNNER_TEMP/global-value-screener"
+          value-screener download --universe small --cache ~/value-screener-cache || echo "::warning::The download stopped early, so the run uses what the cache holds."
+          value-screener run --universe small --cache ~/value-screener-cache --out "$RUNNER_TEMP/live/global-value-screener-small"
+          python scripts/make_figures.py --run "$RUNNER_TEMP/live/global-value-screener-small" --out "$RUNNER_TEMP/live/global-value-screener-small/figures"
 
       - name: Trim the value screener's downloads
         if: always()
@@ -353,6 +370,7 @@ jobs:
           private-credit-valuation=${{ steps.private_credit.outcome }}
           portfolio-backtest=${{ steps.backtest.outcome }}
           global-value-screener=${{ steps.screener.outcome }}
+          global-value-screener-small=${{ steps.screener_small.outcome }}
           portfolio-performance=${{ steps.performance.outcome }}
           lp-secondaries-pricing=${{ steps.secondaries.outcome }}
           asset-allocation=${{ steps.allocation.outcome }}

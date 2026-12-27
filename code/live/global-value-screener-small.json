@@ -1,0 +1,229 @@
+{
+  "as_of": "2026-12-24",
+  "companies": 2844,
+  "scored": 2316,
+  "picks": {
+    "Russell 2000": [
+      "PBF",
+      "PARR",
+      "SKYW",
+      "NTCT",
+      "VCYT",
+      "KSS",
+      "DXC",
+      "PFS",
+      "MD",
+      "ADUS",
+      "HG",
+      "BFH",
+      "WAFD",
+      "NRIX",
+      "ANIP",
+      "INSP",
+      "CENTA / CENT",
+      "EFOR",
+      "OMCL",
+      "ICFI",
+      "INVA",
+      "CNMD",
+      "PRGS",
+      "CRI",
+      "AMN",
+      "ASTH",
+      "MBIN",
+      "PGY",
+      "GIII",
+      "IART",
+      "YELP",
+      "AMPH",
+      "MLKN",
+      "UPWK",
+      "NUTX",
+      "NX",
+      "FG",
+      "HSTM",
+      "BVS",
+      "EBF",
+      "PRAA",
+      "FOR",
+      "GLRE",
+      "RBB",
+      "PBYI",
+      "OXM",
+      "FRST",
+      "ODD",
+      "VMD",
+      "CAL",
+      "RM",
+      "OPFI",
+      "OPBK",
+      "ALTO",
+      "HBB",
+      "FLXS",
+      "VEL",
+      "ONIT",
+      "SNFCA",
+      "OPRX",
+      "MNSB",
+      "JILL",
+      "LCUT",
+      "LOVE",
+      "EGAN",
+      "TOYO",
+      "FGBI",
+      "DLTH"
+    ],
+    "FTSE SmallCap": [
+      "FUTR"
+    ],
+    "MSCI Europe Small Cap": [
+      "ATE",
+      "SOP",
+      "BAVA",
+      "OSB",
+      "GFTU",
+      "JD.",
+      "LIGHT",
+      "HAUTO",
+      "WAWI",
+      "PFD",
+      "CURY",
+      "FGP",
+      "IPS",
+      "AKSO",
+      "BETS B",
+      "LIAB",
+      "GEN",
+      "NAS",
+      "SNI",
+      "STG",
+      "TTALO",
+      "CPI",
+      "GLO",
+      "ARIS"
+    ]
+  },
+  "coverage": {
+    "Russell 2000": {
+      "companies": 1951,
+      "scored": 1763,
+      "weight_scored": 0.9354377496988316,
+      "picks": 68
+    },
+    "FTSE SmallCap": {
+      "companies": 82,
+      "scored": 64,
+      "weight_scored": 0.7311365582393179,
+      "picks": 1
+    },
+    "MSCI Europe Small Cap": {
+      "companies": 811,
+      "scored": 489,
+      "weight_scored": 0.6066831348523266,
+      "picks": 24
+    }
+  },
+  "regions": {
+    "US": {
+      "scored": 1763,
+      "cheap": 132,
+      "sound": 93,
+      "picks": 68,
+      "growth_failed": 11,
+      "growth_unchecked": 14,
+      "growth_checked": 49,
+      "median_implied_growth": -0.1287087682066872,
+      "median_revenue_cagr": 0.01710081620521975,
+      "largest_gaps": [
+        {
+          "name": "Toyo Ltd",
+          "ticker": "TOYO",
+          "implied_growth": -0.2120683533827589,
+          "revenue_cagr": 1.6175502253747083
+        },
+        {
+          "name": "Nutex Health",
+          "ticker": "NUTX",
+          "implied_growth": -0.15985734939162408,
+          "revenue_cagr": 0.5862418819760218
+        },
+        {
+          "name": "ANI Pharmaceuticals",
+          "ticker": "ANIP",
+          "implied_growth": -0.11863207684430123,
+          "revenue_cagr": 0.40812626154985066
+        }
+      ]
+    },
+    "UK": {
+      "scored": 64,
+      "cheap": 3,
+      "sound": 2,
+      "picks": 1,
+      "growth_failed": 1,
+      "growth_unchecked": 0,
+      "growth_checked": 1,
+      "median_implied_growth": -0.13687766698237722,
+      "median_revenue_cagr": -0.0360988511636503,
+      "largest_gaps": [
+        {
+          "name": "Future plc",
+          "ticker": "FUTR",
+          "implied_growth": -0.13687766698237722,
+          "revenue_cagr": -0.0360988511636503
+        }
+      ]
+    },
+    "Europe": {
+      "scored": 489,
+      "cheap": 52,
+      "sound": 45,
+      "picks": 24,
+      "growth_failed": 2,
+      "growth_unchecked": 19,
+      "growth_checked": 22,
+      "median_implied_growth": -0.10163585933092395,
+      "median_revenue_cagr": 0.028867005090862596,
+      "largest_gaps": [
+        {
+          "name": "Aker Solutions",
+          "ticker": "AKSO",
+          "implied_growth": -0.16929666348873929,
+          "revenue_cagr": 0.31584063997856604
+        },
+        {
+          "name": "Norwegian Air Shuttle",
+          "ticker": "NAS",
+          "implied_growth": -0.18490071612656875,
+          "revenue_cagr": 0.258889707594099
+        },
+        {
+          "name": "Bavarian Nordic",
+          "ticker": "BAVA",
+          "implied_growth": -0.09523866606251338,
+          "revenue_cagr": 0.2560684892608869
+        }
+      ]
+    }
+  },
+  "freshness": {
+    "holdings": "2026-12-24",
+    "sec": "2026-12-23",
+    "esef": "2026-12-17",
+    "prices": "2026-11-30",
+    "fx": "2026-12-27",
+    "yields": {
+      "USD": "2026-12-22",
+      "EUR": "2026-11-01",
+      "GBP": "2026-11-01",
+      "CHF": "2026-11-01",
+      "SEK": "2026-11-01",
+      "DKK": "2026-10-01",
+      "NOK": "2026-11-01",
+      "PLN": "2026-11-01"
+    },
+    "erp": "2026-12-01",
+    "country_risk": "2026-07-01"
+  },
+  "investment_trusts": 61
+}

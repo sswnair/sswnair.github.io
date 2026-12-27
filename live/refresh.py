@@ -703,6 +703,89 @@ def value_screener(out: pathlib.Path) -> dict[str, dict[str, str]]:
     }
 
 
+SMALL_FIGURES = {"US": "growth_small_us", "UK": "growth_small_uk", "Europe": "growth_small_europe"}
+SMALL_INDEXES = {"US": "Russell 2000", "UK": "FTSE SmallCap", "Europe": "MSCI Europe Small Cap"}
+
+
+def value_screener_small(out: pathlib.Path) -> dict[str, dict[str, str]]:
+    """The small cap section of the value screener page, its line on the card, and the files to copy."""
+    s = json.loads((out / "summary.json").read_text())
+    if not s["scored"] or list(s["regions"]) != list(SMALL_INDEXES):
+        raise ValueError("the run has no scored companies or isn't the small cap screen")
+    report = out / "report.html"
+    figures = {name: out / "figures" / f"{name}.svg" for name in SMALL_FIGURES.values()}
+    missing = [str(p) for p in (report, *figures.values()) if not p.exists()]
+    if missing:
+        raise ValueError(f"the run is missing {', '.join(missing)}")
+
+    as_of, regions, coverage = s["as_of"], s["regions"], s["coverage"]
+    version = as_of.replace("-", "")
+    picks = {region: r["picks"] for region, r in regions.items()}
+    total, us = sum(picks.values()), regions["US"]
+    g, delivered = us["median_implied_growth"], us["median_revenue_cagr"]
+    metrics = (
+        metric(f"{total:,}", "Small cap picks today", f"{picks['US']} US, {picks['UK']} UK, {picks['Europe']} European")
+        + "\n"
+        + metric(minus(f"{g * 100:.1f}%") if g is not None else "n/a", "Growth priced into US picks",
+                 minus(f"Median, against {delivered * 100:.1f}% delivered") if delivered is not None else "Median")
+        + "\n"
+        + metric(f"{s['scored']:,}", "Companies scored", f"Of {s['companies']:,} in the three indexes")
+        + "\n"
+        + metric(pct(coverage["Russell 2000"]["weight_scored"], 1), "Of the Russell 2000 scored", "By index weight")
+        + "  "
+    )
+    p1 = (
+        f"On {day(as_of)}, the screen read {s['companies']:,} small companies and could score {s['scored']:,} from their filed accounts. "
+        + and_list([f"{picks[region]} {name}" for region, name in SMALL_INDEXES.items()]) + " stocks pass every check."
+    )
+    if g is not None and delivered is not None:
+        sales = f"revenue growth of {delivered * 100:.1f}% a year" if delivered >= 0 else f"revenue falling {-delivered * 100:.1f}% a year"
+        p1 += (f" For the median Russell 2000 pick outside financials, the price implies free cash flow {growth_words(g)} for ten years, "
+               f"against {sales} over the last three.")
+    gaps = [f"{and_list([x['name'] for x in r['largest_gaps']])} in the {SMALL_INDEXES[region]}" for region, r in regions.items() if r["largest_gaps"]]
+    if gaps:
+        p1 += " The widest gaps between the two are at " + ("; ".join(gaps[:-1]) + "; and " + gaps[-1] if len(gaps) > 1 else gaps[0]) + "."
+
+    rows = (
+        ("Companies", lambda r, c: f"{c['companies']:,}"),
+        ("Scored", lambda r, c: f"{c['scored']:,}"),
+        ("Index weight scored", lambda r, c: pct(c["weight_scored"], 1)),
+        ("Cheap for the sector", lambda r, c: f"{r['cheap']:,}"),
+        ("Sound accounts too", lambda r, c: f"{r['sound']:,}"),
+        ("Pass every check", lambda r, c: f"{r['picks']:,}"),
+    )
+    table = (
+        '\n              <table class="check-table">\n                <thead><tr><th scope="col">Index</th>'
+        + "".join(f'<th scope="col">{esc(name)}</th>' for name in SMALL_INDEXES.values())
+        + "</tr></thead>\n                <tbody>\n"
+        + "".join(f'                  <tr><th scope="row">{esc(label)}</th>'
+                  + "".join(f"<td>{esc(read(regions[region], coverage[name]))}</td>" for region, name in SMALL_INDEXES.items()) + "</tr>\n"
+                  for label, read in rows)
+        + "                </tbody>\n              </table>\n            "
+    )
+    src = {name: f"../assets/code/global-value-screener-{name}.svg?v={version}" for name in figures}
+    drawn = [(region, name) for region, name in SMALL_FIGURES.items() if figures[name].stat().st_size > 0]
+    gallery = "".join(
+        gallery_button(n, src[name], f"Cheap, sound {SMALL_INDEXES[region]} stocks on {day(as_of)}: growth the price asks for against growth delivered")
+        for n, (region, name) in enumerate(drawn, 1)
+    ) + "  "
+    return {
+        "page": {
+            "gvs-small-metrics": metrics,
+            "gvs-small-text": f"<p>{esc(p1)}</p>",
+            "gvs-small-table": table,
+            "gvs-small-gallery": gallery,
+            "gvs-small-report": f'<li><a href="reports/global-value-screener-small-caps.html" target="_blank" rel="noopener">Small cap report for {day(as_of)}</a></li>',
+        },
+        "index": {"gvs-small-card": f"<span>Small caps too: {total} of {s['scored']:,} pass</span>"},
+        "copy": {
+            report: ROOT / "code" / "reports" / "global-value-screener-small-caps.html",
+            **{figures[name]: ROOT / "assets" / "code" / f"global-value-screener-{name}.svg" for _, name in drawn},
+        },
+        "summary": s,
+    }
+
+
 # ---------------------------------------------------------------------------
 # Total portfolio performance and attribution
 # ---------------------------------------------------------------------------
@@ -1185,11 +1268,13 @@ PROJECTS = {
     "private-credit-valuation": private_credit,
     "portfolio-backtest": portfolio_backtest,
     "global-value-screener": value_screener,
+    "global-value-screener-small": value_screener_small,
     "portfolio-performance": performance,
     "lp-secondaries-pricing": lp_secondaries,
     "asset-allocation": asset_allocation,
     "manager-research": manager_research,
 }
+PAGES = {"global-value-screener-small": "global-value-screener"}  # runs that share another project's page
 
 
 # ---------------------------------------------------------------------------
@@ -1473,7 +1558,7 @@ def refresh(outdir: pathlib.Path, root: pathlib.Path = ROOT) -> list[str]:
             continue
         try:
             update = build(out)
-            page_path = root / "code" / f"{name}.html"
+            page_path = root / "code" / f"{PAGES.get(name, name)}.html"
             page = page_path.read_text(encoding="utf-8")
             for block, content in update["page"].items():
                 page = replace_block(page, block, content)
@@ -1490,7 +1575,7 @@ def refresh(outdir: pathlib.Path, root: pathlib.Path = ROOT) -> list[str]:
         live = root / "code" / "live" / f"{name}.json"
         live.parent.mkdir(parents=True, exist_ok=True)
         live.write_text(json.dumps(update["summary"], indent=2) + "\n", encoding="utf-8")
-        (root / "code" / f"{name}.html").write_text(page, encoding="utf-8")
+        page_path.write_text(page, encoding="utf-8")
         index_path.write_text(index, encoding="utf-8")
         print(f"{name}: updated")
         done.append(name)
