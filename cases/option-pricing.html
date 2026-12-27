@@ -22,8 +22,11 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/motion.css?v=1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script src="../assets/js/charts.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Apple Option Pricing and Greeks","description":"Implied volatility from 132 Apple option quotes, American puts priced from the call side and tested against the market, and a collar on 100 shares.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/option-pricing.html","about":"Apple options","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <noscript><style>.case-figure, .case-tool { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -97,6 +100,10 @@
             <h2>What the quotes say</h2>
             <p>Two-month options price volatility at 25.1%. Apple has moved at 21.7% over the last 60 days, so options look expensive against recent history. The jump in variance across the January expiries points to a move of about 3.4% on results day, or $12 a share.</p><p>The right to exercise early is worth $1.72 on the December 2027 350 put. Using only the call quotes, the tree puts 6 of 8 puts at that expiry inside the quoted bid and ask, with an average gap to the middle of $0.24. A European formula misses by $1.88.</p>
           </section>
+          <figure class="case-figure" data-chart-from="main-chart" data-chart-key="option-pricing">
+            <figcaption>Implied volatility by time to expiry</figcaption>
+            <div class="plot-host"></div>
+          </figure>
 
 
 
@@ -182,5 +189,6 @@
       <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
     </div>
   </footer>
+  <script type="application/json" id="main-chart">{"option-pricing":{"type":"xy","cap":"Implied volatility by time to expiry","f":"pct1","series":[["",[[22,19.095],[29,19.552],[36,22.341],[57,25.099],[85,24.869],[175,25.975],[267,26.46],[358,26.945],[722,28.102]],"c1"]],"xt":[[22,"3 weeks"],[175,"6 months"],[358,"1 year"],[722,"2 years"]],"xh":"{x} days to expiry","unit":"implied volatility","dots":1,"lo":18,"hi":30,"mark":[36,22.341,"Covers January results"]}}</script>
 </body>
 </html>

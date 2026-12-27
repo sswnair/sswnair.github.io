@@ -22,8 +22,11 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/motion.css?v=1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script src="../assets/js/charts.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Figma Funding Rounds and Cap Table","description":"Figma from seed to IPO: price and ownership at every round, liquidation preferences, what each investor's money became, and value per share.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/startup-venture-capital.html","about":"Figma","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <noscript><style>.case-figure, .case-tool { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -97,6 +100,10 @@
             <h2>Who made money</h2>
             <p>The money was made early. At $14.13 a share, seed investors hold 161 times what they paid and Series A 71 times. The last two private rounds are under water at 0.66 and 0.61 times. Listing also cost Series E its liquidation preference. In a private sale at today's value it would be paid back first and get $198m. As ordinary stock the same shares are worth $131m.</p><p>Sales grew 43% last quarter. The weak spots are AI costs, which took the gross margin from 92% to 82% in under two years, and staff stock: the taxes on it used $211m in nine months, more than the $183m of free cash flow. My three cases put a share at $4, $14 and $28, or $15.04 weighted, so the price looks fair.</p>
           </section>
+          <figure class="case-figure" data-chart-from="main-chart" data-chart-key="startup-venture-capital">
+            <figcaption>Who owned Figma after each round<span class="keyed"><i class="key block c1"></i>Seed</span><span class="keyed"><i class="key block c2"></i>Series A</span><span class="keyed"><i class="key block c3"></i>Series B</span><span class="keyed"><i class="key block c4"></i>Later rounds and IPO</span><span class="keyed"><i class="key block cx"></i>Founders, staff and others</span></figcaption>
+            <div class="plot-host"></div>
+          </figure>
 
 
 
@@ -188,5 +195,6 @@
       <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
     </div>
   </footer>
+  <script type="application/json" id="main-chart">{"startup-venture-capital":{"type":"stack","cap":"Who owned Figma after each round","f":"pct0","cats":["Seed","Series A","Series B","Series C","Series D","Series E","2024 round","IPO","Today"],"short":["Seed","A","B","C","D","E","2024","IPO","Now"],"series":[["Seed",[26.4,18.76,13.14,11.37,10.52,9.705,8.454,7.684,7.422],"c1"],["Series A",[0.0,28.93,20.27,17.53,16.23,14.96,13.04,11.85,11.44],"c2"],["Series B",[0.0,0.0,21.74,18.81,17.41,16.05,13.98,12.71,12.28],"c3"],["Later rounds and IPO",[0.0,0.0,0.0,9.091,10.91,12.07,13.86,14.7,14.2],"c4"],["Founders, staff and others",[73.6,52.3,44.85,43.2,44.93,47.21,50.67,53.05,54.66],"cx"]]}}</script>
 </body>
 </html>

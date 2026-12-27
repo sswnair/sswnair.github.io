@@ -22,8 +22,13 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/motion.css?v=1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script src="../assets/js/charts.js?v=1" defer></script>
+  <script src="../assets/js/models.js?v=1" defer></script>
+  <script src="../assets/js/try.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Electronic Arts LBO","description":"The $55bn Electronic Arts buyout rebuilt from filings, with sources and uses, seven debt tranches, a cash sweep and returns in three cases.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/leveraged-buyout.html","about":"Electronic Arts","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <noscript><style>.case-figure, .case-tool { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -89,6 +94,35 @@
       </div>
     </section>
 
+    <section class="case-tool" aria-labelledby="try-title">
+      <div class="container">
+        <div class="try" data-try="ea">
+          <div class="try-top"><div><h2 id="try-title">Try the model</h2><p>Change the price or the sale multiple and see what the owners earn. Forecasts and debt stay as they are in my Excel model.</p></div><button class="try-reset" type="button" data-try-reset hidden>Back to my numbers</button></div>
+          <div class="try-grid">
+            <div class="try-controls">
+              <fieldset><legend>Forecast</legend><div class="seg"><label><input type="radio" name="try-case" value="management"><span>Management</span></label><label><input type="radio" name="try-case" value="base" checked><span>Base</span></label><label><input type="radio" name="try-case" value="downside"><span>Downside</span></label></div></fieldset>
+              <div class="try-row">
+                <div><label for="try-price">Price paid per share</label><output id="try-price-out" for="try-price"></output></div>
+                <input type="range" id="try-price" min="170" max="240" step="1" value="210">
+                <small><span>$170</span><span>$240</span></small>
+              </div>
+              <div class="try-row">
+                <div><label for="try-multiple">Sale price, times EBITDA</label><output id="try-multiple-out" for="try-multiple"></output></div>
+                <input type="range" id="try-multiple" min="12" max="22" step="0.5" value="17">
+                <small><span>12x</span><span>22x</span></small>
+              </div>
+              <p class="try-hint">You can also drag the dot on the chart.</p>
+            </div>
+            <div>
+              <div class="try-answer"><div><span>Return a year to March 2031</span><output data-try-value aria-live="polite"></output></div><div><p data-try-line></p><p data-try-line></p></div></div>
+              <div class="try-plot" data-try-plot></div>
+              <p class="try-foot"><i class="key"></i>My base case. If the price changes, the owners put in more or less cash and the debt stays the same.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="case-body">
       <div class="container case-layout">
         <article class="case-main">
@@ -97,6 +131,10 @@
             <h2>What the price allows</h2>
             <p>At $210 a share the owners paid 19.8 times trailing EBITDA. My base case returns 11.1% a year to March 2031, or 1.63 times the money. The forecast in the merger proxy gives 16.3%, and the downside loses 0.6% a year. A buyout fund that wants 20% could have paid about $167.</p><p>The deal suits an owner with a long horizon, which describes the Public Investment Fund. It put in most of the $35.6bn of equity. Interest takes 42% of EBITDA after staff awards in fiscal 2028. That year also decides the outcome, because management plans 21% growth in bookings. In the downside, debt is still 7.2 times EBITDA at the end of it.</p>
           </section>
+          <figure class="case-figure" data-chart-from="main-chart" data-chart-key="leveraged-buyout">
+            <figcaption>Where the base case gain comes from, $bn</figcaption>
+            <div class="plot-host"></div>
+          </figure>
 
 
 
@@ -186,5 +224,7 @@
       <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
     </div>
   </footer>
+  <script type="application/json" id="try-data">{"shares":252.38741,"price":210,"equity":35559.3612117334,"years":4.65639972621492,"cases":{"management":{"ebitda":4500,"debt":9268.62385915071,"multiple":18},"base":{"ebitda":4050,"debt":10881.2519743154,"multiple":17},"downside":{"ebitda":3420,"debt":13352.6679501695,"multiple":14}}}</script>
+  <script type="application/json" id="main-chart">{"leveraged-buyout":{"type":"bridge","cap":"Where the base case gain comes from, $bn","f":"dec1","steps":[["EBITDA growth",27.946],["Lower multiple",-11.193],["Lower net debt",6.0035],["Deal costs",-0.34673]],"total":["Owners' gain",22.409]}}</script>
 </body>
 </html>

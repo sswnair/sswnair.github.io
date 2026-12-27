@@ -22,11 +22,15 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/styles.css?v=20261019-1">
-  <link rel="stylesheet" href="assets/css/code.css?v=20261020-1">
-  <script src="assets/js/app.js?v=20261019-1" defer></script>
+  <link rel="stylesheet" href="assets/css/code.css?v=2">
+  <link rel="stylesheet" href="assets/css/motion.css?v=1">
+  <script src="assets/js/app.js?v=2" defer></script>
+  <script src="assets/js/charts.js?v=1" defer></script>
+  <script src="assets/js/opening.js?v=1" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA","jobTitle":"Finance Analyst","url":"https://sswnair.github.io/","sameAs":["https://www.linkedin.com/in/sanjaynair10/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Trinity College Dublin"},"address":{"@type":"PostalAddress","addressLocality":"Dublin","addressCountry":"IE"}}
   </script>
+  <noscript><style>.card-chart, .opening-plot, .opening-tabs, .opening-note, .pause { display: none; } .opening-stage { min-height: 0; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -49,11 +53,45 @@
   </header>
 
   <main id="main-content">
+    <section class="opening-screen" data-opening aria-label="Introduction">
+      <div class="opening-stage">
+        <div class="container">
+          <div class="opening-copy" data-opening-copy>
+            <h1>Sanjay Nair, CFA</h1>
+            <p class="opening-lead">I value companies, funds and deals in Excel, and I build Python tools that rerun on new market data every weekday. All of it uses real companies and real numbers.</p>
+            <div class="hero-actions"><a class="button" href="#work">See the case studies</a><a class="button secondary" href="#code">See the Python projects</a></div>
+            <dl class="counters">
+              <div><dt>case studies</dt><dd data-count="cases">18</dd></div>
+              <div><dt>Python projects</dt><dd data-count="projects">10</dd></div>
+              <div><dt>automated tests</dt><dd data-count="tests">1,408</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="opening-plot" id="opening-plot" role="tabpanel" data-opening-plot></div>
+        <p class="unseen" aria-live="polite" data-opening-live></p>
+      </div>
+      <div class="container">
+        <div class="opening-tabs" role="tablist" aria-label="Charts from the latest run"><!-- live:home-tabs -->
+          <button type="button" role="tab" id="tab-growth" data-tab aria-controls="opening-plot" aria-selected="true"><i class="tab-time"></i><b>Growth of $1</b>The best of 25 mixes turned $1 into $3.71. The trust&#x27;s own policy made $2.78.</button>
+          <button type="button" role="tab" id="tab-curve" data-tab aria-controls="opening-plot" aria-selected="false"><i class="tab-time"></i><b>Euro yield curve</b>The 10-year yield is 3.30%, up 33 basis points in a year.</button>
+          <button type="button" role="tab" id="tab-funds" data-tab aria-controls="opening-plot" aria-selected="false"><i class="tab-time"></i><b>Buyout fund value</b>Buyers would pay about $30.0bn for $33.1bn of Washington State&#x27;s buyout funds, or 90.7% of NAV.</button>
+        <!-- /live:home-tabs --></div>
+        <p class="opening-note" data-opening-note><!-- live:home-note -->After costs, from July 2011 to November 2026. <a href="code/asset-allocation.html">Asset Allocation on Live Prices</a><!-- /live:home-note --></p>
+      </div>
+    </section>
+    <div class="strip-band">
+      <span class="strip-label">Latest results</span>
+      <div class="strip-wrap"><div class="strip" data-strip>
+        <ul><!-- live:home-strip --><li><a href="code/euro-curve-risk.html">Euro 10-year yield <b>3.30%</b></a></li><li><a href="code/global-value-screener.html">Stocks that pass every check <b>46 of 808</b></a></li><li><a href="code/portfolio-backtest.html">Minimum variance portfolio since September 30 <b>+4.9%</b></a></li><li><a href="code/portfolio-performance.html">Washington&#x27;s pension fund, estimate <b>$195.0bn</b></a></li><li><a href="code/lp-secondaries-pricing.html">Buyout funds on the secondary market <b>90.7% of NAV</b></a></li><li><a href="code/private-credit-valuation.html">Blackstone fund&#x27;s loans at public spreads <b>95.72</b></a></li><li><a href="code/ucits-limit-monitor.html">Apple in the technology fund <b>22.2%, limit 35%</b></a></li><li><a href="code/asset-allocation.html">Best Sharpe ratio of 25 portfolios <b>0.58</b></a></li><li><a href="code/euro-curve-risk.html">Bond fund if euro rates rise 2.25 points <b>−13.8%</b></a></li><li><a href="code/manager-research.html">Global equity funds that pass the search <b>3 of 374</b></a></li><!-- /live:home-strip --></ul>
+      </div></div>
+      <button class="pause" type="button" aria-pressed="false" data-pause><span>Pause</span></button>
+    </div>
+
     <section class="section" id="about">
       <div class="container bio-layout">
-        <div class="bio" data-reveal>
+        <div class="bio">
           <p class="section-kicker">About me</p>
-          <h1>Hello. Thanks for stopping by.</h1>
+          <h2 class="bio-title">Hello. Thanks for stopping by.</h2>
           <p class="bio-lead">I'm Sanjay. I moved to Dublin in 2025 to do a master's in finance at Trinity. It went better than I expected. I finished first in a class of 143, and I'll leave it there.</p>
           <p data-stage="1">Before Trinity I spent a couple of years learning what a fund does all day. At BNY Mellon, I was in fund accounting: NAVs, fee accruals, subscriptions and redemptions for my own book of 20+ hedge fund-of-funds portfolios, with reporting going out to eight institutional clients. If you've never sat through a month-end close, the short version is that the numbers either tie out or they don't, and there is nowhere to hide. It's the best training I've had, and I'd recommend it to anyone, once.</p>
           <p data-stage="2">Then I took a year out for the CFA exams. It was three exams and a lot of weekends I'm not getting back, and I'm a charterholder now. I'd do it again, which probably says something about me.</p>
@@ -150,60 +188,76 @@
         <p>Listed private equity research, LBO returns, fund cash flows, venture financing and ownership.</p>
       </div>
       <div class="projects-grid">
-      <article class="project-card" data-group="private-markets" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">MSc Finance dissertation</span>
-          <span class="verdict-pill neutral">Discounts carry information about later NAV marks</span>
-        </div>
+      <article class="project-card charted wide" data-group="private-markets" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="listed-private-equity-dissertation">
+          <figcaption>NAV return in the next quarter, by size of discount</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">MSc Finance dissertation</span>
         <h4><a href="cases/listed-private-equity-dissertation.html">Private Market Liquidity in Public View</a></h4>
-        <p class="project-context"><span>Trinity College Dublin</span><span>Submitted July 2026</span></p>
+        <span class="verdict-pill neutral">Discounts carry information about later NAV marks</span>
         <p class="project-short">Do rate shocks widen the discount on listed private equity? Across 25 London-listed vehicles they do, and the discount widens before the NAV marks move.</p>
+        <p class="project-context"><span>Trinity College Dublin</span><span>Submitted July 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>25</strong><span>Vehicles</span></div>
           <div class="card-metric"><strong>970</strong><span>Fund-quarters</span></div>
           <div class="card-metric"><strong>5.2 pp</strong><span>NAV-return spread</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="private-markets" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Leveraged buyout</span>
-          <span class="verdict-pill caution">My base case returns 11.1% a year at the $210 price</span>
         </div>
+      </article>
+      <article class="project-card charted wide" data-group="private-markets" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="leveraged-buyout">
+          <figcaption>Return a year to March 2031, by forecast</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Leveraged buyout</span>
         <h4><a href="cases/leveraged-buyout.html">Electronic Arts LBO</a></h4>
-        <p class="project-context"><span>Public data</span><span>Closed August 4, 2026; forecast to March 2031</span></p>
+        <span class="verdict-pill caution">My base case returns 11.1% a year at the $210 price</span>
         <p class="project-short">The $55bn buyout of Electronic Arts rebuilt from the merger proxy and the closing filings: seven debt tranches, a cash sweep, three operating cases and the return at each exit.</p>
+        <p class="project-context"><span>Public data</span><span>Closed August 4, 2026; forecast to March 2031</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>11.1%</strong><span>Base case IRR</span></div>
           <div class="card-metric"><strong>1.63x</strong><span>MOIC</span></div>
           <div class="card-metric"><strong>19.8x</strong><span>Entry multiple</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="private-markets" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Private equity fund modeling</span>
-          <span class="verdict-pill caution">A stake is worth about 85% of NAV to a holder who wants 10% a year</span>
         </div>
+      </article>
+      <article class="project-card charted wide" data-group="private-markets" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="private-equity-fund">
+          <figcaption>The fund against the same money in world shares</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Private equity fund modeling</span>
         <h4><a href="cases/private-equity-fund.html">Private Equity Fund Stake: Hold or Sell</a></h4>
-        <p class="project-context"><span>Public data</span><span>Fund reports to September 30, 2026</span></p>
+        <span class="verdict-pill caution">A stake is worth about 85% of NAV to a holder who wants 10% a year</span>
         <p class="project-short">A Neuberger Berman fund of private equity funds followed through 17 half-year reports: its return against the stock market, the carry worked out again, and whether an investor should hold or sell.</p>
+        <p class="project-context"><span>Public data</span><span>Fund reports to September 30, 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>2.09x</strong><span>TVPI</span></div>
           <div class="card-metric"><strong>12.2%</strong><span>IRR after carry</span></div>
           <div class="card-metric"><strong>0.94x</strong><span>Public market equivalent</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="private-markets" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Startup and venture capital</span>
-          <span class="verdict-pill neutral">Seed investors hold 161 times their cost, and IPO buyers hold 0.43 times</span>
         </div>
+      </article>
+      <article class="project-card charted wide" data-group="private-markets" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="startup-venture-capital">
+          <figcaption>What $1 put in at each round is worth now</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Startup and venture capital</span>
         <h4><a href="cases/startup-venture-capital.html">Figma Funding Rounds and Cap Table</a></h4>
-        <p class="project-context"><span>Public data</span><span>From the 2013 seed round to December 2026</span></p>
+        <span class="verdict-pill neutral">Seed investors hold 161 times their cost, and IPO buyers hold 0.43 times</span>
         <p class="project-short">Every Figma round from 9 cents a share in 2013 to the $33 IPO: who owned what, who gets paid first in a sale, and what each investor's money has become.</p>
+        <p class="project-context"><span>Public data</span><span>From the 2013 seed round to December 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>161x</strong><span>Seed round, 2013</span></div>
           <div class="card-metric"><strong>0.66x</strong><span>Series E, 2021</span></div>
           <div class="card-metric"><strong>$15.04</strong><span>My value per share</span></div>
+        </div>
         </div>
       </article>
       </div>
@@ -217,46 +271,58 @@
         <p>Merger modeling, precedent transactions and deal valuation.</p>
       </div>
       <div class="projects-grid">
-      <article class="project-card" data-group="investment-banking" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Transaction valuation</span>
-          <span class="verdict-pill neutral">The $47.50 offer is 11% below the middle of what past deals suggest</span>
-        </div>
+      <article class="project-card charted" data-group="investment-banking" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="precedent-transactions">
+          <figcaption>Value of a Braze share, by method</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Transaction valuation</span>
         <h4><a href="cases/precedent-transactions.html">Software Precedent Transactions</a></h4>
-        <p class="project-context"><span>Public data</span><span>Offer of October 19, 2026; deals since 2011</span></p>
+        <span class="verdict-pill neutral">The $47.50 offer is 11% below the middle of what past deals suggest</span>
         <p class="project-short">Salesforce agreed in October 2026 to buy Braze for $47.50 a share. This sets the offer against 143 software deals since 2011, most of them taken from the lists advisers publish in merger filings.</p>
+        <p class="project-context"><span>Public data</span><span>Offer of October 19, 2026; deals since 2011</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>$53.29</strong><span>Middle value per share</span></div>
           <div class="card-metric"><strong>$47.50</strong><span>Offer</span></div>
           <div class="card-metric"><strong>5.7x</strong><span>Offer multiple</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="investment-banking" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">M&amp;A</span>
-          <span class="verdict-pill neutral">Adjusted EPS gains 13 cents in fiscal 2026 and reported EPS loses 24</span>
         </div>
+      </article>
+      <article class="project-card charted" data-group="investment-banking" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="ma-merger">
+          <figcaption>Effect on Cisco's EPS<span class="keyed"><i class="key block c1"></i>Adjusted</span><span class="keyed"><i class="key block c4"></i>Reported</span></figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">M&amp;A</span>
         <h4><a href="cases/ma-merger.html">Cisco and Splunk Merger Analysis</a></h4>
-        <p class="project-context"><span>Public data</span><span>Closed March 18, 2024; results through fiscal 2026</span></p>
+        <span class="verdict-pill neutral">Adjusted EPS gains 13 cents in fiscal 2026 and reported EPS loses 24</span>
         <p class="project-short">Cisco paid about $28bn for Splunk in March 2024. This rebuilds the deal from the merger proxy and the filings since: purchase accounting, earnings per share, value, and how it has gone.</p>
+        <p class="project-context"><span>Public data</span><span>Closed March 18, 2024; results through fiscal 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>+$0.13</strong><span>Adjusted EPS, fiscal 2026</span></div>
           <div class="card-metric"><strong>($0.24)</strong><span>Reported EPS, fiscal 2026</span></div>
           <div class="card-metric"><strong>$165</strong><span>Value per Splunk share</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="investment-banking" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">M&amp;A valuation</span>
-          <span class="verdict-pill positive">NVL is worth €3.3bn on analysts' forecasts against €1.6bn paid</span>
         </div>
+      </article>
+      <article class="project-card charted" data-group="investment-banking" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="european-defence-ma">
+          <figcaption>What NVL is worth on five sales forecasts</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">M&amp;A valuation</span>
         <h4><a href="cases/european-defence-ma.html">European Defense M&amp;A: Two Deals of 2026</a></h4>
-        <p class="project-context"><span>Public data</span><span>Deals closed in February and November 2026</span></p>
+        <span class="verdict-pill positive">NVL is worth €3.3bn on analysts' forecasts against €1.6bn paid</span>
         <p class="project-short">Rheinmetall bought the warship builder NVL, and RENK bought the gear maker David Brown Defence. Each is valued on cash flows, listed peers and past deals, then set against the price.</p>
+        <p class="project-context"><span>Public data</span><span>Deals closed in February and November 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>€1.60bn</strong><span>Paid for NVL</span></div>
           <div class="card-metric"><strong>€3.25bn</strong><span>NVL, analysts' average</span></div>
           <div class="card-metric"><strong>8.6%</strong><span>Return on NVL</span></div>
+        </div>
         </div>
       </article>
       </div>
@@ -270,32 +336,40 @@
         <p>Leverage, coverage, liquidity, rating limits and room for buybacks.</p>
       </div>
       <div class="projects-grid">
-      <article class="project-card" data-group="credit-treasury" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Corporate credit</span>
-          <span class="verdict-pill neutral">BBB+ looks right. Baa1 is at risk in a price war</span>
-        </div>
+      <article class="project-card charted wide" data-group="credit-treasury" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="credit-analysis">
+          <figcaption>Debt to EBITDA on Moody's measure</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Corporate credit</span>
         <h4><a href="cases/credit-analysis.html">Verizon Credit Analysis</a></h4>
-        <p class="project-context"><span>Public data</span><span>Results to September 30, 2026; forecast to 2030</span></p>
+        <span class="verdict-pill neutral">BBB+ looks right. Baa1 is at risk in a price war</span>
         <p class="project-short">Verizon after the Frontier deal: debt rebuilt the way each rating agency counts it, a price war as the downside, and how far EBITDA can fall before a downgrade.</p>
+        <p class="project-context"><span>Public data</span><span>Results to September 30, 2026; forecast to 2030</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>2.3x</strong><span>Net unsecured debt / EBITDA</span></div>
           <div class="card-metric"><strong>2.8x</strong><span>Leverage on Moody's basis</span></div>
           <div class="card-metric"><strong>8%</strong><span>Room before a downgrade</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="credit-treasury" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Credit and treasury</span>
-          <span class="verdict-pill caution">It needs £6.4bn before a shock and is on course for £5.8bn</span>
         </div>
+      </article>
+      <article class="project-card charted wide" data-group="credit-treasury" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="rolls-royce-credit-treasury">
+          <figcaption>Cash at year end</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Credit and treasury</span>
         <h4><a href="cases/rolls-royce-credit-treasury.html">Rolls-Royce Credit and Treasury Review</a></h4>
-        <p class="project-context"><span>Public data</span><span>Results to June 30, 2026; forecast to 2028</span></p>
+        <span class="verdict-pill caution">It needs £6.4bn before a shock and is on course for £5.8bn</span>
         <p class="project-short">Rolls-Royce plans to buy back £7bn to £9bn of shares by 2028. This asks how much cash it would need if air travel fell the way it did in 2020, and whether the plan leaves enough.</p>
+        <p class="project-context"><span>Public data</span><span>Results to June 30, 2026; forecast to 2028</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>£6.4bn</strong><span>Cash to hold</span></div>
           <div class="card-metric"><strong>£5.8bn</strong><span>Cash forecast</span></div>
           <div class="card-metric"><strong>(£1.4bn)</strong><span>Free cash flow in the shock</span></div>
+        </div>
         </div>
       </article>
       </div>
@@ -309,46 +383,58 @@
         <p>DCF, trading comps, option pricing and public-market analysis.</p>
       </div>
       <div class="projects-grid">
-      <article class="project-card" data-group="equity-research" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Equity valuation</span>
-          <span class="verdict-pill caution">My cases average $177.50 a share against a price of $345.67</span>
-        </div>
+      <article class="project-card charted" data-group="equity-research" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="dcf-valuation">
+          <figcaption>Value of an Apple share in three cases</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Equity valuation</span>
         <h4><a href="cases/dcf-valuation.html">Apple DCF Valuation</a></h4>
-        <p class="project-context"><span>Public data</span><span>FY2026 10-K; share price from December 2026</span></p>
+        <span class="verdict-pill caution">My cases average $177.50 a share against a price of $345.67</span>
         <p class="project-short">Ten years of Apple cash flows in three cases, discounted at 9.8%, then run backward to see how much growth the share price needs.</p>
+        <p class="project-context"><span>Public data</span><span>FY2026 10-K; share price from December 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>$177.50</strong><span>Value per share</span></div>
           <div class="card-metric"><strong>$345.67</strong><span>Share price</span></div>
           <div class="card-metric"><strong>14.9%</strong><span>Growth the price needs</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="equity-research" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Trading comparables</span>
-          <span class="verdict-pill neutral">The market prices Microsoft like a cloud platform</span>
         </div>
+      </article>
+      <article class="project-card charted" data-group="equity-research" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="comparable-companies">
+          <figcaption>Price to 2027 earnings, after stock pay</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Trading comparables</span>
         <h4><a href="cases/comparable-companies.html">Microsoft Comparable Companies</a></h4>
-        <p class="project-context"><span>Public data</span><span>Prices from December 2026; last twelve months from SEC filings</span></p>
+        <span class="verdict-pill neutral">The market prices Microsoft like a cloud platform</span>
         <p class="project-short">Four cloud platforms and four software companies, all on the last twelve months and all after stock pay, to see which group the market puts Microsoft in.</p>
+        <p class="project-context"><span>Public data</span><span>Prices from December 2026; last twelve months from SEC filings</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>$378</strong><span>Peer value per share</span></div>
           <div class="card-metric"><strong>$466.63</strong><span>Share price</span></div>
           <div class="card-metric"><strong>21.0x</strong><span>Microsoft price / earnings</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="equity-research" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Derivatives valuation</span>
-          <span class="verdict-pill positive">The model prices 6 of 8 American puts inside the market's bid and ask</span>
         </div>
+      </article>
+      <article class="project-card charted" data-group="equity-research" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="option-pricing">
+          <figcaption>Implied volatility across strikes</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Derivatives valuation</span>
         <h4><a href="cases/option-pricing.html">Apple Option Pricing and Greeks</a></h4>
-        <p class="project-context"><span>Public data</span><span>132 option quotes from December 2026</span></p>
+        <span class="verdict-pill positive">The model prices 6 of 8 American puts inside the market's bid and ask</span>
         <p class="project-short">132 Apple option quotes solved for implied volatility, American puts priced on a binomial tree and tested against the market, then a collar on 100 shares.</p>
+        <p class="project-context"><span>Public data</span><span>132 option quotes from December 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>25.1%</strong><span>Implied volatility</span></div>
           <div class="card-metric"><strong>3.4%</strong><span>Move priced for results</span></div>
           <div class="card-metric"><strong>$1.72</strong><span>Early exercise</span></div>
+        </div>
         </div>
       </article>
       </div>
@@ -362,60 +448,76 @@
         <p>Financial statements, integrated forecasts, budgets and capital-allocation decisions.</p>
       </div>
       <div class="projects-grid">
-      <article class="project-card" data-group="corporate-finance" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Financial statement analysis</span>
-          <span class="verdict-pill positive">NEXT earns 29% on invested capital against 10% at JD Sports</span>
-        </div>
+      <article class="project-card charted wide" data-group="corporate-finance" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="financial-statement-analysis">
+          <figcaption>Return on invested capital</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Financial statement analysis</span>
         <h4><a href="cases/financial-statement-analysis.html">NEXT and JD Sports Financial Statement Analysis</a></h4>
-        <p class="project-context"><span>Public data</span><span>Accounts to August 1, 2026; prices from December 2026</span></p>
+        <span class="verdict-pill positive">NEXT earns 29% on invested capital against 10% at JD Sports</span>
         <p class="project-short">Two UK retailers compared on what they earn on capital, where the gap in returns comes from, and how far the headline profit can be trusted.</p>
+        <p class="project-context"><span>Public data</span><span>Accounts to August 1, 2026; prices from December 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>29.2%</strong><span>NEXT return on capital</span></div>
           <div class="card-metric"><strong>9.5%</strong><span>JD Sports return on capital</span></div>
           <div class="card-metric"><strong>35%</strong><span>JD headline above reported</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="corporate-finance" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Integrated financial modeling</span>
-          <span class="verdict-pill caution">Free cash flow falls to $41bn in FY2027 before it recovers</span>
         </div>
+      </article>
+      <article class="project-card charted wide" data-group="corporate-finance" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="three-statement">
+          <figcaption>Microsoft free cash flow by fiscal year<span class="keyed">Lighter columns are forecasts</span></figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Integrated financial modeling</span>
         <h4><a href="cases/three-statement.html">Microsoft Three-Statement Model</a></h4>
-        <p class="project-context"><span>Public data</span><span>FY2026 10-K and the September 2026 quarter; forecast to FY2031</span></p>
+        <span class="verdict-pill caution">Free cash flow falls to $41bn in FY2027 before it recovers</span>
         <p class="project-short">Microsoft's income statement, balance sheet and cash flow carried to 2031, to see what more than $200bn of capital spending a year does to margins, cash and returns.</p>
+        <p class="project-context"><span>Public data</span><span>FY2026 10-K and the September 2026 quarter; forecast to FY2031</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>$396.1bn</strong><span>FY2027E revenue</span></div>
           <div class="card-metric"><strong>$41.0bn</strong><span>FY2027E free cash flow</span></div>
           <div class="card-metric"><strong>$20.05</strong><span>FY2027E earnings per share</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="corporate-finance" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Budgeting and FP&amp;A</span>
-          <span class="verdict-pill caution">Profit is $1,055m ahead of budget, and $51m of that is underlying</span>
         </div>
+      </article>
+      <article class="project-card charted wide" data-group="corporate-finance" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="budgeting-fpa">
+          <figcaption>Nine-month operating profit against budget, $m</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Budgeting and FP&amp;A</span>
         <h4><a href="cases/budgeting-fpa.html">Walmart Budget, Variance and Cash Forecast</a></h4>
-        <p class="project-context"><span>Public data</span><span>Fiscal 2027, nine months to October 31, 2026</span></p>
+        <span class="verdict-pill caution">Profit is $1,055m ahead of budget, and $51m of that is underlying</span>
         <p class="project-short">Walmart's February guidance turned into a budget by segment and quarter, then set against nine months of results to see how much of the profit beat will last.</p>
+        <p class="project-context"><span>Public data</span><span>Fiscal 2027, nine months to October 31, 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>+$1,055m</strong><span>Profit against budget</span></div>
           <div class="card-metric"><strong>$51m</strong><span>Underlying beat</span></div>
           <div class="card-metric"><strong>$4.6bn</strong><span>Capital spending over budget</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="corporate-finance" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Corporate finance</span>
-          <span class="verdict-pill positive">The spin-off leaves net cash and about €24bn of room to borrow</span>
         </div>
+      </article>
+      <article class="project-card charted wide" data-group="corporate-finance" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="siemens-corporate-finance">
+          <figcaption>Industrial net debt; below zero is net cash</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Corporate finance</span>
         <h4><a href="cases/siemens-corporate-finance.html">Siemens Corporate Finance and Capital Allocation</a></h4>
-        <p class="project-context"><span>Public data</span><span>Fiscal 2026 results; prices from December 2026</span></p>
+        <span class="verdict-pill positive">The spin-off leaves net cash and about €24bn of room to borrow</span>
         <p class="project-short">Siemens plans to hand 34% of Healthineers to its shareholders and get about €12bn of loans repaid. This works out how much it could then borrow, and what the money is best spent on.</p>
+        <p class="project-context"><span>Public data</span><span>Fiscal 2026 results; prices from December 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>€23.7bn</strong><span>Room to borrow</span></div>
           <div class="card-metric"><strong>€4.3bn</strong><span>Industrial net cash</span></div>
           <div class="card-metric"><strong>+2.1%</strong><span>Gain from a €10bn buyback</span></div>
+        </div>
         </div>
       </article>
       </div>
@@ -429,32 +531,40 @@
         <p>Attribution, risk, stress tests, pension funding and climate analysis.</p>
       </div>
       <div class="projects-grid">
-      <article class="project-card" data-group="portfolio-risk" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Portfolio management</span>
-          <span class="verdict-pill neutral">Foreign shares explain why the fund trailed a plain 60/40</span>
-        </div>
+      <article class="project-card charted wide" data-group="portfolio-risk" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="portfolio-management">
+          <figcaption>Growth of $100 over seven years</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Portfolio management</span>
         <h4><a href="cases/portfolio-management.html">Multi-Asset Portfolio Attribution and Risk</a></h4>
-        <p class="project-context"><span>Public data</span><span>Seven years to October 31, 2026</span></p>
+        <span class="verdict-pill neutral">Foreign shares explain why the fund trailed a plain 60/40</span>
         <p class="project-short">Seven years of a $3.9bn 60/40 fund rebuilt from its SEC filings: what drove the return, where the risk sits, and what a smaller share weight does on J.P. Morgan's forecasts.</p>
+        <p class="project-context"><span>Public data</span><span>Seven years to October 31, 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>8.0%</strong><span>Fund return</span></div>
           <div class="card-metric"><strong>9.7%</strong><span>Plain 60/40</span></div>
           <div class="card-metric"><strong>86%</strong><span>Risk from shares</span></div>
         </div>
-      </article>
-      <article class="project-card" data-group="portfolio-risk" data-reveal>
-        <div class="project-topline">
-          <span class="project-category">Sustainable finance and ALM</span>
-          <span class="verdict-pill neutral">About £4.8bn can go back at a 10% chance of a deficit in six years</span>
         </div>
+      </article>
+      <article class="project-card charted wide" data-group="portfolio-risk" data-reveal>
+        <figure class="card-chart" data-chart-from="case-charts" data-chart-key="sustainable-finance">
+          <figcaption>Chance of a deficit, by surplus given back</figcaption>
+          <div class="plot-host"></div>
+        </figure>
+        <div class="card-body">
+        <span class="project-category">Sustainable finance and ALM</span>
         <h4><a href="cases/sustainable-finance.html">USS Pension Surplus and Climate Review</a></h4>
-        <p class="project-context"><span>Public data</span><span>Valuation at March 31, 2026</span></p>
+        <span class="verdict-pill neutral">About £4.8bn can go back at a 10% chance of a deficit in six years</span>
         <p class="project-short">The UK universities' pension scheme has a £16.9bn surplus. This tests how much could go back to members and employers, how the investment mix changes the risk, and what a carbon price would cost.</p>
+        <p class="project-context"><span>Public data</span><span>Valuation at March 31, 2026</span></p>
         <div class="card-metrics" role="group" aria-label="Selected model outputs">
           <div class="card-metric"><strong>£16.9bn</strong><span>Surplus</span></div>
           <div class="card-metric"><strong>£4.8bn</strong><span>Can be given back</span></div>
           <div class="card-metric"><strong>5%</strong><span>Chance of a deficit</span></div>
+        </div>
         </div>
       </article>
       </div>
@@ -475,155 +585,195 @@
         </div>
 
         <div class="code-grid">
-          <article class="code-card" data-reveal>
-            <div class="project-topline">
-              <span class="project-category">Equity research</span>
-              <!-- live:gvs-card-pill --><span class="verdict-pill neutral">46 stocks pass every check</span><!-- /live:gvs-card-pill -->
-            </div>
+          <article class="code-card charted wide" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="global-value-screener">
+              <figcaption><!-- live:gvs-card-cap -->From 1,110 companies to the picks<!-- /live:gvs-card-cap --></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Equity research</span>
             <h3><a href="code/global-value-screener.html">Global Value Screener</a></h3>
-            <p class="project-context"><span>52 tests</span></p>
+            <!-- live:gvs-card-pill --><span class="verdict-pill neutral">46 stocks pass every check</span><!-- /live:gvs-card-pill -->
             <p class="project-short">Looks for undervalued stocks in the S&amp;P 500, FTSE 100 and STOXX Europe 600 every weekday: value yields against sector peers, Piotroski and Beneish checks on the filed accounts, and a reverse DCF against the growth each company has delivered. Tested on every S&amp;P 500 month end since 2014.</p>
+            <p class="project-context"><span>52 tests</span></p>
             <div class="card-metrics" role="group" aria-label="Latest screen results"><!-- live:gvs-card-metrics -->
               <div class="card-metric"><strong>46</strong><span>Picks on December 24</span></div>
               <div class="card-metric"><strong>808</strong><span>Companies scored, of 1,110</span></div>
               <div class="card-metric"><strong>10.3%</strong><span>Picks a year since 2015, index 12.7%</span></div>
             <!-- /live:gvs-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/global-value-screener" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-          <article class="code-card" data-reveal>
-            <div class="project-topline">
-              <span class="project-category">Fund compliance</span>
-              <!-- live:ucits-card-pill --><span class="verdict-pill caution">Apple is 22.2% of the technology fund</span><!-- /live:ucits-card-pill -->
             </div>
+          </article>
+          <article class="code-card charted wide" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="ucits-limit-monitor">
+              <figcaption>Largest holdings in the technology fund<span class="keyed"><i class="key tick"></i>Limit</span></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Fund compliance</span>
             <h3><a href="code/ucits-limit-monitor.html">UCITS Limit Monitor</a></h3>
-            <p class="project-context"><span>197 tests</span></p>
+            <!-- live:ucits-card-pill --><span class="verdict-pill caution">Apple is 22.2% of the technology fund</span><!-- /live:ucits-card-pill -->
             <p class="project-short">Checks two real iShares UCITS ETFs against the diversification limits every business day, measures global exposure with VaR on the fund's NAV and backtests the VaR model, the kind of check a depositary runs every morning.</p>
+            <p class="project-context"><span>197 tests</span></p>
             <div class="card-metrics" role="group" aria-label="Latest fund results"><!-- live:ucits-card-metrics -->
               <div class="card-metric"><strong>7.54%</strong><span>Largest issuer, CNDX, limit 20%</span></div>
               <div class="card-metric"><strong>22.22%</strong><span>Largest issuer, IUIT, limit 35%</span></div>
               <div class="card-metric"><strong>7</strong><span>VaR exceptions in 250 days</span></div>
             <!-- /live:ucits-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/ucits-limit-monitor" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-          <article class="code-card" data-reveal>
-            <div class="project-topline">
-              <span class="project-category">Structured credit</span>
-              <span class="verdict-pill caution">The spread test fails, as BNY reports</span>
             </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="case-charts" data-chart-key="clo-collateral-admin">
+              <figcaption>Par value cover above 100%, April 2025<span class="keyed"><i class="key tick"></i>Required</span></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Structured credit</span>
             <h3><a href="code/clo-collateral-admin.html">CLO Collateral Administration</a></h3>
-            <p class="project-context"><span>112 tests</span></p>
+            <span class="verdict-pill caution">The spread test fails, as BNY reports</span>
             <p class="project-short">Checks the Payment Date Report BNY published as collateral administrator for a real €300m European CLO: every figure worked out again from the report&#x27;s own inputs and the deal&#x27;s terms, from the Notes&#x27; interest to each clause of the waterfall and every coverage and quality test.</p>
+            <p class="project-context"><span>112 tests</span></p>
             <div class="card-metrics" role="group" aria-label="Check results">
               <div class="card-metric"><strong>75 of 80</strong><span>BNY figures that agree</span></div>
               <div class="card-metric"><strong>112.00%</strong><span>Class E par value, needs 107.86%</span></div>
               <div class="card-metric"><strong>€5.77m</strong><span>Interest Proceeds, every clause matched</span></div>
             </div>
             <a class="code-link" href="https://github.com/sswnair/clo-collateral-admin" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-          <article class="code-card" data-reveal>
-            <div class="project-topline">
-              <span class="project-category">Fixed income</span>
-              <!-- live:ecr-card-pill --><span class="verdict-pill caution">A 225bp rise costs the fund 13.8%</span><!-- /live:ecr-card-pill -->
             </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="euro-curve-risk">
+              <figcaption>Change in the bond fund if rates move</figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Fixed income</span>
             <h3><a href="code/euro-curve-risk.html">Euro Curve and Rate Risk</a></h3>
-            <p class="project-context"><span>301 tests</span></p>
+            <!-- live:ecr-card-pill --><span class="verdict-pill caution">A 225bp rise costs the fund 13.8%</span><!-- /live:ecr-card-pill -->
             <p class="project-short">Prices a real German government bond fund off the ECB&#x27;s euro area yield curve, checks every bond against the fund&#x27;s own price, and measures DV01, key-rate risk and the six Basel rate shocks.</p>
+            <p class="project-context"><span>301 tests</span></p>
             <div class="card-metrics" role="group" aria-label="Latest fund results"><!-- live:ecr-card-metrics -->
               <div class="card-metric"><strong>€184k</strong><span>DV01 per basis point</span></div>
               <div class="card-metric"><strong>7.03</strong><span>Duration, zero curve</span></div>
               <div class="card-metric"><strong>(€36.1m)</strong><span>Rates up 225bp</span></div>
             <!-- /live:ecr-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/euro-curve-risk" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-          <article class="code-card" data-reveal>
-            <div class="project-topline">
-              <span class="project-category">Portfolio management</span>
-              <!-- live:pbt-card-pill --><span class="verdict-pill caution">Equal weight beat maximum Sharpe</span><!-- /live:pbt-card-pill -->
             </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="portfolio-backtest">
+              <figcaption><!-- live:pbt-card-cap -->Return since September 30, 2026<!-- /live:pbt-card-cap --></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Portfolio management</span>
             <h3><a href="code/portfolio-backtest.html">Portfolio Construction Backtest</a></h3>
-            <p class="project-context"><span>116 tests</span></p>
+            <!-- live:pbt-card-pill --><span class="verdict-pill caution">Equal weight beat maximum Sharpe</span><!-- /live:pbt-card-pill -->
             <p class="project-short">Weights the 20 largest US stocks of 2009 four ways, rebalances monthly after costs, and tests each against the S&amp;P 500 and the Fama-French factors on data it was not built on. The four portfolios are now tracked daily on new prices.</p>
+            <p class="project-context"><span>116 tests</span></p>
             <div class="card-metrics" role="group" aria-label="Latest backtest results"><!-- live:pbt-card-metrics -->
               <div class="card-metric"><strong>0.90</strong><span>Sharpe, equal weight</span></div>
               <div class="card-metric"><strong>0.83</strong><span>Sharpe, maximum Sharpe</span></div>
               <div class="card-metric"><strong>+4.9%</strong><span>Minimum variance since September 30</span></div>
             <!-- /live:pbt-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/portfolio-backtest" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-          <article class="code-card" data-reveal>
-            <div class="project-topline">
-              <span class="project-category">Private credit</span>
-              <!-- live:pcv-card-pill --><span class="verdict-pill caution">Public spreads put the loans $224m below BXSL&#x27;s marks</span><!-- /live:pcv-card-pill -->
             </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="private-credit-valuation">
+              <figcaption><!-- live:pcv-card-cap -->Change in loan prices since September 30, points<!-- /live:pcv-card-cap --></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Private credit</span>
             <h3><a href="code/private-credit-valuation.html">Private Credit Valuation</a></h3>
-            <p class="project-context"><span>64 tests</span></p>
+            <!-- live:pcv-card-pill --><span class="verdict-pill caution">Public spreads put the loans $224m below BXSL&#x27;s marks</span><!-- /live:pcv-card-pill -->
             <p class="project-short">Values the first lien loans of a real BDC, Blackstone Secured Lending Fund, from its SEC filings: each loan calibrated to the fund's own mark, re-marked every business day with SOFR, Treasury and high yield spread data, and checked against the next quarter's marks.</p>
+            <p class="project-context"><span>64 tests</span></p>
             <div class="card-metrics" role="group" aria-label="Latest loan results"><!-- live:pcv-card-metrics -->
               <div class="card-metric"><strong>95.72</strong><span>At public spreads, reported 97.70</span></div>
               <div class="card-metric"><strong>($223.6m)</strong><span>Against BXSL&#x27;s marks</span></div>
               <div class="card-metric"><strong>0%</strong><span>Spread moves in BXSL&#x27;s marks</span></div>
             <!-- /live:pcv-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/private-credit-valuation" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-          <article class="code-card" data-reveal>
-            <div class="project-topline">
-              <span class="project-category">Performance</span>
-              <!-- live:pp-card-pill --><span class="verdict-pill neutral">Estimated −0.7% since September 30</span><!-- /live:pp-card-pill -->
             </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="portfolio-performance">
+              <figcaption>Return a year by period<span class="keyed"><i class="key block c1"></i>Fund</span><span class="keyed"><i class="key block cx"></i>Passive</span></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Performance</span>
             <h3><a href="code/portfolio-performance.html">Total Portfolio Performance and Attribution</a></h3>
-            <p class="project-context"><span>115 tests</span></p>
+            <!-- live:pp-card-pill --><span class="verdict-pill neutral">Estimated −0.7% since September 30</span><!-- /live:pp-card-pill -->
             <p class="project-short">Reads the Washington State Investment Board's own reports on its pension fund: returns against its benchmarks, where the difference came from, the managers, private equity against public markets and its share of the fund. Between reports, it estimates the fund's value every weekday.</p>
+            <p class="project-context"><span>115 tests</span></p>
             <div class="card-metrics" role="group" aria-label="Latest review results"><!-- live:pp-card-metrics -->
               <div class="card-metric"><strong>$195.0bn</strong><span>Estimate for December 24</span></div>
               <div class="card-metric"><strong>8.3%</strong><span>Last year, passive 11.0%</span></div>
               <div class="card-metric"><strong>0.80</strong><span>Private equity PME</span></div>
             <!-- /live:pp-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/portfolio-performance" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-          <article class="code-card" data-reveal>
-            <div class="project-topline">
-              <span class="project-category">Private equity</span>
-              <!-- live:lps-card-pill --><span class="verdict-pill neutral">Priced at 90.7% of NAV</span><!-- /live:lps-card-pill -->
             </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="lp-secondaries-pricing">
+              <figcaption>Price of a buyout fund by age in years, % of NAV</figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Private equity</span>
             <h3><a href="code/lp-secondaries-pricing.html">LP Secondaries Pricing</a></h3>
-            <p class="project-context"><span>86 tests</span></p>
+            <!-- live:lps-card-pill --><span class="verdict-pill neutral">Priced at 90.7% of NAV</span><!-- /live:lps-card-pill -->
             <p class="project-short">Values the Washington State Investment Board&#x27;s buyout fund interests at secondary market prices, fund by fund: WSIB&#x27;s own reports, Jefferies&#x27; published prices and the market&#x27;s last close, with the buyer&#x27;s returns at each price and a test of past prices against what followed.</p>
+            <p class="project-context"><span>86 tests</span></p>
             <div class="card-metrics" role="group" aria-label="Latest pricing results"><!-- live:lps-card-metrics -->
               <div class="card-metric"><strong>$30.03bn</strong><span>Value on December 23</span></div>
               <div class="card-metric"><strong>12.1%</strong><span>Buyer&#x27;s IRR at that price</span></div>
               <div class="card-metric"><strong>113.3%</strong><span>Worth to WSIB at 7.25%</span></div>
             <!-- /live:lps-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/lp-secondaries-pricing" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-          <article class="code-card" data-reveal>
-            <div class="project-topline">
-              <span class="project-category">Asset allocation</span>
-              <!-- live:aa-card-pill --><span class="verdict-pill neutral">2 of 13 active rules beat the plain policy</span><!-- /live:aa-card-pill -->
             </div>
+          </article>
+          <article class="code-card charted wide" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="asset-allocation">
+              <figcaption><!-- live:aa-card-cap -->25 ways to split the trust since 2011<!-- /live:aa-card-cap --></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Asset allocation</span>
             <h3><a href="code/asset-allocation.html">Asset Allocation on Live Prices</a></h3>
-            <p class="project-context"><span>165 tests</span></p>
+            <!-- live:aa-card-pill --><span class="verdict-pill neutral">2 of 13 active rules beat the plain policy</span><!-- /live:aa-card-pill -->
             <p class="project-short">Splits a real $25.8bn California trust 25 ways: strategic, tactical and dynamic mixes of equities, bonds, TIPS, REITs, commodities and cash, worked out again on each day&#x27;s prices. An investor can pick one by return, risk, any performance ratio or the chance of reaching a goal.</p>
+            <p class="project-context"><span>165 tests</span></p>
             <div class="card-metrics" role="group" aria-label="Latest allocation results"><!-- live:aa-card-metrics -->
               <div class="card-metric"><strong>8.9%</strong><span>Highest return a year since 2011</span></div>
               <div class="card-metric"><strong>0.58</strong><span>Best Sharpe ratio, policy 0.50</span></div>
               <div class="card-metric"><strong>10.9%</strong><span>Smallest worst fall, policy 23.7%</span></div>
             <!-- /live:aa-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/asset-allocation" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-          </article>
-          <article class="code-card" data-reveal>
-            <div class="project-topline">
-              <span class="project-category">Manager research</span>
-              <!-- live:mr-card-pill --><span class="verdict-pill neutral">No record proves skill</span><!-- /live:mr-card-pill -->
             </div>
+          </article>
+          <article class="code-card charted wide" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="manager-research">
+              <figcaption><!-- live:mr-card-cap -->From 374 fund names to three<!-- /live:mr-card-cap --></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Manager research</span>
             <h3><a href="code/manager-research.html">Manager Research for a Pension Fund</a></h3>
-            <p class="project-context"><span>200 tests</span></p>
+            <!-- live:mr-card-pill --><span class="verdict-pill neutral">No record proves skill</span><!-- /live:mr-card-pill -->
             <p class="project-short">Runs a real £11bn pension fund&#x27;s search for a global equity manager from public documents: the screen, three due diligence reports, ratings, a Committee paper and a trade list. It also reviews the fund&#x27;s two bond managers and follows every call it makes.</p>
+            <p class="project-context"><span>200 tests</span></p>
             <div class="card-metrics" role="group" aria-label="Latest manager research results"><!-- live:mr-card-metrics -->
               <div class="card-metric"><strong>3 of 374</strong><span>Fund names that passed the rules</span></div>
               <div class="card-metric"><strong>−1.9</strong><span>Points against the index for past picks, all funds −1.7</span></div>
               <div class="card-metric"><strong>1 of 2</strong><span>Calls right so far</span></div>
             <!-- /live:mr-card-metrics --></div>
             <a class="code-link" href="https://github.com/sswnair/manager-research" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </div>
           </article>
         </div>
       </div>
@@ -677,5 +827,10 @@
       <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
     </div>
   </footer>
+  <script type="application/json" id="case-charts">{"listed-private-equity-dissertation":{"type":"columns","cap":"NAV return in the next quarter, by size of discount","f":"pct1","items":[["Deepest discount",-1.0,"neg"],["Second",0.6],["Middle",3.0],["Fourth",2.9],["Narrowest discount",4.2,"on"]]},"leveraged-buyout":{"type":"columns","cap":"Return a year to March 2031, by forecast","f":"pct1","items":[["Management",16.265],["My base case",11.066,"on"],["Downside",-0.63051,"neg"]],"ref":[20,"20% target"]},"private-equity-fund":{"type":"lines","cap":"The fund against the same money in world shares","f":"x2","x":["2019-03","2019-09","2020-03","2020-09","2021-03","2021-09","2022-03","2022-09","2023-03","2023-09","2024-03","2024-09","2025-03","2025-09","2026-03","2026-09"],"xf":"my","series":[["Fund",[0.88997,0.9446,1.0961,1.0167,1.118,1.361,1.3727,1.6488,1.4827,1.4353,1.2234,1.1532,1.1793,1.0558,1.0318,0.93987],"c1"]],"ref":[1,"Level with shares"],"lo":0.8,"area":1},"startup-venture-capital":{"type":"columns","log":1,"cap":"What $1 put in at each round is worth now","f":"usda","short":["Seed 2013","A 2015","B 2018","C 2019","D 2020","E 2021","2024 round","IPO 2025"],"items":[["Seed 2013",160.93,""],["Series A 2015",70.898,""],["Series B 2018",42.599,""],["Series C 2019",12.871,""],["Series D 2020",3.0594,""],["Series E 2021",0.66348,"neg"],["2024 round",0.60931,"neg"],["IPO 2025",0.42818,"neg"]],"ref":[1,"Money back"]},"precedent-transactions":{"type":"ranges","cap":"Value of a Braze share, by method","f":"usd0","rows":[["Similar deals",50.426,63.393],["Marketing software",30.348,53.901],["All past deals",38.302,60.447],["Listed peers",24.523,53.775],["Cash flows",34.78,50.54],["Usual premium",39.639,43.959]],"ref":[47.5,"Offer $47.50"],"lo":20,"hi":70},"ma-merger":{"type":"pairs","cap":"Effect on Cisco's EPS","f":"usd2","label":2,"cats":["FY2024, four months","FY2025","FY2026","FY2027 forecast"],"series":[["Adjusted",[-0.077698,-0.0037478,0.12648,0.21737],"c1"],["Reported",[-0.26177,-0.37713,-0.23906,-0.16721],"c4"]]},"european-defence-ma":{"type":"bars","cap":"What NVL is worth on five sales forecasts","f":"eur1bn","rows":[["Plan at takeover",5.3558,""],["Target now",4.0016,""],["Analysts",3.253,"on"],["Lowest forecast",2.4305,""],["No real growth",1.7354,""]],"ref":[1.602,"Paid €1.6bn"]},"credit-analysis":{"type":"lines","cap":"Debt to EBITDA on Moody's measure","f":"x2","x":["2026","2027","2028","2029","2030"],"series":[["Downside",[2.8923,3.1061,3.2172,3.2033,3.1321],"c4"],["Base case",[2.8576,2.7733,2.7052,2.6357,2.5674],"c1"]],"ref":[3,"Downgrade above 3.0x"],"lo":2.4,"hi":3.4,"dots":1},"rolls-royce-credit-treasury":{"type":"lines","cap":"Cash at year end","f":"gbp1bn","x":["2025","2026","2027","2028"],"series":[["Base case",[6.241,5.8014,4.6168,5.321],"c1"],["Air travel shock",[6.241,5.8014,1.594,3.6811],"c4"]],"lo":0,"hi":7,"dots":1},"dcf-valuation":{"type":"columns","cap":"Value of an Apple share in three cases","f":"usd0","items":[["Downside",119.23],["Base case",185.7,"on"],["Upside",244.4]],"ref":[345.67,"Share price $345.67"]},"comparable-companies":{"type":"bars","cap":"Price to 2027 earnings, after stock pay","f":"x1","rows":[["ServiceNow",26.44,""],["Amazon",25.627,""],["Meta",21.873,""],["Microsoft",21.038,"on"],["Alphabet",19.632,""],["Intuit",15.64,""],["Oracle",14.027,""],["Salesforce",12.595,""],["Adobe",8.6954,""]]},"option-pricing":{"type":"xy","cap":"Implied volatility across strikes","f":"pct1","series":[["Expiry December 2027",[[-0.49507,35.601],[-0.3864,33.033],[-0.26976,30.982],[-0.1819,29.594],[-0.10108,28.342],[-0.026252,27.288],[-0.011929,27.113],[0.0021932,27.235],[0.016121,26.95],[0.029859,26.745],[0.056786,26.088],[0.12112,25.291],[0.1816,24.557],[0.29267,23.379],[0.44832,22.383]],"c3"],["Expiry June 2027",[[-0.49492,34.81],[-0.38377,32.645],[-0.28057,30.696],[-0.18426,29.043],[-0.093963,27.296],[-0.05085,26.665],[-0.008986,26.23],[0.031698,25.524],[0.071268,25.038],[0.10978,24.444],[0.1473,24.049],[0.21952,23.292],[0.28831,22.693],[0.35396,22.249],[0.44717,21.892]],"c2"],["Expiry February 2027",[[-0.50238,33.366],[-0.41511,32.007],[-0.2896,29.584],[-0.20926,28.196],[-0.13139,27.023],[-0.055849,25.975],[-0.018907,25.236],[0.017504,24.905],[0.053398,24.494],[0.088791,24.009],[0.15812,23.239],[0.22561,22.581],[0.29134,22.319],[0.38684,21.899],[0.44857,21.789]],"c1"]],"xl":["Strikes below the forward","Above"]},"financial-statement-analysis":{"type":"lines","cap":"Return on invested capital","f":"pct1","x":["Jan 2024","Jan 2025","Jan 2026","Aug 2026"],"series":[["NEXT",[23.755,24.262,27.83,29.214],"c1"],["JD Sports",[16.192,13.342,10.751,9.5214],"c4"]],"lo":0,"hi":32,"dots":1},"three-statement":{"type":"columns","cap":"Microsoft free cash flow by fiscal year","f":"usd0bn","items":[["2024",74.071,""],["2025",71.611,""],["2026",66.987,""],["2027",41.045,"on"],["2028",82.86,"est"],["2029",135.83,"est"],["2030",189.74,"est"],["2031",232.45,"est"]],"note":"Lighter columns are forecasts"},"budgeting-fpa":{"type":"bridge","cap":"Nine-month operating profit against budget, $m","f":"int","steps":[["Sales",847.26],["Gross margin",2398.1],["Other income",477.16],["Costs",-3087.0],["Currency",419.0]],"total":["Ahead of budget",1054.5]},"siemens-corporate-finance":{"type":"columns","cap":"Industrial net debt; below zero is net cash","f":"eur1bn","items":[["FY2026",4.782,""],["FY2027 forecast",-4.2509,"on"],["FY2028 forecast",-3.8171,"on"],["FY2029 forecast",-4.2652,"on"]]},"portfolio-management":{"type":"lines","cap":"Growth of $100 over seven years","f":"usd0","x":["2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"xf":"my","series":[["Plain 60/40",[100.0,102.2,103.9,104.8,100.1,92.64,100.3,103.5,104.9,109.2,113.4,110.8,108.9,116.5,119.2,118.1,119.4,122.1,126.3,126.9,129.1,131.5,133.8,129.6,135.0,134.5,138.0,132.6,129.7,131.1,122.2,122.8,115.9,123.5,118.9,110.4,115.2,120.8,116.2,122.1,119.0,122.9,124.3,124.1,128.8,131.3,129.7,124.7,122.3,131.2,136.8,138.0,141.5,144.8,139.9,145.1,148.7,151.1,154.2,157.0,154.6,160.7,157.4,160.2,160.5,155.1,154.7,160.0,165.9,168.0,170.9,175.3,178.2,178.9,178.8,180.6,180.8,174.1,185.3,191.3,190.1,189.4,192.7,190.3,191.1],"cx"],["The fund",[100.0,101.2,103.4,103.0,98.65,89.61,95.32,98.68,100.7,104.3,107.8,105.8,104.2,111.9,115.3,114.8,116.2,118.2,121.5,122.9,124.0,125.1,126.7,123.1,126.9,125.2,128.2,123.8,121.0,121.2,113.7,114.4,107.9,113.6,109.4,101.5,105.0,112.1,108.6,114.9,111.5,114.6,115.9,114.5,118.5,121.0,118.7,114.5,111.9,119.7,125.1,125.4,127.9,131.0,127.0,131.4,133.0,135.8,138.5,141.0,137.8,141.5,138.4,141.2,142.0,139.0,139.8,144.4,149.3,150.2,153.6,157.4,159.7,160.4,161.2,164.5,167.2,159.6,168.7,173.4,173.1,172.1,175.2,172.0,171.9],"c1"]]},"sustainable-finance":{"type":"xy","cap":"Chance of a deficit, by surplus given back","f":"pct1","series":[["",[[0.0,4.9346],[2.5,7.1919],[5.0,10.285],[7.5,14.407],[10.0,19.728]],"c1"]],"ref":[10,"The most I would accept"],"mark":[4.7984,10,"£4.8bn"],"lo":0,"hi":22,"xt":[[0,"£0"],[2.5,"£2.5bn"],[5,"£5bn"],[7.5,"£7.5bn"],[10,"£10bn"]],"xh":"£{x}bn given back","unit":"chance of a deficit"},"clo-collateral-admin":{"type":"bars","cap":"Par value cover above 100%, April 2025","f":"pct1","lo":100,"rows":[["Class A and B",140.39,"",130.85],["Class C",128.82,"",121.74],["Class D",119.91,"",114.3],["Class E",112.0,"on",107.86],["Class F",109.54,"",105.89]],"limit":"Required"}}</script>
+  <!-- live:home-data -->
+  <script type="application/json" id="opening-data">[{"f":"usd2","hi":4.0324,"href":"code/asset-allocation.html","id":"growth","lo":0.70164,"note":"After costs, from July 2011 to November 2026","project":"Asset Allocation on Live Prices","say":"The best of 25 mixes turned $1 into $3.71. The trust's own policy made $2.78.","series":[["Highest-return mix",[1.0,0.984,0.92,0.825,0.915,0.902,0.894,0.943,0.983,0.995,0.987,0.906,0.95,0.961,0.983,1.008,1.002,1.016,1.046,1.083,1.08,1.104,1.134,1.118,1.09,1.14,1.112,1.169,1.208,1.219,1.241,1.195,1.255,1.26,1.272,1.299,1.326,1.304,1.334,1.287,1.302,1.313,1.285,1.272,1.337,1.32,1.35,1.351,1.321,1.326,1.244,1.205,1.285,1.279,1.252,1.186,1.175,1.265,1.279,1.287,1.29,1.335,1.337,1.346,1.317,1.328,1.353,1.387,1.422,1.436,1.455,1.48,1.487,1.524,1.529,1.557,1.586,1.616,1.641,1.717,1.641,1.628,1.639,1.65,1.646,1.683,1.699,1.698,1.578,1.6,1.491,1.609,1.649,1.669,1.72,1.63,1.721,1.723,1.693,1.729,1.773,1.811,1.866,1.839,1.712,1.45,1.584,1.663,1.712,1.795,1.891,1.838,1.8,2.013,2.107,2.106,2.164,2.22,2.315,2.353,2.383,2.408,2.454,2.361,2.48,2.416,2.513,2.411,2.356,2.408,2.235,2.238,2.061,2.2,2.109,1.907,2.02,2.173,2.083,2.235,2.162,2.211,2.239,2.205,2.321,2.408,2.343,2.247,2.181,2.365,2.487,2.482,2.575,2.654,2.557,2.666,2.706,2.762,2.83,2.891,2.825,2.931,2.843,2.924,2.923,2.835,2.839,2.984,3.107,3.135,3.228,3.323,3.378,3.392,3.411,3.521,3.594,3.406,3.702,3.835,3.817,3.816,3.909,3.846,3.813,3.709],"hi"],["The trust's policy",[1.0,0.997,0.956,0.88,0.959,0.945,0.946,0.989,1.017,1.027,1.03,0.973,1.013,1.03,1.047,1.063,1.061,1.072,1.096,1.12,1.12,1.139,1.175,1.139,1.112,1.145,1.113,1.162,1.195,1.191,1.202,1.183,1.23,1.235,1.252,1.28,1.299,1.283,1.312,1.266,1.293,1.302,1.283,1.296,1.331,1.32,1.334,1.329,1.298,1.309,1.247,1.227,1.288,1.279,1.26,1.216,1.214,1.293,1.304,1.31,1.331,1.37,1.365,1.37,1.332,1.323,1.348,1.372,1.402,1.405,1.42,1.439,1.444,1.472,1.479,1.493,1.507,1.531,1.553,1.587,1.523,1.528,1.534,1.545,1.546,1.572,1.583,1.578,1.494,1.515,1.447,1.548,1.57,1.598,1.625,1.58,1.646,1.649,1.65,1.676,1.706,1.723,1.757,1.751,1.663,1.431,1.532,1.587,1.624,1.69,1.745,1.707,1.672,1.833,1.901,1.891,1.924,1.957,2.035,2.061,2.09,2.126,2.153,2.08,2.167,2.126,2.203,2.117,2.071,2.102,1.969,1.959,1.822,1.934,1.849,1.682,1.746,1.868,1.805,1.928,1.861,1.891,1.912,1.872,1.945,2.002,1.953,1.869,1.813,1.959,2.071,2.052,2.091,2.146,2.063,2.137,2.162,2.222,2.283,2.332,2.268,2.337,2.255,2.306,2.332,2.279,2.277,2.351,2.422,2.43,2.498,2.556,2.58,2.602,2.598,2.666,2.74,2.617,2.789,2.847,2.847,2.85,2.883,2.806,2.827,2.78],"w"],["Leader rule",[1.0,0.997,0.956,0.88,0.961,0.945,0.946,0.989,1.019,1.027,1.031,0.973,1.014,1.041,1.046,1.046,1.049,1.054,1.054,1.044,1.049,1.05,1.076,1.03,1.003,1.011,0.995,1.014,1.033,1.022,1.02,1.031,1.055,1.058,1.072,1.094,1.101,1.091,1.115,1.087,1.112,1.118,1.107,1.113,1.124,1.12,1.124,1.118,1.093,1.102,1.055,1.031,1.082,1.079,1.06,1.028,1.028,1.083,1.094,1.099,1.126,1.148,1.15,1.151,1.128,1.093,1.109,1.118,1.135,1.135,1.146,1.164,1.169,1.189,1.2,1.213,1.228,1.241,1.258,1.293,1.249,1.244,1.241,1.249,1.243,1.268,1.274,1.274,1.203,1.217,1.175,1.217,1.235,1.257,1.28,1.244,1.302,1.306,1.309,1.321,1.343,1.351,1.357,1.367,1.37,1.277,1.318,1.345,1.361,1.403,1.397,1.386,1.37,1.417,1.433,1.419,1.397,1.384,1.42,1.436,1.45,1.474,1.493,1.443,1.477,1.443,1.494,1.438,1.436,1.436,1.417,1.414,1.413,1.413,1.414,1.414,1.417,1.42,1.391,1.394,1.332,1.346,1.345,1.307,1.345,1.376,1.343,1.304,1.266,1.365,1.433,1.433,1.485,1.531,1.477,1.537,1.561,1.592,1.628,1.663,1.627,1.687,1.636,1.683,1.683,1.633,1.636,1.72,1.791,1.806,1.86,1.915,1.946,1.954,1.965,2.028,2.071,1.962,2.134,2.205,2.195,2.194,2.247,2.211,2.192,2.131],"g1"],["Trend following",[1.0,0.997,0.954,0.95,0.956,0.954,0.959,0.962,0.964,0.967,0.97,0.917,0.92,0.931,0.943,0.957,0.957,0.967,0.987,1.008,1.006,1.024,1.05,1.017,1.0,1.027,1.003,1.03,1.049,1.047,1.055,1.033,1.061,1.066,1.08,1.104,1.12,1.107,1.132,1.094,1.12,1.131,1.12,1.139,1.132,1.123,1.131,1.128,1.101,1.106,1.069,1.052,1.052,1.044,1.046,1.038,1.043,1.049,1.054,1.058,1.076,1.107,1.102,1.104,1.074,1.066,1.076,1.091,1.106,1.109,1.118,1.132,1.135,1.154,1.161,1.17,1.183,1.2,1.217,1.246,1.194,1.187,1.192,1.197,1.197,1.216,1.224,1.22,1.164,1.173,1.161,1.164,1.165,1.183,1.2,1.167,1.178,1.175,1.178,1.194,1.216,1.228,1.25,1.246,1.184,1.192,1.191,1.197,1.2,1.236,1.269,1.249,1.235,1.317,1.361,1.354,1.378,1.405,1.455,1.474,1.488,1.512,1.532,1.48,1.542,1.512,1.569,1.507,1.507,1.507,1.487,1.483,1.482,1.482,1.483,1.482,1.485,1.49,1.458,1.461,1.398,1.413,1.424,1.409,1.454,1.487,1.45,1.42,1.402,1.411,1.471,1.455,1.485,1.523,1.463,1.506,1.523,1.565,1.609,1.643,1.597,1.646,1.587,1.611,1.628,1.591,1.591,1.594,1.622,1.627,1.657,1.701,1.717,1.732,1.729,1.775,1.824,1.742,1.855,1.893,1.893,1.896,1.917,1.887,1.874,1.844],"g2"]],"tab":"Growth of $1","tf":"usd0","ticks":[1.0,2.0,3.0,4.0],"x":["2011-06","2011-07","2011-08","2011-09","2011-10","2011-11","2011-12","2012-01","2012-02","2012-03","2012-04","2012-05","2012-06","2012-07","2012-08","2012-09","2012-10","2012-11","2012-12","2013-01","2013-02","2013-03","2013-04","2013-05","2013-06","2013-07","2013-08","2013-09","2013-10","2013-11","2013-12","2014-01","2014-02","2014-03","2014-04","2014-05","2014-06","2014-07","2014-08","2014-09","2014-10","2014-11","2014-12","2015-01","2015-02","2015-03","2015-04","2015-05","2015-06","2015-07","2015-08","2015-09","2015-10","2015-11","2015-12","2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11"],"xf":"my"},{"f":"pct2","hi":3.7581,"href":"code/euro-curve-risk.html","id":"curve","lo":1.8929,"note":"Government bonds rated AAA, European Central Bank, December 23, 2026","project":"Euro Curve and Rate Risk","say":"The 10-year yield is 3.30%, up 33 basis points in a year.","series":[["December 23",[2.793,2.89,2.954,2.993,3.014,3.025,3.027,3.026,3.024,3.019,3.015,3.012,3.011,3.01,3.011,3.013,3.018,3.023,3.03,3.038,3.046,3.056,3.067,3.079,3.09,3.104,3.115,3.13,3.143,3.157,3.17,3.185,3.199,3.213,3.226,3.24,3.255,3.268,3.282,3.295,3.308,3.321,3.335,3.348,3.36,3.373,3.385,3.396,3.407,3.419,3.43,3.44,3.451,3.462,3.471,3.481,3.49,3.5,3.508,3.518,3.526,3.535,3.543,3.55,3.557,3.564,3.571,3.579,3.585,3.592,3.598,3.604,3.61,3.614,3.619,3.625,3.63,3.633,3.638,3.643,3.646,3.65,3.654,3.657,3.661,3.663,3.665,3.669,3.671,3.674,3.676,3.677,3.68,3.681,3.682,3.685,3.686,3.686,3.687,3.688,3.688,3.689,3.689,3.689,3.689,3.689,3.689,3.689,3.689,3.689,3.688,3.687,3.687,3.686,3.685,3.683,3.682,3.681,3.68,3.679],"hi"],["A year earlier",[1.962,1.98,2.0,2.021,2.044,2.069,2.094,2.12,2.148,2.175,2.202,2.231,2.26,2.289,2.318,2.348,2.376,2.405,2.435,2.463,2.492,2.52,2.548,2.575,2.602,2.63,2.656,2.682,2.708,2.733,2.758,2.782,2.807,2.83,2.854,2.876,2.898,2.919,2.94,2.961,2.981,3.001,3.02,3.039,3.057,3.075,3.092,3.11,3.125,3.142,3.157,3.173,3.187,3.201,3.215,3.229,3.242,3.254,3.267,3.279,3.289,3.301,3.312,3.321,3.332,3.342,3.351,3.36,3.368,3.376,3.385,3.393,3.4,3.407,3.413,3.42,3.426,3.432,3.438,3.443,3.448,3.452,3.457,3.462,3.465,3.469,3.473,3.476,3.48,3.482,3.486,3.488,3.489,3.492,3.494,3.495,3.496,3.499,3.499,3.5,3.501,3.501,3.502,3.502,3.502,3.502,3.502,3.501,3.501,3.5,3.5,3.499,3.498,3.496,3.495,3.494,3.492,3.49,3.489,3.487],"w"]],"tab":"Euro yield curve","tf":"pct1","ticks":[2.0,2.5,3.0,3.5],"x":[0.25,0.5,0.75,1.0,1.25,1.5,1.75,2.0,2.25,2.5,2.75,3.0,3.25,3.5,3.75,4.0,4.25,4.5,4.75,5.0,5.25,5.5,5.75,6.0,6.25,6.5,6.75,7.0,7.25,7.5,7.75,8.0,8.25,8.5,8.75,9.0,9.25,9.5,9.75,10.0,10.25,10.5,10.75,11.0,11.25,11.5,11.75,12.0,12.25,12.5,12.75,13.0,13.25,13.5,13.75,14.0,14.25,14.5,14.75,15.0,15.25,15.5,15.75,16.0,16.25,16.5,16.75,17.0,17.25,17.5,17.75,18.0,18.25,18.5,18.75,19.0,19.25,19.5,19.75,20.0,20.25,20.5,20.75,21.0,21.25,21.5,21.75,22.0,22.25,22.5,22.75,23.0,23.25,23.5,23.75,24.0,24.25,24.5,24.75,25.0,25.25,25.5,25.75,26.0,26.25,26.5,26.75,27.0,27.25,27.5,27.75,28.0,28.25,28.5,28.75,29.0,29.25,29.5,29.75,30.0],"xf":"yr"},{"f":"usd2bn","hi":30.409,"href":"code/lp-secondaries-pricing.html","id":"funds","lo":29.607,"note":"Worked out again each trading day, to December 23, 2026","project":"LP Secondaries Pricing","say":"Buyers would pay about $30.0bn for $33.1bn of Washington State's buyout funds, or 90.7% of NAV.","series":[["Secondary market value",[30.11,30.11,30.153,30.126,30.11,30.158,30.184,30.135,30.158,30.181,30.15,30.089,30.078,30.13,30.122,30.05,30.053,30.054,30.066,29.976,30.073,30.115,30.204,30.313,30.303,30.291,30.33,30.326,30.306,30.323,30.363,30.352,30.32,30.277,30.29,30.236,30.263,30.246,30.265,30.264,30.309,30.293,30.272,30.229,30.257,30.322,30.298,30.262,30.232,30.197,30.249,30.219,30.192,30.165,30.234,30.244,30.335,30.335,30.289,30.287,30.318,30.27,30.26,30.245,30.257,30.302,30.343,30.379,30.365,30.336,30.373,30.37,30.368,30.299,30.319,30.251,30.276,30.294,30.33,30.254,30.222,30.265,30.302,30.319,30.3,30.188,30.156,30.178,30.274,30.006,30.025,30.163,30.14,30.219,30.197,30.173,30.056,29.995,29.982,29.863,29.65,29.912,29.884,29.869,29.961,29.999,30.047,30.044,30.048,29.961,29.901,29.929,29.929,29.76,29.775,29.71,29.637,29.702,29.88,29.964,30.002,29.977,30.026],"hi"]],"tab":"Buyout fund value","tf":"usd1bn","ticks":[29.8,30.0,30.2,30.4],"x":["2026-07-01","2026-07-02","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23"],"xf":"dmy"}]</script>
+  <script type="application/json" id="code-charts">{"global-value-screener":{"type":"bars","cap":"From 1,110 companies to the picks","f":"int","rows":[["In the three indexes",1110,""],["Enough data to score",808,""],["Cheap for the sector",97,""],["Sound accounts too",75,""],["Pass every check",46,"on"]]},"ucits-limit-monitor":{"type":"bars","cap":"Largest holdings in the technology fund","f":"pct1","limit":"Limit","rows":[["Apple",22.216,"on",35.0],["Microsoft",15.326,"",20.0],["Nvidia",15.118,"",20.0],["Broadcom",8.4077,"",20.0],["Micron Technology",3.804,"",20.0]]},"euro-curve-risk":{"type":"columns","cap":"Change in the bond fund if rates move","f":"pct1s","items":[["All up",-13.776,"neg"],["All down",18.545,"on"],["Steeper",-7.3588,"neg"],["Flatter",4.8861,"on"],["Short up",-3.5358,"neg"],["Short down",3.6896,"on"]]},"portfolio-backtest":{"type":"columns","cap":"Return since September 30, 2026","f":"pct1s","items":[["Minimum variance",4.9319,"on"],["Risk parity",3.7251,""],["Maximum Sharpe",2.0801,""],["Equal weight",1.344,""],["S&P 500",-2.6114,"neg"]]},"private-credit-valuation":{"type":"bridge","cap":"Change in loan prices since September 30, points","f":"dec2s","steps":[["Pull to par",0.21326],["Base rates",-0.0013417],["Credit spreads",-2.1932]],"total":["Total",-1.9813]},"portfolio-performance":{"type":"pairs","cap":"Return a year by period","f":"pct1","label":0,"cats":["1 year","3 years","5 years","10 years","20 years"],"series":[["Fund",[8.3,9.97,7.19,9.92,8.0],"c1"],["Passive",[11.04,16.14,7.76,9.08,7.08],"cx"]]},"lp-secondaries-pricing":{"type":"columns","cap":"Price of a buyout fund by age in years, % of NAV","f":"pct1","items":[["Up to 3",99.681,"on"],["4 to 6",93.929,""],["7 to 9",85.055,""],["10 to 12",79.8,""],["13 or more",76.165,""]]},"asset-allocation":{"type":"dots","cap":"25 ways to split the trust since 2011","f":"pct1","fx":"pct1","xn":"Volatility","yn":"a year","pts":[["CERBT Strategy 1",11.228,6.8937,""],["CERBT Strategy 2",9.6264,5.8533,""],["CERBT Strategy 3",8.4491,5.0103,""],["60/40 mix",10.299,7.3133,"Best Sharpe"],["Equal weights",9.5684,4.5442,""],["Maximum return (long-term)",13.525,8.8731,"Highest return"],["Minimum risk (long-term)",6.7159,3.1579,""],["Maximum Sharpe (long-term)",7.1711,3.6345,""],["Maximum Sortino (long-term)",7.0385,3.2514,""],["Maximum Treynor (long-term)",7.0385,3.2514,""],["Minimum tail loss (long-term)",6.7884,3.1754,""],["Equal risk (long-term)",7.1822,3.7432,""],["Maximum return (adaptive)",12.582,7.7106,""],["Minimum risk (adaptive)",6.7529,3.1492,""],["Maximum Sharpe (adaptive)",8.3152,3.2991,""],["Maximum Sortino (adaptive)",8.7939,3.1724,""],["Maximum Treynor (adaptive)",8.145,3.4931,""],["Minimum tail loss (adaptive)",6.8282,3.1894,""],["Equal risk (adaptive)",6.8434,3.8438,""],["Tactical tilts",11.024,6.7312,""],["Trend following",6.8924,4.0495,"Smallest fall"],["Sector tilts",11.069,7.2952,""],["Risk ladder",9.8786,5.6459,""],["Portfolio insurance",7.849,4.5585,""],["Leader",8.7844,5.0285,""]],"bench":["The trust's policy",11.213,6.8541]},"manager-research":{"type":"bars","cap":"From 374 fund names to three","f":"int","rows":[["Names in the filings",374,""],["Different portfolios",200,""],["Full record",87,""],["Flexible style",39,""],["Ahead after fees",7,""],["Active enough",5,""],["Same strategy today",3,"on"]]}}</script>
+  <!-- /live:home-data -->
 </body>
 </html>

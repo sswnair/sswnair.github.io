@@ -22,8 +22,13 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/motion.css?v=1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script src="../assets/js/charts.js?v=1" defer></script>
+  <script src="../assets/js/models.js?v=1" defer></script>
+  <script src="../assets/js/try.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Apple DCF Valuation","description":"A ten-year Apple DCF in three cases, with a reverse DCF that shows the growth and return built into the market price.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/dcf-valuation.html","about":"Apple","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <noscript><style>.case-figure, .case-tool { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -89,6 +94,35 @@
       </div>
     </section>
 
+    <section class="case-tool" aria-labelledby="try-title">
+      <div class="container">
+        <div class="try" data-try="apple">
+          <div class="try-top"><div><h2 id="try-title">Try the model</h2><p>Change the discount rate or the long-run growth and see what one share is worth. The ten years of cash flow come from my Excel model.</p></div><button class="try-reset" type="button" data-try-reset hidden>Back to my numbers</button></div>
+          <div class="try-grid">
+            <div class="try-controls">
+              <fieldset><legend>Case</legend><div class="seg"><label><input type="radio" name="try-case" value="downside"><span>Downside</span></label><label><input type="radio" name="try-case" value="base" checked><span>Base</span></label><label><input type="radio" name="try-case" value="upside"><span>Upside</span></label></div></fieldset>
+              <div class="try-row">
+                <div><label for="try-wacc">Discount rate (WACC)</label><output id="try-wacc-out" for="try-wacc"></output></div>
+                <input type="range" id="try-wacc" min="0.07" max="0.12" step="0.001" value="0.098">
+                <small><span>7%</span><span>12%</span></small>
+              </div>
+              <div class="try-row">
+                <div><label for="try-growth">Growth after fiscal 2036</label><output id="try-growth-out" for="try-growth"></output></div>
+                <input type="range" id="try-growth" min="0.02" max="0.04" step="0.0025" value="0.035">
+                <small><span>2%</span><span>4%</span></small>
+              </div>
+              <p class="try-hint">You can also drag the dot on the chart.</p>
+            </div>
+            <div>
+              <div class="try-answer"><div><span>Value of one share</span><output data-try-value aria-live="polite"></output></div><div><p data-try-line></p><p data-try-line></p></div></div>
+              <div class="try-plot" data-try-plot></div>
+              <p class="try-foot"><i class="key"></i>My base case. Faster growth after 2036 also takes more investment, so it adds less than it seems.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="case-body">
       <div class="container case-layout">
         <article class="case-main">
@@ -97,6 +131,10 @@
             <h2>What Apple is worth on these numbers</h2>
             <p>The base case gives $186 a share, the downside $119 and the upside $244. At $345.67 the market is paying 86% more than my base case, and more than the upside.</p><p>Run backward, the price needs free cash flow to grow 14.9% a year for ten years. It grew 4.4% a year from FY2022 to FY2026. Someone buying at this price earns about 6.8% a year on my forecast. A 10-year Treasury at 5.0% does much of the damage: half a point off the discount rate adds about $15 a share.</p>
           </section>
+          <figure class="case-figure" data-chart-from="main-chart" data-chart-key="dcf-valuation">
+            <figcaption>Value of an Apple share in three cases</figcaption>
+            <div class="plot-host"></div>
+          </figure>
 
 
 
@@ -184,5 +222,7 @@
       <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
     </div>
   </footer>
+  <script type="application/json" id="try-data">{"cases":{"downside":{"fcf":[119091.014,121289.332,125586.249,129707.367,133590.804,137175.182,140401.183,143213.142,145560.622,147399.893],"op":149408.27232579296,"g":0.03,"back":0.25},"base":{"fcf":[133892.731,147154.031,159211.218,171334.004,183356.977,195099.589,206370.203,216971.023,226703.778,235375.935],"op":237524.3437397895,"g":0.035,"back":0.4},"upside":{"fcf":[144856.679,164466.529,181685.797,199485.354,217665.014,235992.017,254204.372,272015.797,289122.199,305209.563],"op":307034.20874325477,"g":0.04,"back":0.5}},"part":[0.755494505494506,1,1,1,1,1,1,1,1,1],"t":[0.377747252747253,1.25549450549451,2.25549450549451,3.25549450549451,4.25549450549451,5.25549450549451,6.25549450549451,7.25549450549451,8.25549450549451,9.25549450549451],"net":55368,"shares":14590.553,"price":345.67,"wacc":0.098}</script>
+  <script type="application/json" id="main-chart">{"dcf-valuation":{"type":"columns","cap":"Value of an Apple share in three cases","f":"usd0","items":[["Downside",119.23],["Base case",185.7,"on"],["Upside",244.4]],"ref":[345.67,"Share price $345.67"]}}</script>
 </body>
 </html>

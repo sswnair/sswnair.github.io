@@ -12,6 +12,9 @@ the parts of the pages marked
 
     <!-- live:NAME -->...<!-- /live:NAME -->
 
+Then it fills the home page's opening charts, the strip of latest results
+and the small charts on the project cards from those summaries.
+
 A project whose outputs are missing or don't look right is left as it was,
 so the site keeps showing its last good run. code/live/status.json keeps
 the day each project last reached the site, and
@@ -25,6 +28,7 @@ update. A source that is down for a day or two doesn't fail the job.
 
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import html
 import json
@@ -1188,6 +1192,276 @@ PROJECTS = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Home page: the opening charts, the strip of results and the small charts
+# ---------------------------------------------------------------------------
+
+OPENING = "opening.json"  # in code/live/: the series behind the opening charts, from each project's last good run
+PROBLEMS = (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, ArithmeticError, StopIteration, csv.Error)  # a run that doesn't look right
+
+
+def sig(value: float | None, digits: int = 5) -> float | None:
+    """Fewer digits, so the page stays small."""
+    return None if value is None else float(f"{value:.{digits}g}")
+
+
+def company(key: str) -> str:
+    """The short name of an issuer, for a label."""
+    return re.sub(r" (Corp|Corporation|Inc|Plc|Ltd)$", "", issuer(key)).replace("NVIDIA", "Nvidia")
+
+
+def signed(value: float, digits: int = 1) -> str:
+    return minus(f"{value * 100:+.{digits}f}%")
+
+
+def axis(values: list[float], styles: tuple[str, str, str]) -> dict:
+    """The range of a chart, a few round gridlines, and the number style that
+    fits them: none, one or two decimals."""
+    lo, hi = min(values), max(values)
+    edge = (hi - lo) * 0.04 or 1.0
+    lo, hi = lo - edge, hi + edge
+    size = 10.0 ** math.floor(math.log10((hi - lo) / 3))
+    step = next(k * size for k in (1, 2, 2.5, 5, 10, 20) if (hi - lo) / (k * size) <= 5)
+    ticks = [round(k * step, 6) for k in range(math.ceil(lo / step), math.floor(hi / step) + 1)]
+    decimals = next((d for d in (0, 1) if all(abs(t * 10**d - round(t * 10**d)) < 1e-6 for t in ticks)), 2)
+    return {"lo": sig(lo), "hi": sig(hi), "ticks": ticks, "tf": styles[decimals]}
+
+
+def clean(chart: dict) -> dict:
+    """The chart, or an error if a number in it is missing: browsers can't read NaN."""
+    json.dumps(chart, allow_nan=False)
+    return chart
+
+
+def month_before(month: str) -> str:
+    y, m = int(month[:4]), int(month[5:7])
+    return f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
+
+
+def chart_lines(path: pathlib.Path) -> list[list[tuple[float, float]]]:
+    """The lines of one of the projects' SVG charts, as (years, value) points
+    read back off its own axes."""
+    svg = path.read_text(encoding="utf-8")
+    inner = svg[svg.rindex("<svg"):]
+    labels = [(float(x), float(y), t) for x, y, t in re.findall(r'<text x="([-\d.]+)" y="([-\d.]+)"[^>]*>([^<]*)</text>', inner)]
+    up = [(y - 4, float(t[:-1])) for x, y, t in labels if re.fullmatch(r"-?[\d.]+%", t) and x < min(a for a, _, b in labels if b == "0") + 1]
+    across = [(x, float(t)) for x, _, t in labels if re.fullmatch(r"\d+", t)]
+    (y0, v0), (y1, v1) = up[0], up[-1]
+    (x0, a0), (x1, a1) = across[0], across[-1]
+    return [
+        [(a0 + (float(x) - x0) * (a1 - a0) / (x1 - x0), v0 + (float(y) - y0) * (v1 - v0) / (y1 - y0)) for x, y in re.findall(r"[ML]\s?([-\d.]+),([-\d.]+)", d)]
+        for d in re.findall(r'<path [^>]*?\bd="([^"]+)"', inner)
+    ]
+
+
+def growth_opening(out: pathlib.Path, s: dict) -> dict:
+    """What $1 has become in the best mix, the trust's policy and two rules."""
+    with open(out / "monthly_returns.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    best = s["best"]["return"]
+    lines = [(best, "Highest-return mix", "hi"), ("benchmark", "The trust's policy", "w"), ("leader", "Leader rule", "g1"), ("trend", "Trend following", "g2")]
+    lines = [x for i, x in enumerate(lines) if x[0] not in [y[0] for y in lines[:i]]]
+    series = []
+    for key, name, look in lines:
+        worth = [1.0]
+        for row in rows:
+            worth.append(worth[-1] * (1 + float(row[key])))
+        published = (s["benchmark"] if key == "benchmark" else s["approaches"][key])["growth"]
+        if not abs(worth[-1] - published) <= 0.01:
+            raise ValueError(f"{name} grows to {worth[-1]:.3f} by the monthly returns and {published:.3f} in the summary")
+        series.append([name, [round(x, 3) for x in worth], look])
+    top, policy = series[0][1][-1], series[1][1][-1]
+    first, last = rows[0]["date"], rows[-1]["date"]
+    return {
+        "id": "growth", "tab": "Growth of $1", "href": "code/asset-allocation.html", "project": "Asset Allocation on Live Prices",
+        "say": f"The best of {len(s['approaches'])} mixes turned $1 into ${top:.2f}. The trust's own policy made ${policy:.2f}.",
+        "note": f"After costs, from {year_month(first)} to {year_month(last)}",
+        "f": "usd2", "xf": "my", "x": [month_before(first)] + [row["date"] for row in rows], "series": series,
+        **axis([x for _, line, _ in series for x in line], ("usd0", "usd2", "usd2")),
+    }
+
+
+def curve_opening(out: pathlib.Path, s: dict) -> dict:
+    """The euro yield curve, now and a year earlier."""
+    lines = sorted(chart_lines(out / "figures" / "curve.svg"), key=lambda p: abs(p[-1][1] - s["zero_rates"]["30y"]))
+    ten = min(lines[0], key=lambda p: abs(p[0] - 10))[1]
+    if len(lines) != 2 or not (abs(ten - s["zero_rates"]["10y"]) <= 0.02 and abs(lines[0][-1][1] - s["zero_rates"]["30y"]) <= 0.02):
+        raise ValueError("the curve on the chart doesn't match the summary")
+    when, change = s["valuation_date"], s["ten_year_change_bp"]["1y"]
+    move = f"{'up' if change > 0 else 'down'} {abs(change):.0f} basis points" if round(change) else "the same as"
+    say = f"The 10-year yield is {s['zero_rates']['10y']:.2f}%, {move} {'in a year' if round(change) else 'a year earlier'}."
+    series = [[month_day(when), [round(v, 3) for _, v in lines[0]], "hi"], ["A year earlier", [round(v, 3) for _, v in lines[1]], "w"]]
+    return {
+        "id": "curve", "tab": "Euro yield curve", "href": "code/euro-curve-risk.html", "project": "Euro Curve and Rate Risk", "say": say,
+        "note": f"Government bonds rated AAA, European Central Bank, {day(when)}",
+        "f": "pct2", "xf": "yr", "x": [round(x, 2) for x, _ in lines[0]], "series": series,
+        **axis([v for _, line, _ in series for v in line], ("pct0", "pct1", "pct2")),
+    }
+
+
+def funds_opening(out: pathlib.Path, s: dict) -> dict:
+    """What buyers would pay for WSIB's buyout funds, each trading day."""
+    with open(out / "daily.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    worth = [round(float(row["value_dollars"]) / 1e9, 3) for row in rows]
+    if not abs(worth[-1] - s["value_dollars"] / 1e9) <= 0.01:
+        raise ValueError("the last daily value doesn't match the summary")
+    return {
+        "id": "funds", "tab": "Buyout fund value", "href": "code/lp-secondaries-pricing.html", "project": "LP Secondaries Pricing",
+        "say": f"Buyers would pay about {usd_bn(s['value_dollars'])} for {usd_bn(s['nav'])} of Washington State's buyout funds, or {pct(s['value'], 1)} of NAV.",
+        "note": f"Worked out again each trading day, to {day(rows[-1]['date'])}",
+        "f": "usd2bn", "xf": "dmy", "x": [row["date"][:10] for row in rows], "series": [["Secondary market value", worth, "hi"]],
+        **axis(worth, ("usd0bn", "usd1bn", "usd2bn")),
+    }
+
+
+OPENING_CHARTS = {"asset-allocation": growth_opening, "euro-curve-risk": curve_opening, "lp-secondaries-pricing": funds_opening}
+
+SHOCKS = {"parallel up": "All up", "parallel down": "All down", "steepener": "Steeper", "flattener": "Flatter", "short up": "Short up", "short down": "Short down"}
+WEIGHTINGS = {"min_variance": "Minimum variance", "risk_parity": "Risk parity", "max_sharpe": "Maximum Sharpe", "equal_weight": "Equal weight", "S&P 500": "S&P 500"}
+CAPTIONS = {"global-value-screener": "gvs", "portfolio-backtest": "pbt", "private-credit-valuation": "pcv", "asset-allocation": "aa", "manager-research": "mr"}  # small charts with a date or a count in the title
+AGES = {"0-3": "Up to 3", "4-6": "4 to 6", "7-9": "7 to 9", "10-12": "10 to 12", "13+": "13 or more"}
+
+
+def card_charts(live: dict[str, dict]) -> dict[str, dict]:
+    """The small chart on each project's card, for assets/js/charts.js. A chart
+    that can't be drawn is left out, and the page keeps the one it has."""
+
+    def screener(s):
+        regions = s["regions"].values()
+        steps = [("In the three indexes", s["companies"]), ("Enough data to score", s["scored"]), ("Cheap for the sector", sum(r["cheap"] for r in regions)),
+                 ("Sound accounts too", sum(r["sound"] for r in regions)), ("Pass every check", sum(r["picks"] for r in regions))]
+        return {"type": "bars", "cap": f"From {s['companies']:,} companies to the picks", "f": "int", "rows": [[n, v, "on" if i == 4 else ""] for i, (n, v) in enumerate(steps)]}
+
+    def limits(s):
+        top = s["IUIT"]["limits"]["top_issuers"]
+        return {"type": "bars", "cap": "Largest holdings in the technology fund", "f": "pct1", "limit": "Limit",
+                "rows": [[company(x["issuer"]), sig(x["weight"] * 100), "" if i else "on", sig(x["limit"] * 100)] for i, x in enumerate(top)]}
+
+    def shocks(s):
+        return {"type": "columns", "cap": "Change in the bond fund if rates move", "f": "pct1s",
+                "items": [[SHOCKS[x["name"]], sig(x["pnl_pct"] * 100), "neg" if x["pnl_pct"] < 0 else "on"] for x in s["scenarios"]]}
+
+    def weightings(s):
+        since = sorted(s["live"]["returns"].items(), key=lambda x: -x[1])
+        return {"type": "columns", "cap": f"Return since {day(s['live']['start'])}", "f": "pct1s",
+                "items": [[WEIGHTINGS[k], sig(v * 100), "neg" if v < 0 else "" if i else "on"] for i, (k, v) in enumerate(since)]}
+
+    def loans(s):
+        steps = [["Pull to par", sig(s["carry_points"])], ["Base rates", sig(s["rates_points"])], ["Credit spreads", sig(s["spread_points"])]]
+        return {"type": "bridge", "cap": f"Change in loan prices since {month_day(s['schedule_date'])}, points", "f": "dec2s", "steps": steps, "total": ["Total", sig(s["change_points"])]}
+
+    def pension(s):
+        years = {"1y": "1 year", "3y": "3 years", "5y": "5 years", "10y": "10 years", "20y": "20 years"}
+        both = [[name, [sig(s["returns"][key][y] * 100) for y in years], look] for name, key, look in (("Fund", "fund", "c1"), ("Passive", "passive", "cx"))]
+        return {"type": "pairs", "cap": "Return a year by period", "f": "pct1", "label": 0, "cats": list(years.values()), "series": both}
+
+    def ages(s):
+        return {"type": "columns", "cap": "Price of a buyout fund by age in years, % of NAV", "f": "pct1",
+                "items": [[AGES[k], sig(v * 100), "" if i else "on"] for i, (k, v) in enumerate(s["value_by_age"].items())]}
+
+    def mixes(s):
+        best, named = s["best"], {}
+        for key, name in (("return", "Highest return"), ("sharpe", "Best Sharpe"), ("fall", "Smallest fall")):
+            named[best[key]] = f"{named[best[key]]}, {name[0].lower()}{name[1:]}" if best[key] in named else name
+        points = [[x["name"], sig(x["volatility"] * 100), sig(x["annual_return"] * 100), named.get(k, "")] for k, x in s["approaches"].items()]
+        policy = s["benchmark"]
+        return {"type": "dots", "cap": f"{len(points)} ways to split the trust since {s['record']['from'][:4]}", "f": "pct1", "fx": "pct1",
+                "xn": "Volatility", "yn": "a year", "pts": points, "bench": ["The trust's policy", sig(policy["volatility"] * 100), sig(policy["annual_return"] * 100)]}
+
+    def search(s):
+        names = {"record": "Full record", "style": "Flexible style", "results": "Ahead after fees", "active": "Active enough", "unchanged": "Same strategy today"}
+        left = [["Names in the filings", s["names"], ""], ["Different portfolios", s["portfolios"], ""]] + [[n, s["funnel"][k], ""] for k, n in names.items()]
+        left[-1][2] = "on"
+        return {"type": "bars", "cap": f"From {s['names']} fund names to {words(left[-1][1])}", "f": "int", "rows": left}
+
+    builders = {
+        "global-value-screener": screener, "ucits-limit-monitor": limits, "euro-curve-risk": shocks, "portfolio-backtest": weightings, "private-credit-valuation": loans,
+        "portfolio-performance": pension, "lp-secondaries-pricing": ages, "asset-allocation": mixes, "manager-research": search,
+    }
+    charts = {}
+    for name, build in builders.items():
+        try:
+            charts[name] = clean(build(live[name]))
+        except PROBLEMS as exc:
+            print(f"{name}: small chart left as it was, {type(exc).__name__} {exc}")
+    return charts
+
+
+def strip_items(live: dict[str, dict]) -> str:
+    """The latest results that run across the page. One that can't be read is left out."""
+
+    def weighting(s):
+        name, value = max(((k, v) for k, v in s["live"]["returns"].items() if k != "S&P 500"), key=lambda x: x[1])
+        return f"{WEIGHTINGS[name]} portfolio since {month_day(s['live']['start'])}", signed(value)
+
+    def holding(s):
+        top = s["IUIT"]["limits"]["top_issuers"][0]
+        return f"{company(top['issuer'])} in the technology fund", f"{pct(top['weight'], 1)}, limit {top['limit'] * 100:g}%"
+
+    def shock(s):
+        up = next(x for x in s["scenarios"] if x["name"] == "parallel up")
+        return f"Bond fund if euro rates rise {s['shock_sizes_bp']['parallel'] / 100:g} points", signed(up["pnl_pct"])
+
+    items = (
+        ("euro-curve-risk", lambda s: ("Euro 10-year yield", f"{s['zero_rates']['10y']:.2f}%")),
+        ("global-value-screener", lambda s: ("Stocks that pass every check", f"{sum(r['picks'] for r in s['regions'].values())} of {s['scored']}")),
+        ("portfolio-backtest", weighting),
+        ("portfolio-performance", lambda s: ("Washington's pension fund, estimate", usd_bn(s["estimate"]["value"]))),
+        ("lp-secondaries-pricing", lambda s: ("Buyout funds on the secondary market", f"{pct(s['value'], 1)} of NAV")),
+        ("private-credit-valuation", lambda s: ("Blackstone fund's loans at public spreads", f"{s['market_price']:.2f}")),
+        ("ucits-limit-monitor", holding),
+        ("asset-allocation", lambda s: (f"Best Sharpe ratio of {len(s['approaches'])} portfolios", f"{s['approaches'][s['best']['sharpe']]['sharpe']:.2f}")),
+        ("euro-curve-risk", shock),
+        ("manager-research", lambda s: ("Global equity funds that pass the search", f"{s['funnel']['unchanged']} of {s['names']}")),
+    )
+    out = []
+    for name, read in items:
+        try:
+            label, value = read(live[name])
+        except PROBLEMS as exc:
+            print(f"{name}: not on the strip today, {type(exc).__name__} {exc}")
+            continue
+        out.append(f'<li><a href="code/{name}.html">{esc(label)} <b>{esc(value)}</b></a></li>')
+    if not out:
+        raise ValueError("nothing to put on the strip")
+    return "".join(out)
+
+
+def data_script(name: str, data) -> str:
+    text = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/json" id="{name}">{text}</script>'
+
+
+def opening_tab(chart: dict, first: bool) -> str:
+    return (
+        f'\n          <button type="button" role="tab" id="tab-{chart["id"]}" data-tab aria-controls="opening-plot" aria-selected="{"true" if first else "false"}">'
+        f'<i class="tab-time"></i><b>{esc(chart["tab"])}</b>{esc(chart["say"])}</button>'
+    )
+
+
+def home(root: pathlib.Path = ROOT) -> None:
+    """Fill the home page's charts and strip from each project's last good run."""
+    folder = root / "code" / "live"
+    live = {name: json.loads((folder / f"{name}.json").read_text(encoding="utf-8")) for name in PROJECTS if (folder / f"{name}.json").exists()}
+    opening = json.loads((folder / OPENING).read_text(encoding="utf-8"))
+    charts = [opening[name] for name in OPENING_CHARTS if name in opening]
+    path = root / "index.html"
+    index = path.read_text(encoding="utf-8")
+    old = re.search(r'<script type="application/json" id="code-charts">(.*?)</script>', index, re.S)
+    small = {**(json.loads(old.group(1)) if old else {}), **card_charts(live)}
+    first = charts[0]
+    for block, content in {
+        "home-tabs": "".join(opening_tab(c, c is first) for c in charts) + "\n        ",
+        "home-note": f'{esc(first["note"])}. <a href="{first["href"]}">{esc(first["project"])}</a>',
+        "home-strip": strip_items(live),
+        "home-data": "\n  " + data_script("opening-data", charts) + "\n  " + data_script("code-charts", small) + "\n  ",
+        **{f"{prefix}-card-cap": esc(small[name]["cap"]) for name, prefix in CAPTIONS.items() if name in small},
+    }.items():
+        index = replace_block(index, block, content)
+    path.write_text(index, encoding="utf-8")
+
+
 def refresh(outdir: pathlib.Path, root: pathlib.Path = ROOT) -> list[str]:
     """Update every project with complete outputs in outdir. Returns the ones updated."""
     done = []
@@ -1220,6 +1494,19 @@ def refresh(outdir: pathlib.Path, root: pathlib.Path = ROOT) -> list[str]:
         index_path.write_text(index, encoding="utf-8")
         print(f"{name}: updated")
         done.append(name)
+        if name in OPENING_CHARTS:
+            try:
+                chart = clean(OPENING_CHARTS[name](out, update["summary"]))
+                path = root / "code" / "live" / OPENING
+                series = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+                path.write_text(json.dumps({**series, name: chart}, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+            except PROBLEMS as exc:
+                print(f"{name}: opening chart left as it was, {exc}")
+    if done:
+        try:
+            home(root)
+        except PROBLEMS as exc:
+            print(f"home page charts: left as they were, {exc}")
     return done
 
 

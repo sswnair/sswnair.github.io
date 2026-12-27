@@ -22,8 +22,11 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/motion.css?v=1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script src="../assets/js/charts.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Private Market Liquidity in Public View","description":"My MSc Finance dissertation examines whether interest-rate shocks are associated with wider discounts in 25 London-listed private-equity vehicles.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/listed-private-equity-dissertation.html","about":"Trinity College Dublin","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <noscript><style>.case-figure, .case-tool { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -97,6 +100,10 @@
             <h2>Main empirical result</h2>
             <p>In a fund fixed-effects panel, a one percentage point rise in the 10-year gilt yield is associated with a price-to-NAV discount 6.1 percentage points wider. The estimate is significant under Driscoll-Kraay inference (p = 0.033) and marginal under fund-and-quarter clustering (p = 0.076), so it is treated as associational rather than causal.</p><p>The central result is that current discounts forecast next-quarter NAV returns. The deepest-discount quintile averages −1.0%, versus +4.2% for the narrowest, a 5.2 percentage point endpoint spread. The predicted market-frictions amplification is not supported.</p>
           </section>
+          <figure class="case-figure" data-chart-from="main-chart" data-chart-key="listed-private-equity-dissertation">
+            <figcaption>NAV return in the next quarter, by size of discount</figcaption>
+            <div class="plot-host"></div>
+          </figure>
 
 
 
@@ -251,5 +258,6 @@
       <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
     </div>
   </footer>
+  <script type="application/json" id="main-chart">{"listed-private-equity-dissertation":{"type":"columns","cap":"NAV return in the next quarter, by size of discount","f":"pct1","items":[["Deepest discount",-1.0,"neg"],["Second",0.6],["Middle",3.0],["Fourth",2.9],["Narrowest discount",4.2,"on"]]}}</script>
 </body>
 </html>

@@ -22,8 +22,13 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/motion.css?v=1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script src="../assets/js/charts.js?v=1" defer></script>
+  <script src="../assets/js/models.js?v=1" defer></script>
+  <script src="../assets/js/try.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Verizon Credit Analysis","description":"Verizon's credit after buying Frontier: leverage on S&P's and Moody's basis, a price-war downside, liquidity and the room before a downgrade.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/credit-analysis.html","about":"Verizon Communications","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <noscript><style>.case-figure, .case-tool { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -89,6 +94,34 @@
       </div>
     </section>
 
+    <section class="case-tool" aria-labelledby="try-title">
+      <div class="container">
+        <div class="try" data-try="verizon">
+          <div class="try-top"><div><h2 id="try-title">Try the model</h2><p>Cut EBITDA or add buybacks and see where Moody's measure of debt ends up in 2028. It starts from my base case.</p></div><button class="try-reset" type="button" data-try-reset hidden>Back to my numbers</button></div>
+          <div class="try-grid">
+            <div class="try-controls">
+              <div class="try-row">
+                <div><label for="try-fall">Fall in EBITDA</label><output id="try-fall-out" for="try-fall"></output></div>
+                <input type="range" id="try-fall" min="0" max="0.2" step="0.005" value="0">
+                <small><span>0%</span><span>20%</span></small>
+              </div>
+              <div class="try-row">
+                <div><label for="try-extra">Extra buybacks or deals by 2028</label><output id="try-extra-out" for="try-extra"></output></div>
+                <input type="range" id="try-extra" min="0" max="30000" step="1000" value="0">
+                <small><span>$0</span><span>$30bn</span></small>
+              </div>
+              <p class="try-hint">You can also drag the dot on the chart.</p>
+            </div>
+            <div>
+              <div class="try-answer"><div><span>Debt to EBITDA in 2028, Moody's measure</span><output data-try-value aria-live="polite"></output></div><div><p data-try-line></p><p data-try-line></p></div></div>
+              <div class="try-plot" data-try-plot></div>
+              <p class="try-foot"><i class="key"></i>My base case. The 8% at the top of the page is for 2027 and leaves out the cash that would be lost.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="case-body">
       <div class="container case-layout">
         <article class="case-main">
@@ -97,6 +130,10 @@
             <h2>Credit view</h2>
             <p>Buying Frontier took net unsecured debt from 2.2 times EBITDA to 2.6 times in March 2026. It was back to 2.3 times by September, and my base case reaches 2.2 times in 2027, inside Verizon's own target of 2.0 to 2.25 times.</p><p>Moody's has the tighter limit. On its measure I get 2.8 times in 2027 against a limit of 3.0, so EBITDA could fall 8% before a downgrade. S&amp;P's limit leaves room for 19%. In a price war, leverage on Moody's basis reaches 3.2 times even with buybacks stopped from 2028.</p>
           </section>
+          <figure class="case-figure" data-chart-from="main-chart" data-chart-key="credit-analysis">
+            <figcaption>Debt to EBITDA on Moody's measure</figcaption>
+            <div class="plot-host"></div>
+          </figure>
 
 
 
@@ -188,5 +225,7 @@
       <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
     </div>
   </footer>
+  <script type="application/json" id="try-data">{"debt":171463.970825431,"ebitda":57652.054687656,"add":5731,"tax":0.235,"limit":3}</script>
+  <script type="application/json" id="main-chart">{"credit-analysis":{"type":"lines","cap":"Debt to EBITDA on Moody's measure","f":"x2","x":["2026","2027","2028","2029","2030"],"series":[["Downside",[2.8923,3.1061,3.2172,3.2033,3.1321],"c4"],["Base case",[2.8576,2.7733,2.7052,2.6357,2.5674],"c1"]],"ref":[3,"Downgrade above 3.0x"],"lo":2.4,"hi":3.4,"dots":1}}</script>
 </body>
 </html>

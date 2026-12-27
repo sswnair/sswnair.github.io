@@ -22,8 +22,11 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/motion.css?v=1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script src="../assets/js/charts.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Multi-Asset Portfolio Attribution and Risk","description":"Seven years of the iShares 60/40 fund rebuilt from SEC filings, with attribution, risk shares, stress tests and a forward-looking mix.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/portfolio-management.html","about":"iShares Core 60/40 Balanced Allocation ETF","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <noscript><style>.case-figure, .case-tool { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -97,6 +100,10 @@
             <h2>What the seven years show</h2>
             <p>The fund returned 8.0% a year. A plain mix of 60% in an S&amp;P 500 fund and 40% in US bonds returned 9.7%. The fund did its job, trailing its own index by 0.13% a year, about its fee. Foreign shares cost 1.5% a year against the plain mix, though they have added 2.8% since the start of 2025.</p><p>Shares are 62% of the money and 86% of the risk. J.P. Morgan expects them to beat bonds by only 2.0% a year, so I would cut shares to 57%. That costs 0.09% a year of expected return and improves a one-in-twenty year by 0.7%. For a client who spends from the pot, 4.5% a year, raised with inflation, lasted 25 years in 9 paths out of 10.</p>
           </section>
+          <figure class="case-figure" data-chart-from="main-chart" data-chart-key="portfolio-management">
+            <figcaption>Why the fund trailed a plain 60/40, points a year</figcaption>
+            <div class="plot-host"></div>
+          </figure>
 
 
 
@@ -184,5 +191,6 @@
       <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
     </div>
   </footer>
+  <script type="application/json" id="main-chart">{"portfolio-management":{"type":"bridge","cap":"Why the fund trailed a plain 60/40, points a year","f":"dec2s","steps":[["Foreign shares",-1.531],["Smaller US shares",-0.1379],["Fee and trading",-0.1373],["Bonds, cash, weights",0.1576]],"total":["The gap",-1.648]}}</script>
 </body>
 </html>

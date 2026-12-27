@@ -22,8 +22,11 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/motion.css?v=1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script src="../assets/js/charts.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Cisco and Splunk Merger Analysis","description":"The Cisco and Splunk deal rebuilt from filings: purchase accounting, the effect on adjusted and reported EPS, value against the price and results since.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/ma-merger.html","about":"Cisco acquisition of Splunk","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <noscript><style>.case-figure, .case-tool { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -97,6 +100,10 @@
             <h2>What the deal did</h2>
             <p>Cisco paid 21.8 times Splunk's planned operating income for the first full year, a 31% premium. On the main forecast Splunk was worth about $165 a share, so $157 already gave its holders nearly all of the value in the plan. On the most careful forecast it was worth $121.</p><p>The gain in adjusted earnings comes from cheap funding. The debt costs 3.7% after tax and Splunk's plan earns 5.6% on the price. After stock pay, the return in fiscal 2026 is 3.9%, far below the 12.6% cost of capital Splunk's own advisers used. I estimate that Splunk ran 4% ahead of plan in fiscal 2025 and 11% behind it in fiscal 2026, as customers moved from licenses to cloud subscriptions.</p>
           </section>
+          <figure class="case-figure" data-chart-from="main-chart" data-chart-key="ma-merger">
+            <figcaption>Effect on Cisco's earnings per share<span class="keyed"><i class="key block c1"></i>Adjusted</span><span class="keyed"><i class="key block c4"></i>Reported</span></figcaption>
+            <div class="plot-host"></div>
+          </figure>
 
 
 
@@ -188,5 +195,6 @@
       <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
     </div>
   </footer>
+  <script type="application/json" id="main-chart">{"ma-merger":{"type":"pairs","cap":"Effect on Cisco's earnings per share","f":"usd2","label":2,"cats":["FY2024, four months","FY2025","FY2026","FY2027 forecast"],"series":[["Adjusted",[-0.077698,-0.0037478,0.12648,0.21737],"c1"],["Reported",[-0.26177,-0.37713,-0.23906,-0.16721],"c4"]]}}</script>
 </body>
 </html>

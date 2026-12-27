@@ -16,12 +16,19 @@
         item.setAttribute("aria-pressed", String(active));
       });
 
-      cards.forEach((card) => {
-        card.hidden = selected !== "all" && card.dataset.group !== selected;
-      });
-      sections.forEach((section) => {
-        section.hidden = selected !== "all" && section.dataset.projectSection !== selected;
-      });
+      const show = () => {
+        cards.forEach((card) => {
+          card.hidden = selected !== "all" && card.dataset.group !== selected;
+        });
+        sections.forEach((section) => {
+          section.hidden = selected !== "all" && section.dataset.projectSection !== selected;
+        });
+      };
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (document.startViewTransition && !still) {
+        const move = document.startViewTransition(show);
+        [move.ready, move.finished].forEach((p) => p.catch(() => {}));
+      } else show();
 
       if (filterStatus) {
         const count = cards.filter((card) => selected === "all" || card.dataset.group === selected).length;

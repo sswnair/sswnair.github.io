@@ -196,3 +196,8 @@
     left: 0;
   }
 }
+
+/* pages fade into each other */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}

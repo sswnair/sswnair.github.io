@@ -22,8 +22,11 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261019-1">
+  <link rel="stylesheet" href="../assets/css/motion.css?v=1">
   <script src="../assets/js/case-study.js?v=20261019-1" defer></script>
+  <script src="../assets/js/charts.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Microsoft Three-Statement Model","description":"A linked three-statement forecast for Microsoft to FY2031, built on the FY2026 10-K and checked against the September 2026 quarter.","author":{"@type":"Person","name":"Sanjay Nair","honorificSuffix":"CFA"},"url":"https://sswnair.github.io/cases/three-statement.html","about":"Microsoft","isPartOf":{"@type":"WebSite","name":"Sanjay Nair Finance Portfolio","url":"https://sswnair.github.io/"}}</script>
+  <noscript><style>.case-figure, .case-tool { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -97,6 +100,10 @@
             <h2>What the forecast says</h2>
             <p>Capital spending, leases included, goes from $141bn in FY2026 to $207bn in FY2027. Depreciation follows it, and gross margin slips from 67.9% to 64.8% by FY2028. Operating margin still edges up to 48.0%, because operating expenses grow more slowly than revenue.</p><p>Free cash flow drops to $41bn in FY2027, 27% of net income. Count leased data centers as spending and it is $12bn. By FY2031 free cash flow is back to $232bn, but return on invested capital settles at 28%, down from 33%. My FY2027 earnings of $20.05 a share are 3 cents below the average analyst estimate.</p>
           </section>
+          <figure class="case-figure" data-chart-from="main-chart" data-chart-key="three-statement">
+            <figcaption>Capital spending and depreciation by fiscal year<span class="keyed"><i class="key block c1"></i>Capital spending, with leases</span><span class="keyed"><i class="key block c4"></i>Depreciation</span></figcaption>
+            <div class="plot-host"></div>
+          </figure>
 
 
 
@@ -184,5 +191,6 @@
       <span><a href="https://www.linkedin.com/in/sanjaynair10/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · Selected public sources linked</span>
     </div>
   </footer>
+  <script type="application/json" id="main-chart">{"three-statement":{"type":"pairs","label":3,"cap":"Capital spending and depreciation by fiscal year","f":"usd0bn","cats":["2024","2025","2026","2027","2028","2029","2030","2031"],"series":[["Capital spending, with leases",[56.11,85.062,140.56,207.15,219.91,217.86,212.75,215.41],"c1"],["Depreciation",[15.2,22.0,34.3,52.691,75.559,97.453,117.02,130.57],"c4"]]}}</script>
 </body>
 </html>
