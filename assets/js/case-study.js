@@ -61,7 +61,8 @@
   document.querySelectorAll("[data-lightbox-src]").forEach((button) => {
     button.addEventListener("click", () => {
       lightboxOpener = button;
-      lightboxImage.src = button.dataset.lightboxSrc;
+      const phone = button.dataset.lightboxPhone;
+      lightboxImage.src = phone && matchMedia("(max-width: 600px)").matches ? phone : button.dataset.lightboxSrc;
       lightboxImage.alt = button.dataset.lightboxAlt;
       lightbox.removeAttribute("hidden");
       lightbox.classList.add("open");

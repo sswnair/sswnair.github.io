@@ -1100,15 +1100,15 @@ window.portfolioProjects = [
     ],
     "images": [
       [
-        "assets/models/dissertation-panel-overview.png",
-        "Dissertation sample and quarterly panel overview"
+        "assets/models/dissertation-panel-overview.svg",
+        "Average discount to NAV and the 10-year gilt yield"
       ],
       [
-        "assets/models/dissertation-inference.png",
-        "Baseline association under alternative inference methods"
+        "assets/models/dissertation-inference.svg",
+        "Baseline coefficient under alternative standard errors"
       ],
       [
-        "assets/models/dissertation-price-discovery.png",
+        "assets/models/dissertation-price-discovery.svg",
         "Discount quintiles and next-quarter NAV returns"
       ]
     ],
