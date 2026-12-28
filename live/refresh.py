@@ -1409,7 +1409,158 @@ def funds_opening(out: pathlib.Path, s: dict) -> dict:
     }
 
 
-OPENING_CHARTS = {"asset-allocation": growth_opening, "euro-curve-risk": curve_opening, "lp-secondaries-pricing": funds_opening}
+PICKED = "#257de0"        # the color of a pick's dot in the value screener's charts
+LOW, HIGH = -30.0, 40.0   # the range of the stock picks chart
+
+
+def stock_name(raw: str) -> str:
+    """A name from the screen's table, which has them in capitals."""
+    return re.sub(r"-([a-z])", lambda m: "-" + m.group(1).upper(), company(re.sub(r" CLASS [A-Z]$", "", raw)))
+
+
+def picks_opening(out: pathlib.Path, s: dict) -> dict:
+    """The cheap, sound stocks: the growth each price asks for, against the
+    growth the company has delivered. Banks and insurers aren't on it, because
+    the screen checks them on return on equity. The picks are named as in the
+    report, the others from the screen's own table."""
+    table = {(html.unescape(t), html.unescape(n).rstrip("*")) for t, n in re.findall(r"<tr><td>([^<]+)</td><td>([^<]+)</td><td>", (out / "report.html").read_text(encoding="utf-8"))}
+    picked = {t: n.replace(" BUY", " Buy") for t, n in table if sum(t == u for u, _ in table) == 1}
+    others = {}
+    if (out / "screen.csv").exists():
+        with open(out / "screen.csv", encoding="utf-8", newline="") as f:
+            others = {(row["region"], row["ticker"]): stock_name(row["name"]) for row in csv.DictReader(f)}
+    points = {}
+    for figure, region in (("growth_us", "US"), ("growth_europe", "Europe")):
+        svg = (out / "figures" / f"{figure}.svg").read_text(encoding="utf-8")
+        for color, ticker, asked, got in re.findall(r'<circle [^>]*fill="(#\w+)"[^>]*><title>([^<]+): implied (-?[\d.]+)%, delivered (-?[\d.]+)%</title>', svg):
+            ticker, gold = html.unescape(ticker), color == PICKED
+            name = picked.get(ticker) if gold else others.get((region, ticker))
+            points[region, ticker] = [name or ticker, float(got), float(asked), int(gold)]
+    if sum(p[3] for p in points.values()) != sum(r["growth_checked"] for r in s["regions"].values()):
+        raise ValueError("the stocks on the charts don't match the summary")
+    total = sum(r["picks"] for r in s["regions"].values())
+    inside = [[p[0], max(LOW, min(HIGH, p[1])), max(LOW, min(HIGH, p[2]))] for p in points.values()]
+    edge = sum(p[1:3] != q[1:3] for p, q in zip(points.values(), inside))
+    x, y = (axis([q[k] for q in inside], ("pct0", "pct1", "pct2")) for k in (1, 2))
+    return {
+        "id": "picks", "kind": "dots", "tab": "Stock picks", "href": "code/global-value-screener.html", "project": "Global Value Screener",
+        "say": f"{total} of {s['scored']:,} stocks pass every check. The gold ones are priced for less growth than the companies have delivered.",
+        "note": f"Cheap stocks with sound accounts in the S&P 500, FTSE 100 and STOXX 600, {day(s['as_of'])}, without banks and insurers"
+                + (f"; {edge} beyond the scale {'is' if edge == 1 else 'are'} drawn at the edge" if edge else ""),
+        "f": "pct1s", "xn": "Sales growth delivered, a year", "yn": "Growth the price asks for, a year", "pts": sorted(points.values(), key=lambda p: p[1]),
+        "xlo": x["lo"], "xhi": x["hi"], "xticks": x["ticks"], **y,
+    }
+
+
+def portfolios_opening(out: pathlib.Path, s: dict) -> dict:
+    """The backtest's four portfolios and the S&P 500 since live tracking began."""
+    with open(out / "live_values.csv", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        rows, date = list(reader), reader.fieldnames[0]
+    looks = {"min_variance": "hi", "risk_parity": "g1", "max_sharpe": "g2", "equal_weight": "g3", "S&P 500": "w"}
+    series, since = [], s["live"]["returns"]
+    for key, look in looks.items():
+        line = [round((float(row[WEIGHTINGS[key]]) - 1) * 100, 3) for row in rows]
+        if not abs(line[-1] - since[key] * 100) <= 0.01:
+            raise ValueError(f"{WEIGHTINGS[key]} doesn't match the summary")
+        series.append([WEIGHTINGS[key], line, look])
+    best = max((k for k in looks if k != "S&P 500"), key=since.get)
+
+    def move(value):
+        return f"{'up' if value >= 0 else 'down'} {abs(value) * 100:.1f}%"
+    return {
+        "id": "portfolios", "tab": "Live portfolios", "href": "code/portfolio-backtest.html", "project": "Portfolio Construction Backtest",
+        "say": f"{WEIGHTINGS[best]} is the best of four portfolios, {move(since[best])} since {month_day(s['live']['start'])}. The S&P 500 is {move(since['S&P 500'])}.",
+        "note": f"After costs, tracked every trading day to {day(s['live']['end'])}",
+        "f": "pct1s", "xf": "dmy", "x": [row[date][:10] for row in rows], "series": series, "zero": True,
+        **axis([v for _, line, _ in series for v in line], ("pct0s", "pct1s", "pct2s")),
+    }
+
+
+def loans_opening(out: pathlib.Path, s: dict) -> dict:
+    """The price of the Blackstone fund's loans each day, at public credit
+    spreads and the way the fund has marked them."""
+    with open(out / "live_path.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    market, marks = ([round(float(row[k]), 3) for row in rows] for k in ("full", "fit"))
+    if not (abs(market[-1] - s["market_price"]) <= 0.01 and abs(marks[-1] - s["fit_price"]) <= 0.01):
+        raise ValueError("the last daily price doesn't match the summary")
+    return {
+        "id": "loans", "tab": "Loan prices", "href": "code/private-credit-valuation.html", "project": "Private Credit Valuation",
+        "say": f"Blackstone's lending fund marked its loans at {s['reported_price']:.2f} on {month_day(s['schedule_date'])}. At public credit spreads they are worth {s['market_price']:.2f}.",
+        "note": f"Percent of face value, {s['loans']} loans, worked out again each weekday to {day(s['market_date'])}",
+        "f": "dec2", "xf": "dmy", "x": [row["date"][:10] for row in rows], "series": [["At public spreads", market, "hi"], ["As the fund marks", marks, "w"]],
+        **axis(market + marks, ("int", "dec1", "dec2")),
+    }
+
+
+def limits_opening(out: pathlib.Path, s: dict) -> dict:
+    """The technology fund's largest holdings against their limits."""
+    limits = s["IUIT"]["limits"]
+    top = limits["top_issuers"]
+    first = top[0]
+    return {
+        "id": "limits", "kind": "bars", "tab": "Fund limits", "href": "code/ucits-limit-monitor.html", "project": "UCITS Limit Monitor",
+        "say": f"{company(first['issuer'])} is {pct(first['weight'], 1)} of the technology fund, and one company may reach {first['limit'] * 100:g}%. The rest stop at {limits['single_issuer_limit'] * 100:g}%.",
+        "note": f"iShares S&P 500 Information Technology fund, five largest companies, {day(limits['as_of'])}",
+        "f": "pct1", "lf": "pct0", "word": "of the fund", "limit": "limit", "lo": 0,
+        "rows": [[company(x["issuer"]), sig(x["weight"] * 100), "" if i else "hi", sig(x["limit"] * 100)] for i, x in enumerate(top)],
+    }
+
+
+def pension_opening(out: pathlib.Path, s: dict) -> dict:
+    """The estimated value of WSIB's pension fund, each trading day since its last report."""
+    with open(out / "estimate_daily.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    now = s["estimate"]
+    worth = [round(v / 1e9, 3) for v in [now["base_value"]] + [float(row["estimate"]) for row in rows]]
+    if not abs(worth[-1] - now["value"] / 1e9) <= 0.01:
+        raise ValueError("the last daily estimate doesn't match the summary")
+    change = now["change"]
+    move = f"{'up' if change > 0 else 'down'} {pct(abs(change), 1)} since its report for" if round(change, 3) else "level with its report for"
+    return {
+        "id": "pension", "tab": "Pension fund", "href": "code/portfolio-performance.html", "project": "Total Portfolio Performance and Attribution",
+        "say": f"Washington State's pension fund is worth about {usd_bn(now['value'])}, {move} {month_day(now['base'])}.",
+        "note": f"Estimated each trading day from index funds, with private markets held at their last value, to {day(now['date'])}",
+        "f": "usd1bn", "xf": "dmy", "x": [now["base"]] + [row["date"][:10] for row in rows], "series": [["Estimated value", worth, "hi"]],
+        **axis(worth, ("usd0bn", "usd1bn", "usd2bn")),
+    }
+
+
+def managers_opening(out: pathlib.Path, s: dict) -> dict:
+    """The three finalists' lead over the index in every three-year period."""
+    svg = (out / "figures" / "finalists.svg").read_text(encoding="utf-8")
+    names = [html.unescape(n) for n in re.findall(r'class="legendtext"[^>]*>([^<]+)<', svg)]
+    up = [(float(y) - 4, float(v)) for y, v in re.findall(r'<text class="tick" [^>]*y="([\d.]+)" text-anchor="end">([-+\d.]+)</text>', svg)]
+    years = [(float(x), int(t)) for x, t in re.findall(r'<text class="tick" x="([\d.]+)"[^>]*text-anchor="middle">(\d{4})</text>', svg)]
+    paths = [[tuple(map(float, p)) for p in re.findall(r"[ML]\s?([-\d.]+)[ ,]([-\d.]+)", d)] for d in re.findall(r'<path class="line"[^>]*? d="([^"]+)"', svg)]
+    (y0, v0), (y1, v1) = up[0], up[-1]
+    month = (years[-1][0] - years[0][0]) / 12 / (years[-1][1] - years[0][1])
+    months = [years[0][1] * 12 + round((x - years[0][0]) / month) for x, _ in paths[0]]
+    lead = {n: [round(v0 + (y - y0) * (v1 - v0) / (y1 - y0), 2) for _, y in p] for n, p in zip(names, paths)}
+    ends = {html.unescape(n): float(v) for v, n in re.findall(r'<text class="endlabel"[^>]*>([-+][\d.]+) ([^<]+)</text>', svg)}
+    if len(paths) != len(names) or set(ends) != set(names) or any(abs(lead[n][-1] - ends[n]) > 0.06 for n in names) or months != list(range(months[0], months[-1] + 1)):
+        raise ValueError("the finalists' chart can't be read")
+    order = sorted(names, key=lambda n: -lead[n][-1])
+    best, last = order[0], order[-1]
+    end = f"{'led it by' if lead[last][-1] >= 0 else 'trailed it by'} {abs(lead[last][-1]):.1f}"
+    looks = dict(zip(sorted(names), ("hi", "g1", "g2")))
+    x = [f"{m // 12}-{m % 12 + 1:02d}" for m in months]
+    return {
+        "id": "managers", "tab": "Fund managers", "href": "code/manager-research.html", "project": "Manager Research for a Pension Fund",
+        "say": f"{words(len(names)).capitalize()} of {s['names']} fund names pass the search. {best} led the index by {lead[best][-1]:.1f} points a year over three years, and {last} {end}.",
+        "note": f"Points a year after fees over each three-year period, the last one to {year_month(x[-1])}",
+        "f": "dec1s", "xf": "my", "x": x, "series": [[n, lead[n], looks[n]] for n in order], "zero": True,
+        **axis([v for line in lead.values() for v in line] + [0.0], ("int", "dec1s", "dec2s")),
+    }
+
+
+# The opening charts, in the order of the tabs. The CLO's comes from one report, so its chart stays as it is in opening.json.
+OPENING_CHARTS = {
+    "asset-allocation": growth_opening, "euro-curve-risk": curve_opening, "global-value-screener": picks_opening, "lp-secondaries-pricing": funds_opening,
+    "portfolio-backtest": portfolios_opening, "private-credit-valuation": loans_opening, "ucits-limit-monitor": limits_opening,
+    "portfolio-performance": pension_opening, "manager-research": managers_opening, "clo-collateral-admin": None,
+}
 
 SHOCKS = {"parallel up": "All up", "parallel down": "All down", "steepener": "Steeper", "flattener": "Flatter", "short up": "Short up", "short down": "Short down"}
 WEIGHTINGS = {"min_variance": "Minimum variance", "risk_parity": "Risk parity", "max_sharpe": "Maximum Sharpe", "equal_weight": "Equal weight", "S&P 500": "S&P 500"}
@@ -1530,7 +1681,15 @@ def data_script(name: str, data) -> str:
 def opening_tab(chart: dict, first: bool) -> str:
     return (
         f'\n          <button type="button" role="tab" id="tab-{chart["id"]}" data-tab aria-controls="opening-plot" aria-selected="{"true" if first else "false"}">'
-        f'<i class="tab-time"></i><b>{esc(chart["tab"])}</b>{esc(chart["say"])}</button>'
+        f'<i class="tab-time"></i>{esc(chart["tab"])}</button>'
+    )
+
+
+def opening_say(chart: dict, first: bool) -> str:
+    """What the chart shows, and where it comes from."""
+    return (
+        f'\n          <div class="say{" on" if first else ""}" data-say><p>{esc(chart["say"])}</p>'
+        f'<p class="opening-note">{esc(chart["note"])}. <a href="{chart["href"]}">{esc(chart["project"])}</a></p></div>'
     )
 
 
@@ -1547,7 +1706,7 @@ def home(root: pathlib.Path = ROOT) -> None:
     first = charts[0]
     for block, content in {
         "home-tabs": "".join(opening_tab(c, c is first) for c in charts) + "\n        ",
-        "home-note": f'{esc(first["note"])}. <a href="{first["href"]}">{esc(first["project"])}</a>',
+        "home-says": "".join(opening_say(c, c is first) for c in charts) + "\n        ",
         "home-strip": strip_items(live),
         "home-data": "\n  " + data_script("opening-data", charts) + "\n  " + data_script("code-charts", small) + "\n  ",
         **{f"{prefix}-card-cap": esc(small[name]["cap"]) for name, prefix in CAPTIONS.items() if name in small},
@@ -1588,7 +1747,7 @@ def refresh(outdir: pathlib.Path, root: pathlib.Path = ROOT) -> list[str]:
         index_path.write_text(index, encoding="utf-8")
         print(f"{name}: updated")
         done.append(name)
-        if name in OPENING_CHARTS:
+        if OPENING_CHARTS.get(name):
             try:
                 chart = clean(OPENING_CHARTS[name](out, update["summary"]))
                 path = root / "code" / "live" / OPENING

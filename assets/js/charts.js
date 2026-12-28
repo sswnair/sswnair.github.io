@@ -10,10 +10,10 @@
   const sign = (v, d) => (Number(num(v, d).replace(/,/g, "")) === 0 ? "" : v < 0 ? "\u2212" : "");
   const make = (pre, d, post) => (v) => sign(v, d) + pre + num(v, d) + post;
   const F = {
-    int: make("", 0, ""), dec1: make("", 1, ""), pct0: make("", 0, "%"), pct1: make("", 1, "%"), pct2: make("", 2, "%"), x0: make("", 0, "x"), x1: make("", 1, "x"), x2: make("", 2, "x"),
+    int: make("", 0, ""), dec1: make("", 1, ""), dec2: make("", 2, ""), pct0: make("", 0, "%"), pct1: make("", 1, "%"), pct2: make("", 2, "%"), x0: make("", 0, "x"), x1: make("", 1, "x"), x2: make("", 2, "x"),
     usd0: make("$", 0, ""), usd2: make("$", 2, ""), usd0bn: make("$", 0, "bn"), usd1bn: make("$", 1, "bn"), usd2bn: make("$", 2, "bn"), eur0bn: make("€", 0, "bn"), eur1bn: make("€", 1, "bn"), gbp1bn: make("£", 1, "bn"), gbp0bn: make("£", 0, "bn"),
     usda: (v) => (v >= 10 ? F.usd0(v) : F.usd2(v)),
-    pct1s: (v) => (v > 0 ? "+" : "") + F.pct1(v), dec2s: (v) => (v > 0 && num(v, 2) !== "0.00" ? "+" : "") + make("", 2, "")(v),
+    pct0s: (v) => (v > 0 ? "+" : "") + F.pct0(v), pct1s: (v) => (v > 0 ? "+" : "") + F.pct1(v), pct2s: (v) => (v > 0 ? "+" : "") + F.pct2(v), dec1s: (v) => (v > 0 && num(v, 1) !== "0.0" ? "+" : "") + F.dec1(v), dec2s: (v) => (v > 0 && num(v, 2) !== "0.00" ? "+" : "") + make("", 2, "")(v),
   };
   function tickF(name, list) {                        /* the fewest decimals that show every gridline's value exactly */
     const m = /^([a-z]+)\d(bn)?$/.exec(name);

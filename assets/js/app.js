@@ -7,6 +7,16 @@
   const cards = Array.from(document.querySelectorAll(".project-card"));
   const sections = Array.from(document.querySelectorAll("[data-project-section]"));
 
+  /* every card, Excel or Python, is as tall as the tallest one; on a phone each is as tall as its text */
+  const all = Array.from(document.querySelectorAll(".charted")), page = document.documentElement;
+  const level = () => {
+    page.style.removeProperty("--card");
+    if (window.innerWidth > 720 && all.length) page.style.setProperty("--card", `${Math.ceil(Math.max(...all.map((card) => card.getBoundingClientRect().height)))}px`);
+  };
+  let width = window.innerWidth;
+  level();
+  window.addEventListener("resize", () => { if (window.innerWidth !== width) { width = window.innerWidth; level(); } });
+
   filters.forEach((button) => {
     button.addEventListener("click", () => {
       const selected = button.dataset.filter;
@@ -23,6 +33,7 @@
         sections.forEach((section) => {
           section.hidden = selected !== "all" && section.dataset.projectSection !== selected;
         });
+        if (selected === "all") level();
       };
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (document.startViewTransition && !still) {

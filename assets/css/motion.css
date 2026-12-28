@@ -26,27 +26,40 @@
 .opening-plot svg:focus-visible { outline: 2px solid #e7bb62; outline-offset: -4px; }
 .opening-plot svg.gone { opacity: 0; transition: opacity 240ms ease; pointer-events: none; }
 
-.opening-tabs { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; border-top: 1px solid rgba(255,255,255,.14); }
-.opening-tabs button { position: relative; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; padding: 15px 0 15px; border: 0; border-bottom: 1px solid rgba(255,255,255,.12); background: none; color: #a9bac6; font: inherit; font-size: 14px; line-height: 1.45; text-align: left; cursor: pointer; }
-.opening-tabs b { display: block; margin-bottom: 2px; color: #d3dde4; font-size: 15px; }
-.opening-tabs button[aria-selected="true"], .opening-tabs button:hover { color: #d9e2e8; }
-.opening-tabs button[aria-selected="true"] b { color: #fff; }
+.opening-tabs { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.opening-tabs button { position: relative; min-height: 44px; padding: 10px 0 9px; border: 0; border-top: 1px solid rgba(255,255,255,.16); background: none; color: #a9bac6; font: inherit; font-size: 14px; font-weight: 700; line-height: 1.35; text-align: left; cursor: pointer; }
+.opening-tabs button:hover { color: #dfe7ec; }
+.opening-tabs button[aria-selected="true"] { color: #fff; }
 .tab-time { position: absolute; left: 0; top: -1px; width: 100%; height: 3px; transform: scaleX(0); transform-origin: 0 50%; background: #e7bb62; }
-.opening-tabs [aria-selected="true"] .tab-time { animation: fill 9s linear forwards; }
+.opening-tabs [aria-selected="true"] .tab-time { animation: fill 8s linear forwards; }
 .manual [aria-selected="true"] .tab-time, .calm [aria-selected="true"] .tab-time { animation: none; transform: none; }
 .away .tab-time, .opening-stage:hover ~ .container .tab-time, .opening-screen:focus-within .tab-time { animation-play-state: paused !important; }
 @keyframes fill { to { transform: scaleX(1); } }
-.opening-note { position: relative; z-index: 2; margin: 0; padding: 14px 0 20px; color: #92a6b4; font-size: 13px; }
+.opening-says { position: relative; z-index: 2; display: grid; padding: 12px 0 22px; }   /* all of them share one place, so the page never jumps */
+.say { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 260ms ease; }
+.say.on { visibility: visible; opacity: 1; }
+.say p { margin: 0; color: #fff; font-size: 17px; line-height: 1.5; }
+.say .opening-note { margin-top: 5px; color: #92a6b4; font-size: 13px; }
 .opening-note a { color: #d3dde4; text-underline-offset: 3px; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+@media (max-width: 959px) {                                               /* the chart is under the words here, and its sentence comes right after it */
+  .opening-foot { display: flex; flex-direction: column; padding-bottom: 12px; }
+  .opening-says { order: -1; padding: 14px 0 20px; }
+}
+@media (min-width: 760px) {
+  .opening-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
+}
 @media (min-width: 960px) {
-  .opening-stage { min-height: 580px; }
+  .opening-stage { min-height: clamp(580px, calc(100vh - 249px), 620px); }   /* the whole opening fits one screen, with room for lines under the words */
   .opening-copy { padding: 44px 0 60px; }
   .opening-copy > * { max-width: 540px; }
   .opening-plot { position: absolute; inset: 0; height: auto; }
-  .opening-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
-  .opening-tabs button { padding: 17px 0 12px; border-bottom: 0; }
+}
+@media (min-width: 1200px) {
+  .opening-tabs { display: flex; justify-content: space-between; gap: 0; }
+  .opening-tabs button { flex: 1 0 auto; padding-right: 20px; }
+  .opening-tabs button:last-child { flex-grow: 0; padding-right: 0; }
 }
 
 /* ---------- strip of latest results ---------- */
@@ -72,24 +85,28 @@
 .pause[aria-pressed="true"]::before { width: 0; height: 0; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #fff; vertical-align: -2px; }
 
 /* ---------- cards ---------- */
-.projects-grid, .code-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.charted { grid-column: span 2; min-height: 0; padding: 0; }
-.charted.wide { grid-column: span 3; }
+.projects-grid, .code-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* two to a row, all one size: app.js gives them one height */
+.charted { min-height: var(--card, 0); padding: 0; }
 .charted::after { display: none; }
 .card-chart { position: relative; z-index: 1; margin: 0; padding: 17px 20px 12px; border-bottom: 1px solid var(--line); background: var(--plot); cursor: pointer; }
 .card-chart figcaption, .case-figure figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 8px; color: #33434c; font-size: 13px; font-weight: 700; line-height: 1.35; }
 .keyed { color: var(--muted); font-size: 12px; font-weight: 500; white-space: nowrap; }
-.plot-host { position: relative; height: 172px; }
-.wide .plot-host { height: 190px; }
+.plot-host { position: relative; height: 190px; }
+.project-card .plot-host { height: 216px; }                                        /* the Python cards have more words, so these get a taller chart */
 .card-body { flex: 1; display: flex; flex-direction: column; padding: 22px 26px 26px; }
 .charted h3, .charted h4 { margin: 9px 0 12px; font-size: 25px; }
 .charted .verdict-pill { align-self: flex-start; max-width: none; margin-bottom: 14px; padding: 6px 10px; font-size: 13px; line-height: 1.35; text-align: left; }
 .charted .project-short { margin-bottom: 14px; }
 .charted .project-context { display: block; margin-bottom: 20px; font-size: 12px; }
 .charted .project-context span + span::before { margin: 0 8px; }
+/* tests and the link to the code: a dot between them, but none where a line starts, because the clip hides it there */
+.code-card .project-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; margin-left: -17px; clip-path: inset(-12px -12px -12px 11px); pointer-events: none; }
+.code-card .project-context > * { position: relative; padding-left: 17px; }
+.code-card .project-context > *::before { content: "·" !important; position: absolute; left: 6px; margin: 0 !important; color: var(--gold); }
+.code-card .code-link { margin: -9px 0; padding-block: 9px; pointer-events: auto; }
 .charted .project-category { font-size: 12px; letter-spacing: .06em; }
 .charted .card-metric strong { font-size: 20px; }
-.charted .card-metric span { font-size: 12px; }
+.charted .card-metric span { min-height: 2.7em; font-size: 12px; }                  /* room for two lines, so the rules above the figures line up */
 
 /* ---------- charts ---------- */
 .plot { display: block; overflow: visible; font-family: inherit; }
@@ -119,7 +136,7 @@
 .key { display: inline-block; width: 13px; height: 3px; margin-right: 6px; border-radius: 2px; background: var(--cx); vertical-align: 3px; }
 .key.block { width: 9px; height: 9px; vertical-align: 0; } .key.round { width: 9px; height: 9px; border-radius: 50%; vertical-align: 0; } .key.dash { width: 18px; height: 0; border-top: 2px dashed #52616a; border-radius: 0; background: none; vertical-align: 4px; }
 .key.tick { width: 2px; height: 11px; background: #10202a; vertical-align: -1px; }
-.key.c1 { background: var(--c1); } .key.c2 { background: var(--c2); } .key.c3 { background: var(--c3); } .key.c4 { background: var(--c4); } .key.hi { background: #e7bb62; } .key.w { background: #fff; } .key.g1 { background: #169c86; } .key.g2 { background: #5a8cf0; }
+.key.c1 { background: var(--c1); } .key.c2 { background: var(--c2); } .key.c3 { background: var(--c3); } .key.c4 { background: var(--c4); } .key.hi { background: #e7bb62; } .key.w { background: #fff; } .key.g1 { background: #169c86; } .key.g2 { background: #5a8cf0; } .key.g3 { background: #e0714f; }
 
 .chart-tip { position: fixed; z-index: 300; left: 0; top: 0; max-width: 260px; padding: 9px 12px; border-radius: 9px; background: #06131f; color: #c7d3db; font-size: 13px; line-height: 1.45; box-shadow: 0 10px 30px rgba(6,19,31,.28); opacity: 0; pointer-events: none; transition: opacity 120ms ease; }
 .chart-tip.on { opacity: 1; }
@@ -133,8 +150,16 @@
 .opening .val { fill: #fff; font-size: 15px; }
 .opening .hair { stroke: rgba(255,255,255,.5); }
 .opening .lead { stroke: rgba(255,255,255,.3); }
-.opening .line { stroke-width: 1.75; } .opening .line.hi { stroke: #e7bb62; stroke-width: 3; } .opening .line.w { stroke: #e9eff3; } .opening .line.g1 { stroke: #169c86; } .opening .line.g2 { stroke: #5a8cf0; }
-.opening .dot.hi { fill: #e7bb62; } .opening .dot.w { fill: #e9eff3; } .opening .dot.g1 { fill: #169c86; } .opening .dot.g2 { fill: #5a8cf0; }
+.opening .line { stroke-width: 1.75; } .opening .line.hi { stroke: #e7bb62; stroke-width: 3; } .opening .line.w { stroke: #e9eff3; } .opening .line.g1 { stroke: #169c86; } .opening .line.g2 { stroke: #5a8cf0; } .opening .line.g3 { stroke: #e0714f; }
+.opening .dot.hi { fill: #e7bb62; } .opening .dot.w { fill: #e9eff3; } .opening .dot.g1 { fill: #169c86; } .opening .dot.g2 { fill: #5a8cf0; } .opening .dot.g3 { fill: #e0714f; }
+.opening .dot { transition: r 140ms ease; } .opening .dot.hot { r: 9px; stroke: #fff; }
+.opening .grid.zero { stroke: rgba(255,255,255,.3); }
+.opening .named { fill: #fff; font-weight: 700; }
+.plot.opening .name { fill: #d3dde4; font-size: 15px; font-weight: 400; }
+.opening .ref line { stroke: rgba(255,255,255,.45); }
+.opening .track { fill: rgba(255,255,255,.08); }
+.opening .col { fill: #6f8ea3; } .opening .col.hi { fill: #e7bb62; }
+.opening .limit { stroke: #fff; }
 .opening .area { fill: #e7bb62; opacity: .1; }
 
 /* ---------- movement: bars grow, lines draw, labels follow ---------- */
@@ -202,12 +227,13 @@
 .case-figure .plot-host { height: 280px; }
 
 @media (max-width: 960px) {
-  .charted, .charted.wide { grid-column: span 3; }
   .try-grid { grid-template-columns: minmax(0, 1fr); }
   .strip-label { padding-left: 20px; }
 }
 @media (max-width: 720px) {
-  .charted, .charted.wide { grid-column: span 6; }
+  .projects-grid, .code-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-card .plot-host { height: 190px; }
+  .charted .card-metric span { min-height: 0; }
   .card-chart { padding: 15px 16px 10px; }
   .card-body { padding: 20px 20px 24px; }
   .try { padding: 22px 18px; border-radius: 14px; }
