@@ -604,6 +604,15 @@ def and_list(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def scored_from(s: dict) -> str:
+    """How many companies the value screener could score, and on whose figures."""
+    others = s.get("from_yahoo", 0)
+    if not others:
+        return f"{s['scored']:,} from their filed accounts"
+    return (f"{s['scored']:,}: {s['scored'] - others:,} from their filed accounts, and {others:,} in Europe from Yahoo Finance's "
+            "figures, because their filings can't be used")
+
+
 def value_screener(out: pathlib.Path) -> dict[str, dict[str, str]]:
     """The blocks for the value screener page and its card, and the files to copy."""
     s = json.loads((out / "summary.json").read_text())
@@ -641,7 +650,7 @@ def value_screener(out: pathlib.Path) -> dict[str, dict[str, str]]:
     label = f"The picks {'beat' if ahead else 'trailed'} the index fund since {since}"
     p1 = (
         f"On {day(as_of)}, the screen read {s['companies']:,} companies from the three funds' holdings and could score "
-        f"{s['scored']:,} from their filed accounts. {us['picks']} US and {eu['picks']} European stocks pass every check: "
+        f"{scored_from(s)}. {us['picks']} US and {eu['picks']} European stocks pass every check: "
         "cheap against their sector peers, sound on the Piotroski, Beneish and accrual tests, and priced for less growth "
         "than they have delivered."
     )
@@ -735,7 +744,7 @@ def value_screener_small(out: pathlib.Path) -> dict[str, dict[str, str]]:
         + "  "
     )
     p1 = (
-        f"On {day(as_of)}, the screen read {s['companies']:,} small companies and could score {s['scored']:,} from their filed accounts. "
+        f"On {day(as_of)}, the screen read {s['companies']:,} small companies and could score {scored_from(s)}. "
         + and_list([f"{picks[region]} {name}" for region, name in SMALL_INDEXES.items()]) + " stocks pass every check."
     )
     if g is not None and delivered is not None:
