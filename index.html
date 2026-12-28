@@ -44,8 +44,8 @@
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-button>Menu</button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
         <a href="#about">About</a>
-        <a href="#work">Case studies</a>
         <a href="#code">Code</a>
+        <a href="#work">Case studies</a>
         <a href="#approach">How I work</a>
         <a class="nav-contact" href="mailto:sswnair@gmail.com">Contact</a>
       </nav>
@@ -59,10 +59,10 @@
           <div class="opening-copy" data-opening-copy>
             <h1>Sanjay Nair, CFA</h1>
             <p class="opening-lead">I value companies, funds and deals in Excel, and I build Python tools that rerun on new market data every weekday. All of it uses real companies and real numbers.</p>
-            <div class="hero-actions"><a class="button" href="#work">See the case studies</a><a class="button secondary" href="#code">See the Python projects</a></div>
+            <div class="hero-actions"><a class="button" href="#code">See the Python projects</a><a class="button secondary" href="#work">See the case studies</a></div>
             <dl class="counters">
-              <div><dt>case studies</dt><dd data-count="cases">18</dd></div>
               <div><dt>Python projects</dt><dd data-count="projects">10</dd></div>
+              <div><dt>case studies</dt><dd data-count="cases">18</dd></div>
               <div><dt>automated tests</dt><dd data-count="tests">1,456</dd></div>
             </dl>
           </div>
@@ -172,7 +172,202 @@
       </div>
     </section>
 
-    <section class="section alt" id="work">
+    <section class="section alt" id="code">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Code</p>
+            <h2>Ten Python projects from equity research, manager research, fund operations, private markets, risk and portfolio management.</h2>
+          </div>
+          <p class="section-intro">Each project comes with tests that pin down the numbers, and a report it writes on every run. The 18 case studies below are spreadsheet models.</p>
+        </div>
+
+        <div class="code-grid">
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="global-value-screener">
+              <figcaption><!-- live:gvs-card-cap -->From 1,110 companies to the picks<!-- /live:gvs-card-cap --></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Equity research</span>
+            <h3><a href="code/global-value-screener.html">Global Value Screener</a></h3>
+            <!-- live:gvs-card-pill --><span class="verdict-pill neutral">46 stocks pass every check</span><!-- /live:gvs-card-pill -->
+            <p class="project-short">Looks for undervalued stocks in the S&amp;P 500, FTSE 100 and STOXX Europe 600 every weekday: value yields against sector peers, Piotroski and Beneish checks on the accounts, and a reverse DCF against the growth each company has delivered. Tested on every S&amp;P 500 month end since 2014.</p>
+            <p class="project-context"><span>100 tests</span><!-- live:gvs-small-card --><span>Small caps too: 93 of 2,316 pass</span><!-- /live:gvs-small-card --><a class="code-link" href="https://github.com/sswnair/global-value-screener" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+            <div class="card-metrics" role="group" aria-label="Latest screen results"><!-- live:gvs-card-metrics -->
+              <div class="card-metric"><strong>46</strong><span>Picks on December 24</span></div>
+              <div class="card-metric"><strong>808</strong><span>Companies scored, of 1,110</span></div>
+              <div class="card-metric"><strong>10.3%</strong><span>Picks a year since 2015, index 12.7%</span></div>
+            <!-- /live:gvs-card-metrics --></div>
+            </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="ucits-limit-monitor">
+              <figcaption>Largest holdings in the technology fund<span class="keyed"><i class="key tick"></i>Limit</span></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Fund compliance</span>
+            <h3><a href="code/ucits-limit-monitor.html">UCITS Limit Monitor</a></h3>
+            <!-- live:ucits-card-pill --><span class="verdict-pill caution">Apple is 22.2% of the technology fund</span><!-- /live:ucits-card-pill -->
+            <p class="project-short">Checks two real iShares UCITS ETFs against the diversification limits every business day, measures global exposure with VaR on the fund's NAV and backtests the VaR model, the kind of check a depositary runs every morning.</p>
+            <p class="project-context"><span>197 tests</span><a class="code-link" href="https://github.com/sswnair/ucits-limit-monitor" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+            <div class="card-metrics" role="group" aria-label="Latest fund results"><!-- live:ucits-card-metrics -->
+              <div class="card-metric"><strong>7.54%</strong><span>Largest issuer, CNDX, limit 20%</span></div>
+              <div class="card-metric"><strong>22.22%</strong><span>Largest issuer, IUIT, limit 35%</span></div>
+              <div class="card-metric"><strong>7</strong><span>VaR exceptions in 250 days</span></div>
+            <!-- /live:ucits-card-metrics --></div>
+            </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="case-charts" data-chart-key="clo-collateral-admin">
+              <figcaption>Par value cover above 100%, April 2025<span class="keyed"><i class="key tick"></i>Required</span></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Structured credit</span>
+            <h3><a href="code/clo-collateral-admin.html">CLO Collateral Administration</a></h3>
+            <span class="verdict-pill caution">The spread test fails, as BNY reports</span>
+            <p class="project-short">Checks the Payment Date Report BNY published as collateral administrator for a real €300m European CLO: every figure worked out again from the report&#x27;s own inputs and the deal&#x27;s terms, from the Notes&#x27; interest to each clause of the waterfall and every coverage and quality test.</p>
+            <p class="project-context"><span>112 tests</span><a class="code-link" href="https://github.com/sswnair/clo-collateral-admin" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+            <div class="card-metrics" role="group" aria-label="Check results">
+              <div class="card-metric"><strong>75 of 80</strong><span>BNY figures that agree</span></div>
+              <div class="card-metric"><strong>112.00%</strong><span>Class E par value, needs 107.86%</span></div>
+              <div class="card-metric"><strong>€5.77m</strong><span>Interest Proceeds, every clause matched</span></div>
+            </div>
+            </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="euro-curve-risk">
+              <figcaption>Change in the bond fund if rates move</figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Fixed income</span>
+            <h3><a href="code/euro-curve-risk.html">Euro Curve and Rate Risk</a></h3>
+            <!-- live:ecr-card-pill --><span class="verdict-pill caution">A 225bp rise costs the fund 13.8%</span><!-- /live:ecr-card-pill -->
+            <p class="project-short">Prices a real German government bond fund off the ECB&#x27;s euro area yield curve, checks every bond against the fund&#x27;s own price, and measures DV01, key-rate risk and the six Basel rate shocks.</p>
+            <p class="project-context"><span>301 tests</span><a class="code-link" href="https://github.com/sswnair/euro-curve-risk" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+            <div class="card-metrics" role="group" aria-label="Latest fund results"><!-- live:ecr-card-metrics -->
+              <div class="card-metric"><strong>€184k</strong><span>DV01 per basis point</span></div>
+              <div class="card-metric"><strong>7.03</strong><span>Duration, zero curve</span></div>
+              <div class="card-metric"><strong>(€36.1m)</strong><span>Rates up 225bp</span></div>
+            <!-- /live:ecr-card-metrics --></div>
+            </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="portfolio-backtest">
+              <figcaption><!-- live:pbt-card-cap -->Return since September 30, 2026<!-- /live:pbt-card-cap --></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Portfolio management</span>
+            <h3><a href="code/portfolio-backtest.html">Portfolio Construction Backtest</a></h3>
+            <!-- live:pbt-card-pill --><span class="verdict-pill caution">Equal weight beat maximum Sharpe</span><!-- /live:pbt-card-pill -->
+            <p class="project-short">Weights the 20 largest US stocks of 2009 four ways, rebalances monthly after costs, and tests each against the S&amp;P 500 and the Fama-French factors on data it was not built on. The four portfolios are now tracked daily on new prices.</p>
+            <p class="project-context"><span>116 tests</span><a class="code-link" href="https://github.com/sswnair/portfolio-backtest" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+            <div class="card-metrics" role="group" aria-label="Latest backtest results"><!-- live:pbt-card-metrics -->
+              <div class="card-metric"><strong>0.90</strong><span>Sharpe, equal weight</span></div>
+              <div class="card-metric"><strong>0.83</strong><span>Sharpe, maximum Sharpe</span></div>
+              <div class="card-metric"><strong>+4.9%</strong><span>Minimum variance since September 30</span></div>
+            <!-- /live:pbt-card-metrics --></div>
+            </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="private-credit-valuation">
+              <figcaption><!-- live:pcv-card-cap -->Change in loan prices since September 30, points<!-- /live:pcv-card-cap --></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Private credit</span>
+            <h3><a href="code/private-credit-valuation.html">Private Credit Valuation</a></h3>
+            <!-- live:pcv-card-pill --><span class="verdict-pill caution">Public spreads put the loans $224m below BXSL&#x27;s marks</span><!-- /live:pcv-card-pill -->
+            <p class="project-short">Values the first lien loans of a real BDC, Blackstone Secured Lending Fund, from its SEC filings: each loan calibrated to the fund's own mark, re-marked every business day with SOFR, Treasury and high yield spread data, and checked against the next quarter's marks.</p>
+            <p class="project-context"><span>64 tests</span><a class="code-link" href="https://github.com/sswnair/private-credit-valuation" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+            <div class="card-metrics" role="group" aria-label="Latest loan results"><!-- live:pcv-card-metrics -->
+              <div class="card-metric"><strong>95.72</strong><span>At public spreads, reported 97.70</span></div>
+              <div class="card-metric"><strong>($223.6m)</strong><span>Against BXSL&#x27;s marks</span></div>
+              <div class="card-metric"><strong>0%</strong><span>Spread moves in BXSL&#x27;s marks</span></div>
+            <!-- /live:pcv-card-metrics --></div>
+            </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="portfolio-performance">
+              <figcaption>Return a year by period<span class="keyed"><i class="key block c1"></i>Fund</span><span class="keyed"><i class="key block cx"></i>Passive</span></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Performance</span>
+            <h3><a href="code/portfolio-performance.html">Total Portfolio Performance and Attribution</a></h3>
+            <!-- live:pp-card-pill --><span class="verdict-pill neutral">Estimated −0.7% since September 30</span><!-- /live:pp-card-pill -->
+            <p class="project-short">Reads the Washington State Investment Board's own reports on its pension fund: returns against its benchmarks, where the difference came from, the managers, private equity against public markets and its share of the fund. Between reports, it estimates the fund's value every weekday.</p>
+            <p class="project-context"><span>115 tests</span><a class="code-link" href="https://github.com/sswnair/portfolio-performance" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+            <div class="card-metrics" role="group" aria-label="Latest review results"><!-- live:pp-card-metrics -->
+              <div class="card-metric"><strong>$195.0bn</strong><span>Estimate for December 24</span></div>
+              <div class="card-metric"><strong>8.3%</strong><span>Last year, passive 11.0%</span></div>
+              <div class="card-metric"><strong>0.80</strong><span>Private equity PME</span></div>
+            <!-- /live:pp-card-metrics --></div>
+            </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="lp-secondaries-pricing">
+              <figcaption>Price of a buyout fund by age in years, % of NAV</figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Private equity</span>
+            <h3><a href="code/lp-secondaries-pricing.html">LP Secondaries Pricing</a></h3>
+            <!-- live:lps-card-pill --><span class="verdict-pill neutral">Priced at 90.7% of NAV</span><!-- /live:lps-card-pill -->
+            <p class="project-short">Values the Washington State Investment Board&#x27;s buyout fund interests at secondary market prices, fund by fund: WSIB&#x27;s own reports, Jefferies&#x27; published prices and the market&#x27;s last close, with the buyer&#x27;s returns at each price and a test of past prices against what followed.</p>
+            <p class="project-context"><span>86 tests</span><a class="code-link" href="https://github.com/sswnair/lp-secondaries-pricing" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+            <div class="card-metrics" role="group" aria-label="Latest pricing results"><!-- live:lps-card-metrics -->
+              <div class="card-metric"><strong>$30.03bn</strong><span>Value on December 23</span></div>
+              <div class="card-metric"><strong>12.1%</strong><span>Buyer&#x27;s IRR at that price</span></div>
+              <div class="card-metric"><strong>113.3%</strong><span>Worth to WSIB at 7.25%</span></div>
+            <!-- /live:lps-card-metrics --></div>
+            </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="asset-allocation">
+              <figcaption><!-- live:aa-card-cap -->25 ways to split the trust since 2011<!-- /live:aa-card-cap --></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Asset allocation</span>
+            <h3><a href="code/asset-allocation.html">Asset Allocation on Live Prices</a></h3>
+            <!-- live:aa-card-pill --><span class="verdict-pill neutral">2 of 13 active rules beat the plain policy</span><!-- /live:aa-card-pill -->
+            <p class="project-short">Splits a real $25.8bn California trust 25 ways: strategic, tactical and dynamic mixes of equities, bonds, TIPS, REITs, commodities and cash, worked out again on each day&#x27;s prices. An investor can pick one by return, risk, any performance ratio or the chance of reaching a goal.</p>
+            <p class="project-context"><span>165 tests</span><a class="code-link" href="https://github.com/sswnair/asset-allocation" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+            <div class="card-metrics" role="group" aria-label="Latest allocation results"><!-- live:aa-card-metrics -->
+              <div class="card-metric"><strong>8.9%</strong><span>Highest return a year since 2011</span></div>
+              <div class="card-metric"><strong>0.58</strong><span>Best Sharpe ratio, policy 0.50</span></div>
+              <div class="card-metric"><strong>10.9%</strong><span>Smallest worst fall, policy 23.7%</span></div>
+            <!-- /live:aa-card-metrics --></div>
+            </div>
+          </article>
+          <article class="code-card charted" data-reveal>
+            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="manager-research">
+              <figcaption><!-- live:mr-card-cap -->From 374 fund names to three<!-- /live:mr-card-cap --></figcaption>
+              <div class="plot-host"></div>
+            </figure>
+            <div class="card-body">
+            <span class="project-category">Manager research</span>
+            <h3><a href="code/manager-research.html">Manager Research for a Pension Fund</a></h3>
+            <!-- live:mr-card-pill --><span class="verdict-pill neutral">No record proves skill</span><!-- /live:mr-card-pill -->
+            <p class="project-short">Runs a real £11bn pension fund&#x27;s search for a global equity manager from public documents: the screen, three due diligence reports, ratings, a Committee paper and a trade list. It also reviews the fund&#x27;s two bond managers and follows every call it makes.</p>
+            <p class="project-context"><span>200 tests</span><a class="code-link" href="https://github.com/sswnair/manager-research" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+            <div class="card-metrics" role="group" aria-label="Latest manager research results"><!-- live:mr-card-metrics -->
+              <div class="card-metric"><strong>3 of 374</strong><span>Fund names that passed the rules</span></div>
+              <div class="card-metric"><strong>−1.9</strong><span>Points against the index for past picks, all funds −1.7</span></div>
+              <div class="card-metric"><strong>1 of 2</strong><span>Calls right so far</span></div>
+            <!-- /live:mr-card-metrics --></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
       <div class="container">
         <div class="section-head">
           <div>
@@ -586,201 +781,6 @@
       </div>
     </section>
           <!-- GENERATED_PROJECTS_END -->
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="code">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Code</p>
-            <h2>Ten Python projects from equity research, manager research, fund operations, private markets, risk and portfolio management.</h2>
-          </div>
-          <p class="section-intro">The case studies are spreadsheet models. These ten are code: each comes with tests that pin down the numbers, and a report it writes on every run.</p>
-        </div>
-
-        <div class="code-grid">
-          <article class="code-card charted" data-reveal>
-            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="global-value-screener">
-              <figcaption><!-- live:gvs-card-cap -->From 1,110 companies to the picks<!-- /live:gvs-card-cap --></figcaption>
-              <div class="plot-host"></div>
-            </figure>
-            <div class="card-body">
-            <span class="project-category">Equity research</span>
-            <h3><a href="code/global-value-screener.html">Global Value Screener</a></h3>
-            <!-- live:gvs-card-pill --><span class="verdict-pill neutral">46 stocks pass every check</span><!-- /live:gvs-card-pill -->
-            <p class="project-short">Looks for undervalued stocks in the S&amp;P 500, FTSE 100 and STOXX Europe 600 every weekday: value yields against sector peers, Piotroski and Beneish checks on the accounts, and a reverse DCF against the growth each company has delivered. Tested on every S&amp;P 500 month end since 2014.</p>
-            <p class="project-context"><span>100 tests</span><!-- live:gvs-small-card --><span>Small caps too: 93 of 2,316 pass</span><!-- /live:gvs-small-card --><a class="code-link" href="https://github.com/sswnair/global-value-screener" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-            <div class="card-metrics" role="group" aria-label="Latest screen results"><!-- live:gvs-card-metrics -->
-              <div class="card-metric"><strong>46</strong><span>Picks on December 24</span></div>
-              <div class="card-metric"><strong>808</strong><span>Companies scored, of 1,110</span></div>
-              <div class="card-metric"><strong>10.3%</strong><span>Picks a year since 2015, index 12.7%</span></div>
-            <!-- /live:gvs-card-metrics --></div>
-            </div>
-          </article>
-          <article class="code-card charted" data-reveal>
-            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="ucits-limit-monitor">
-              <figcaption>Largest holdings in the technology fund<span class="keyed"><i class="key tick"></i>Limit</span></figcaption>
-              <div class="plot-host"></div>
-            </figure>
-            <div class="card-body">
-            <span class="project-category">Fund compliance</span>
-            <h3><a href="code/ucits-limit-monitor.html">UCITS Limit Monitor</a></h3>
-            <!-- live:ucits-card-pill --><span class="verdict-pill caution">Apple is 22.2% of the technology fund</span><!-- /live:ucits-card-pill -->
-            <p class="project-short">Checks two real iShares UCITS ETFs against the diversification limits every business day, measures global exposure with VaR on the fund's NAV and backtests the VaR model, the kind of check a depositary runs every morning.</p>
-            <p class="project-context"><span>197 tests</span><a class="code-link" href="https://github.com/sswnair/ucits-limit-monitor" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-            <div class="card-metrics" role="group" aria-label="Latest fund results"><!-- live:ucits-card-metrics -->
-              <div class="card-metric"><strong>7.54%</strong><span>Largest issuer, CNDX, limit 20%</span></div>
-              <div class="card-metric"><strong>22.22%</strong><span>Largest issuer, IUIT, limit 35%</span></div>
-              <div class="card-metric"><strong>7</strong><span>VaR exceptions in 250 days</span></div>
-            <!-- /live:ucits-card-metrics --></div>
-            </div>
-          </article>
-          <article class="code-card charted" data-reveal>
-            <figure class="card-chart" data-chart-from="case-charts" data-chart-key="clo-collateral-admin">
-              <figcaption>Par value cover above 100%, April 2025<span class="keyed"><i class="key tick"></i>Required</span></figcaption>
-              <div class="plot-host"></div>
-            </figure>
-            <div class="card-body">
-            <span class="project-category">Structured credit</span>
-            <h3><a href="code/clo-collateral-admin.html">CLO Collateral Administration</a></h3>
-            <span class="verdict-pill caution">The spread test fails, as BNY reports</span>
-            <p class="project-short">Checks the Payment Date Report BNY published as collateral administrator for a real €300m European CLO: every figure worked out again from the report&#x27;s own inputs and the deal&#x27;s terms, from the Notes&#x27; interest to each clause of the waterfall and every coverage and quality test.</p>
-            <p class="project-context"><span>112 tests</span><a class="code-link" href="https://github.com/sswnair/clo-collateral-admin" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-            <div class="card-metrics" role="group" aria-label="Check results">
-              <div class="card-metric"><strong>75 of 80</strong><span>BNY figures that agree</span></div>
-              <div class="card-metric"><strong>112.00%</strong><span>Class E par value, needs 107.86%</span></div>
-              <div class="card-metric"><strong>€5.77m</strong><span>Interest Proceeds, every clause matched</span></div>
-            </div>
-            </div>
-          </article>
-          <article class="code-card charted" data-reveal>
-            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="euro-curve-risk">
-              <figcaption>Change in the bond fund if rates move</figcaption>
-              <div class="plot-host"></div>
-            </figure>
-            <div class="card-body">
-            <span class="project-category">Fixed income</span>
-            <h3><a href="code/euro-curve-risk.html">Euro Curve and Rate Risk</a></h3>
-            <!-- live:ecr-card-pill --><span class="verdict-pill caution">A 225bp rise costs the fund 13.8%</span><!-- /live:ecr-card-pill -->
-            <p class="project-short">Prices a real German government bond fund off the ECB&#x27;s euro area yield curve, checks every bond against the fund&#x27;s own price, and measures DV01, key-rate risk and the six Basel rate shocks.</p>
-            <p class="project-context"><span>301 tests</span><a class="code-link" href="https://github.com/sswnair/euro-curve-risk" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-            <div class="card-metrics" role="group" aria-label="Latest fund results"><!-- live:ecr-card-metrics -->
-              <div class="card-metric"><strong>€184k</strong><span>DV01 per basis point</span></div>
-              <div class="card-metric"><strong>7.03</strong><span>Duration, zero curve</span></div>
-              <div class="card-metric"><strong>(€36.1m)</strong><span>Rates up 225bp</span></div>
-            <!-- /live:ecr-card-metrics --></div>
-            </div>
-          </article>
-          <article class="code-card charted" data-reveal>
-            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="portfolio-backtest">
-              <figcaption><!-- live:pbt-card-cap -->Return since September 30, 2026<!-- /live:pbt-card-cap --></figcaption>
-              <div class="plot-host"></div>
-            </figure>
-            <div class="card-body">
-            <span class="project-category">Portfolio management</span>
-            <h3><a href="code/portfolio-backtest.html">Portfolio Construction Backtest</a></h3>
-            <!-- live:pbt-card-pill --><span class="verdict-pill caution">Equal weight beat maximum Sharpe</span><!-- /live:pbt-card-pill -->
-            <p class="project-short">Weights the 20 largest US stocks of 2009 four ways, rebalances monthly after costs, and tests each against the S&amp;P 500 and the Fama-French factors on data it was not built on. The four portfolios are now tracked daily on new prices.</p>
-            <p class="project-context"><span>116 tests</span><a class="code-link" href="https://github.com/sswnair/portfolio-backtest" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-            <div class="card-metrics" role="group" aria-label="Latest backtest results"><!-- live:pbt-card-metrics -->
-              <div class="card-metric"><strong>0.90</strong><span>Sharpe, equal weight</span></div>
-              <div class="card-metric"><strong>0.83</strong><span>Sharpe, maximum Sharpe</span></div>
-              <div class="card-metric"><strong>+4.9%</strong><span>Minimum variance since September 30</span></div>
-            <!-- /live:pbt-card-metrics --></div>
-            </div>
-          </article>
-          <article class="code-card charted" data-reveal>
-            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="private-credit-valuation">
-              <figcaption><!-- live:pcv-card-cap -->Change in loan prices since September 30, points<!-- /live:pcv-card-cap --></figcaption>
-              <div class="plot-host"></div>
-            </figure>
-            <div class="card-body">
-            <span class="project-category">Private credit</span>
-            <h3><a href="code/private-credit-valuation.html">Private Credit Valuation</a></h3>
-            <!-- live:pcv-card-pill --><span class="verdict-pill caution">Public spreads put the loans $224m below BXSL&#x27;s marks</span><!-- /live:pcv-card-pill -->
-            <p class="project-short">Values the first lien loans of a real BDC, Blackstone Secured Lending Fund, from its SEC filings: each loan calibrated to the fund's own mark, re-marked every business day with SOFR, Treasury and high yield spread data, and checked against the next quarter's marks.</p>
-            <p class="project-context"><span>64 tests</span><a class="code-link" href="https://github.com/sswnair/private-credit-valuation" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-            <div class="card-metrics" role="group" aria-label="Latest loan results"><!-- live:pcv-card-metrics -->
-              <div class="card-metric"><strong>95.72</strong><span>At public spreads, reported 97.70</span></div>
-              <div class="card-metric"><strong>($223.6m)</strong><span>Against BXSL&#x27;s marks</span></div>
-              <div class="card-metric"><strong>0%</strong><span>Spread moves in BXSL&#x27;s marks</span></div>
-            <!-- /live:pcv-card-metrics --></div>
-            </div>
-          </article>
-          <article class="code-card charted" data-reveal>
-            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="portfolio-performance">
-              <figcaption>Return a year by period<span class="keyed"><i class="key block c1"></i>Fund</span><span class="keyed"><i class="key block cx"></i>Passive</span></figcaption>
-              <div class="plot-host"></div>
-            </figure>
-            <div class="card-body">
-            <span class="project-category">Performance</span>
-            <h3><a href="code/portfolio-performance.html">Total Portfolio Performance and Attribution</a></h3>
-            <!-- live:pp-card-pill --><span class="verdict-pill neutral">Estimated −0.7% since September 30</span><!-- /live:pp-card-pill -->
-            <p class="project-short">Reads the Washington State Investment Board's own reports on its pension fund: returns against its benchmarks, where the difference came from, the managers, private equity against public markets and its share of the fund. Between reports, it estimates the fund's value every weekday.</p>
-            <p class="project-context"><span>115 tests</span><a class="code-link" href="https://github.com/sswnair/portfolio-performance" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-            <div class="card-metrics" role="group" aria-label="Latest review results"><!-- live:pp-card-metrics -->
-              <div class="card-metric"><strong>$195.0bn</strong><span>Estimate for December 24</span></div>
-              <div class="card-metric"><strong>8.3%</strong><span>Last year, passive 11.0%</span></div>
-              <div class="card-metric"><strong>0.80</strong><span>Private equity PME</span></div>
-            <!-- /live:pp-card-metrics --></div>
-            </div>
-          </article>
-          <article class="code-card charted" data-reveal>
-            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="lp-secondaries-pricing">
-              <figcaption>Price of a buyout fund by age in years, % of NAV</figcaption>
-              <div class="plot-host"></div>
-            </figure>
-            <div class="card-body">
-            <span class="project-category">Private equity</span>
-            <h3><a href="code/lp-secondaries-pricing.html">LP Secondaries Pricing</a></h3>
-            <!-- live:lps-card-pill --><span class="verdict-pill neutral">Priced at 90.7% of NAV</span><!-- /live:lps-card-pill -->
-            <p class="project-short">Values the Washington State Investment Board&#x27;s buyout fund interests at secondary market prices, fund by fund: WSIB&#x27;s own reports, Jefferies&#x27; published prices and the market&#x27;s last close, with the buyer&#x27;s returns at each price and a test of past prices against what followed.</p>
-            <p class="project-context"><span>86 tests</span><a class="code-link" href="https://github.com/sswnair/lp-secondaries-pricing" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-            <div class="card-metrics" role="group" aria-label="Latest pricing results"><!-- live:lps-card-metrics -->
-              <div class="card-metric"><strong>$30.03bn</strong><span>Value on December 23</span></div>
-              <div class="card-metric"><strong>12.1%</strong><span>Buyer&#x27;s IRR at that price</span></div>
-              <div class="card-metric"><strong>113.3%</strong><span>Worth to WSIB at 7.25%</span></div>
-            <!-- /live:lps-card-metrics --></div>
-            </div>
-          </article>
-          <article class="code-card charted" data-reveal>
-            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="asset-allocation">
-              <figcaption><!-- live:aa-card-cap -->25 ways to split the trust since 2011<!-- /live:aa-card-cap --></figcaption>
-              <div class="plot-host"></div>
-            </figure>
-            <div class="card-body">
-            <span class="project-category">Asset allocation</span>
-            <h3><a href="code/asset-allocation.html">Asset Allocation on Live Prices</a></h3>
-            <!-- live:aa-card-pill --><span class="verdict-pill neutral">2 of 13 active rules beat the plain policy</span><!-- /live:aa-card-pill -->
-            <p class="project-short">Splits a real $25.8bn California trust 25 ways: strategic, tactical and dynamic mixes of equities, bonds, TIPS, REITs, commodities and cash, worked out again on each day&#x27;s prices. An investor can pick one by return, risk, any performance ratio or the chance of reaching a goal.</p>
-            <p class="project-context"><span>165 tests</span><a class="code-link" href="https://github.com/sswnair/asset-allocation" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-            <div class="card-metrics" role="group" aria-label="Latest allocation results"><!-- live:aa-card-metrics -->
-              <div class="card-metric"><strong>8.9%</strong><span>Highest return a year since 2011</span></div>
-              <div class="card-metric"><strong>0.58</strong><span>Best Sharpe ratio, policy 0.50</span></div>
-              <div class="card-metric"><strong>10.9%</strong><span>Smallest worst fall, policy 23.7%</span></div>
-            <!-- /live:aa-card-metrics --></div>
-            </div>
-          </article>
-          <article class="code-card charted" data-reveal>
-            <figure class="card-chart" data-chart-from="code-charts" data-chart-key="manager-research">
-              <figcaption><!-- live:mr-card-cap -->From 374 fund names to three<!-- /live:mr-card-cap --></figcaption>
-              <div class="plot-host"></div>
-            </figure>
-            <div class="card-body">
-            <span class="project-category">Manager research</span>
-            <h3><a href="code/manager-research.html">Manager Research for a Pension Fund</a></h3>
-            <!-- live:mr-card-pill --><span class="verdict-pill neutral">No record proves skill</span><!-- /live:mr-card-pill -->
-            <p class="project-short">Runs a real £11bn pension fund&#x27;s search for a global equity manager from public documents: the screen, three due diligence reports, ratings, a Committee paper and a trade list. It also reviews the fund&#x27;s two bond managers and follows every call it makes.</p>
-            <p class="project-context"><span>200 tests</span><a class="code-link" href="https://github.com/sswnair/manager-research" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-            <div class="card-metrics" role="group" aria-label="Latest manager research results"><!-- live:mr-card-metrics -->
-              <div class="card-metric"><strong>3 of 374</strong><span>Fund names that passed the rules</span></div>
-              <div class="card-metric"><strong>−1.9</strong><span>Points against the index for past picks, all funds −1.7</span></div>
-              <div class="card-metric"><strong>1 of 2</strong><span>Calls right so far</span></div>
-            <!-- /live:mr-card-metrics --></div>
-            </div>
-          </article>
         </div>
       </div>
     </section>

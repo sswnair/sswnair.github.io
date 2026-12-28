@@ -1183,6 +1183,7 @@ h4 { font-size: 25px; }
   .hero { padding: 66px 0 58px; }
   .hero-grid { grid-template-columns: 1fr; }
   h1 { font-size: 48px; }
+  html { scroll-padding-top: 18px; }
   .section { padding: 70px 0; }
   .section-head { align-items: start; flex-direction: column; }
   .project-groups { gap: 38px; }
