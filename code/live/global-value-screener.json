@@ -1,9 +1,11 @@
 {
   "as_of": "2026-12-24",
   "companies": 1110,
-  "scored": 808,
+  "scored": 1061,
+  "from_yahoo": 239,
   "picks": {
     "S&P 500": [
+      "BAC",
       "ACN",
       "CRM",
       "BMY",
@@ -15,7 +17,6 @@
       "INTU",
       "HPE",
       "ACGL",
-      "DHI",
       "MTB",
       "CTSH",
       "CFG",
@@ -25,121 +26,155 @@
       "SNA",
       "LDOS",
       "KEY",
-      "TXT",
+      "SWK",
       "EG",
       "DECK",
       "CPT",
+      "UHS",
       "LULU",
       "APTV",
       "AOS",
       "MGM"
     ],
     "FTSE 100": [
+      "GSK",
       "NWG",
       "HLN",
+      "PRU",
       "IAG",
-      "ICG",
+      "SN.",
+      "SBRY",
       "JD."
     ],
     "STOXX Europe 600": [
+      "GSK",
       "NWG",
       "HLN",
+      "PRU",
+      "SAN",
+      "DTE",
       "BNP",
       "IAG",
+      "SN.",
+      "DHL",
+      "DBK",
       "GLE",
       "AD",
+      "SBRY",
       "ERIC B",
-      "ICG",
+      "MBG",
+      "CAP",
+      "RYA",
+      "FRE",
       "ACA",
+      "BAMI",
+      "EN",
+      "VNA",
+      "AGS",
+      "FGR",
+      "RXL",
+      "SCR",
       "ELIS",
       "SBMO",
+      "ADEN",
+      "VALMT",
       "NEX",
-      "INCH",
+      "LEG",
+      "FNTN",
+      "ACP",
       "ALO",
+      "RUI",
+      "TUI1",
       "GRF",
-      "BWY"
+      "SOP",
+      "PAF",
+      "BKW",
+      "GBF"
     ]
   },
   "coverage": {
     "S&P 500": {
       "companies": 500,
-      "scored": 463,
-      "weight_scored": 0.9341339347738445,
-      "picks": 29
+      "scored": 464,
+      "from_yahoo": 0,
+      "weight_scored": 0.9347432106435669,
+      "picks": 30
     },
     "FTSE 100": {
       "companies": 101,
-      "scored": 87,
-      "weight_scored": 0.9623215273656361,
-      "picks": 5
+      "scored": 93,
+      "from_yahoo": 5,
+      "weight_scored": 0.972388520616016,
+      "picks": 8
     },
     "STOXX Europe 600": {
       "companies": 600,
-      "scored": 342,
-      "weight_scored": 0.6306969206452785,
-      "picks": 16
+      "scored": 593,
+      "from_yahoo": 238,
+      "weight_scored": 0.9940602960638925,
+      "picks": 43
     }
   },
   "regions": {
     "US": {
-      "scored": 463,
-      "cheap": 54,
+      "scored": 464,
+      "cheap": 53,
       "sound": 41,
-      "picks": 29,
-      "growth_failed": 6,
-      "growth_unchecked": 6,
+      "picks": 30,
+      "growth_failed": 7,
+      "growth_unchecked": 4,
       "growth_checked": 22,
-      "median_implied_growth": -0.04744093326927094,
-      "median_revenue_cagr": 0.05235115187435879,
+      "median_implied_growth": -0.050870167857799534,
+      "median_revenue_cagr": 0.056602857402150986,
       "largest_gaps": [
         {
           "name": "Intuit",
           "ticker": "INTU",
-          "implied_growth": -0.06752231208990857,
+          "implied_growth": -0.06714773794909525,
           "revenue_cagr": 0.14286998540558393
         },
         {
           "name": "Lululemon Athletica",
           "ticker": "LULU",
-          "implied_growth": -0.09928464133774145,
+          "implied_growth": -0.09893154136720766,
           "revenue_cagr": 0.11034694078962404
         },
         {
           "name": "Deckers Outdoor",
           "ticker": "DECK",
-          "implied_growth": -0.06247576215134722,
+          "implied_growth": -0.06210528060282055,
           "revenue_cagr": 0.1469097911350663
         }
       ]
     },
     "Europe": {
-      "scored": 345,
-      "cheap": 43,
-      "sound": 34,
-      "picks": 17,
-      "growth_failed": 4,
-      "growth_unchecked": 13,
-      "growth_checked": 13,
-      "median_implied_growth": -0.0737544212269003,
-      "median_revenue_cagr": 0.05113590711111815,
+      "scored": 597,
+      "cheap": 74,
+      "sound": 61,
+      "picks": 44,
+      "growth_failed": 9,
+      "growth_unchecked": 8,
+      "growth_checked": 33,
+      "median_implied_growth": -0.07991601084419767,
+      "median_revenue_cagr": 0.022319470231733085,
       "largest_gaps": [
         {
-          "name": "ICG",
-          "ticker": "ICG",
-          "implied_growth": -0.11286287546206472,
-          "revenue_cagr": 0.17477031999860082
+          "name": "Pan African Resources",
+          "ticker": "PAF",
+          "implied_growth": -0.10573079907243331,
+          "revenue_cagr": 0.5347628759681538
         },
         {
-          "name": "SBM Offshore",
-          "ticker": "SBMO",
-          "implied_growth": -0.1617713367953488,
-          "revenue_cagr": 0.06310299019789789
+          "name": "TUI",
+          "ticker": "TUI1",
+          "implied_growth": -0.2477470182070524,
+          "revenue_cagr": 0.13480942311933575
         },
         {
-          "name": "JD Sports Fashion",
-          "ticker": "JD.",
-          "implied_growth": -0.14167735617874885,
-          "revenue_cagr": 0.07738045446645492
+          "name": "Eiffage",
+          "ticker": "FGR",
+          "implied_growth": -0.19161046975155285,
+          "revenue_cagr": 0.07740987962191626
         }
       ]
     }
@@ -149,9 +184,9 @@
     "sec": "2026-12-22",
     "esef": "2026-12-17",
     "prices": "2026-11-30",
-    "fx": "2026-12-25",
+    "fx": "2026-12-29",
     "yields": {
-      "USD": "2026-12-22",
+      "USD": "2026-12-24",
       "EUR": "2026-11-01",
       "GBP": "2026-11-01",
       "CHF": "2026-11-01",
@@ -161,17 +196,18 @@
       "PLN": "2026-11-01"
     },
     "erp": "2026-12-01",
-    "country_risk": "2026-07-01"
+    "country_risk": "2026-07-01",
+    "yahoo_accounts": "2026-12-29"
   },
   "backtest": {
     "months": 143,
     "start": "2015-01",
     "end": "2026-11",
-    "picks_annual": 0.10256415556547926,
-    "scored_annual": 0.11473831075238317,
-    "value_annual": 0.10639151489411858,
+    "picks_annual": 0.09601923010982216,
+    "scored_annual": 0.11463824785866783,
+    "value_annual": 0.10243873858701447,
     "index_annual": 0.12695096707711917,
-    "ic": -0.0040837043501235374,
-    "ic_t": -0.30965067676349983
+    "ic": -0.0032175404531358683,
+    "ic_t": -0.24825784499702935
   }
 }

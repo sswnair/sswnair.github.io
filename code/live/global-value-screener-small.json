@@ -1,7 +1,8 @@
 {
   "as_of": "2026-12-24",
   "companies": 2844,
-  "scored": 2316,
+  "scored": 2636,
+  "from_yahoo": 335,
   "picks": {
     "Russell 2000": [
       "PBF",
@@ -69,139 +70,170 @@
       "LCUT",
       "LOVE",
       "EGAN",
-      "TOYO",
       "FGBI",
       "DLTH"
     ],
     "FTSE SmallCap": [
-      "FUTR"
+      "FUTR",
+      "VTY"
     ],
     "MSCI Europe Small Cap": [
-      "ATE",
+      "LEG",
+      "TUI1",
       "SOP",
       "BAVA",
+      "GRF",
+      "GBF",
       "OSB",
       "GFTU",
       "JD.",
       "LIGHT",
       "HAUTO",
       "WAWI",
-      "PFD",
+      "KRN",
+      "JET2",
       "CURY",
       "FGP",
+      "AT1",
       "IPS",
+      "DRW3",
       "AKSO",
       "BETS B",
+      "PROX",
+      "JUN3",
+      "SHUR",
       "LIAB",
       "GEN",
       "NAS",
       "SNI",
+      "INH",
+      "OPM",
       "STG",
+      "KTN",
+      "SES",
       "TTALO",
+      "WAC",
       "CPI",
+      "NWL",
+      "PAL",
+      "COK",
+      "AEP",
+      "BAR",
+      "GYC",
       "GLO",
-      "ARIS"
+      "ARIS",
+      "MTU",
+      "VTY"
     ]
   },
   "coverage": {
     "Russell 2000": {
       "companies": 1951,
       "scored": 1763,
+      "from_yahoo": 0,
       "weight_scored": 0.9354377496988316,
-      "picks": 68
+      "picks": 67
     },
     "FTSE SmallCap": {
       "companies": 82,
-      "scored": 64,
-      "weight_scored": 0.7311365582393179,
-      "picks": 1
+      "scored": 79,
+      "from_yahoo": 15,
+      "weight_scored": 0.9377457022686,
+      "picks": 2
     },
     "MSCI Europe Small Cap": {
       "companies": 811,
-      "scored": 489,
-      "weight_scored": 0.6066831348523266,
-      "picks": 24
+      "scored": 794,
+      "from_yahoo": 320,
+      "weight_scored": 0.9757421112281027,
+      "picks": 46
     }
   },
   "regions": {
     "US": {
       "scored": 1763,
-      "cheap": 132,
-      "sound": 93,
-      "picks": 68,
+      "cheap": 131,
+      "sound": 92,
+      "picks": 67,
       "growth_failed": 11,
       "growth_unchecked": 14,
-      "growth_checked": 49,
-      "median_implied_growth": -0.1287087682066872,
-      "median_revenue_cagr": 0.01710081620521975,
+      "growth_checked": 48,
+      "median_implied_growth": -0.12593767155305938,
+      "median_revenue_cagr": 0.016717067171259314,
       "largest_gaps": [
-        {
-          "name": "Toyo Ltd",
-          "ticker": "TOYO",
-          "implied_growth": -0.2120683533827589,
-          "revenue_cagr": 1.6175502253747083
-        },
         {
           "name": "Nutex Health",
           "ticker": "NUTX",
-          "implied_growth": -0.15985734939162408,
+          "implied_growth": -0.15962035162958363,
           "revenue_cagr": 0.5862418819760218
         },
         {
           "name": "ANI Pharmaceuticals",
           "ticker": "ANIP",
-          "implied_growth": -0.11863207684430123,
+          "implied_growth": -0.11824816855493098,
           "revenue_cagr": 0.40812626154985066
+        },
+        {
+          "name": "Nurix Therapeutics",
+          "ticker": "NRIX",
+          "implied_growth": -0.20067190167120985,
+          "revenue_cagr": 0.2954727940875317
         }
       ]
     },
     "UK": {
-      "scored": 64,
-      "cheap": 3,
-      "sound": 2,
-      "picks": 1,
+      "scored": 79,
+      "cheap": 5,
+      "sound": 3,
+      "picks": 2,
       "growth_failed": 1,
       "growth_unchecked": 0,
-      "growth_checked": 1,
-      "median_implied_growth": -0.13687766698237722,
-      "median_revenue_cagr": -0.0360988511636503,
+      "growth_checked": 2,
+      "median_implied_growth": -0.26733073895175274,
+      "median_revenue_cagr": 0.028202342461441432,
       "largest_gaps": [
+        {
+          "name": "Vistry Group",
+          "ticker": "VTY",
+          "implied_growth": -0.3977839088721816,
+          "revenue_cagr": 0.09250353608653317
+        },
         {
           "name": "Future plc",
           "ticker": "FUTR",
-          "implied_growth": -0.13687766698237722,
+          "implied_growth": -0.1368775690313238,
           "revenue_cagr": -0.0360988511636503
         }
       ]
     },
     "Europe": {
-      "scored": 489,
-      "cheap": 52,
-      "sound": 45,
-      "picks": 24,
-      "growth_failed": 2,
-      "growth_unchecked": 19,
-      "growth_checked": 22,
-      "median_implied_growth": -0.10163585933092395,
-      "median_revenue_cagr": 0.028867005090862596,
+      "scored": 794,
+      "cheap": 81,
+      "sound": 64,
+      "picks": 46,
+      "growth_failed": 3,
+      "growth_unchecked": 15,
+      "growth_checked": 40,
+      "median_implied_growth": -0.12460086540492714,
+      "median_revenue_cagr": 0.04160215728957595,
       "largest_gaps": [
+        {
+          "name": "Newprinces",
+          "ticker": "NWL",
+          "implied_growth": -0.31536970299088496,
+          "revenue_cagr": 0.5866074123865928
+        },
+        {
+          "name": "Vistry Group",
+          "ticker": "VTY",
+          "implied_growth": -0.39671688517311837,
+          "revenue_cagr": 0.09250353608653317
+        },
         {
           "name": "Aker Solutions",
           "ticker": "AKSO",
-          "implied_growth": -0.16929666348873929,
+          "implied_growth": -0.1692970499183731,
           "revenue_cagr": 0.31584063997856604
-        },
-        {
-          "name": "Norwegian Air Shuttle",
-          "ticker": "NAS",
-          "implied_growth": -0.18490071612656875,
-          "revenue_cagr": 0.258889707594099
-        },
-        {
-          "name": "Bavarian Nordic",
-          "ticker": "BAVA",
-          "implied_growth": -0.09523866606251338,
-          "revenue_cagr": 0.2560684892608869
         }
       ]
     }
@@ -211,9 +243,9 @@
     "sec": "2026-12-23",
     "esef": "2026-12-17",
     "prices": "2026-11-30",
-    "fx": "2026-12-27",
+    "fx": "2026-12-29",
     "yields": {
-      "USD": "2026-12-22",
+      "USD": "2026-12-24",
       "EUR": "2026-11-01",
       "GBP": "2026-11-01",
       "CHF": "2026-11-01",
@@ -223,7 +255,8 @@
       "PLN": "2026-11-01"
     },
     "erp": "2026-12-01",
-    "country_risk": "2026-07-01"
+    "country_risk": "2026-07-01",
+    "yahoo_accounts": "2026-12-29"
   },
   "investment_trusts": 61
 }

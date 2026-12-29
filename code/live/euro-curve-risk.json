@@ -1,77 +1,77 @@
 {
   "fund": "iShares Germany Govt Bond UCITS ETF",
   "curve": "ECB AAA euro area government bond curve",
-  "valuation_date": "2026-12-23",
+  "valuation_date": "2026-12-24",
   "holdings_date": "2026-12-24",
   "bonds": 66,
   "nominal": 287838500.0,
-  "market_value": 261991722.21618202,
+  "market_value": 262007109.41837534,
   "other_value": 277202.84,
-  "yield": 0.0322142983915729,
-  "dv01": 184296.2394596389,
-  "duration": 7.034429862923957,
+  "yield": 0.032222893024595335,
+  "dv01": 184242.78891542953,
+  "duration": 7.031976701869908,
   "zero_rates": {
-    "2y": 3.026664969038309,
-    "10y": 3.295330108144889,
-    "30y": 3.6782080684770255
+    "2y": 3.022014545916172,
+    "10y": 3.2999501532251028,
+    "30y": 3.673430142980835
   },
   "ten_year_change_bp": {
-    "1m": -2.557679826586723,
-    "1y": 33.434014903292386
+    "1m": -1.2130803530848056,
+    "1y": 33.589811664028346
   },
   "key_rate_dv01": {
-    "1Y": 3456.500479199368,
-    "2Y": 7007.636632590263,
-    "3Y": 14719.880133412209,
-    "5Y": 20249.726758200748,
-    "7Y": 27637.03784339451,
-    "10Y": 31156.897898775194,
-    "15Y": 19914.15197874701,
-    "20Y": 34590.14071770575,
-    "30Y": 25564.229344157582
+    "1Y": 3467.2220888032384,
+    "2Y": 6997.664124469217,
+    "3Y": 14720.697921256895,
+    "5Y": 20233.294935619204,
+    "7Y": 27636.898626510567,
+    "10Y": 31126.742875591593,
+    "15Y": 19909.035908350095,
+    "20Y": 34595.249488721405,
+    "30Y": 25555.94526834123
   },
   "scenarios": [
     {
       "name": "parallel up",
       "label": "Parallel up",
-      "pnl": -36092157.31308691,
-      "pnl_pct": -0.13776067811526324,
-      "estimate": -41466645.40189109
+      "pnl": -36081519.226629384,
+      "pnl_pct": -0.13771198539889268,
+      "estimate": -41454619.02847428
     },
     {
       "name": "parallel down",
       "label": "Parallel down",
-      "pnl": 48586709.345477745,
-      "pnl_pct": 0.18545131477622223,
-      "estimate": 41466645.40189109
+      "pnl": 48572903.78630625,
+      "pnl_pct": 0.1853877320128157,
+      "estimate": 41454619.02847428
     },
     {
       "name": "steepener",
       "label": "Steepener",
-      "pnl": -19279442.42319773,
-      "pnl_pct": -0.07358798308631039,
-      "estimate": -21855921.80304657
+      "pnl": -19272164.82345505,
+      "pnl_pct": -0.07355588505303146,
+      "estimate": -21848179.311608065
     },
     {
       "name": "flattener",
       "label": "Flattener",
-      "pnl": 12801262.654132767,
-      "pnl_pct": 0.04886132487640135,
-      "estimate": 11006445.300509958
+      "pnl": 12796266.42142274,
+      "pnl_pct": 0.048839386266383886,
+      "estimate": 11001875.266388219
     },
     {
       "name": "short up",
       "label": "Short rates up",
-      "pnl": -9263608.977215046,
-      "pnl_pct": -0.035358403306999124,
-      "estimate": -9720461.549602963
+      "pnl": -9262173.789981669,
+      "pnl_pct": -0.03535084910689101,
+      "estimate": -9718848.02186497
     },
     {
       "name": "short down",
       "label": "Short rates down",
-      "pnl": 9666542.110211829,
-      "pnl_pct": 0.03689636461962526,
-      "estimate": 9720461.549602963
+      "pnl": 9664998.726738278,
+      "pnl_pct": 0.03688830714629625,
+      "estimate": 9718848.02186497
     }
   ],
   "worst": "parallel up",
@@ -89,12 +89,12 @@
     {
       "name": "Refit to the published zero rates",
       "status": "ok",
-      "detail": "Root mean squared error 0.270bp over 12 maturities, with tau1 0.9 and tau2 16 years against the published 0.962 and 15.802."
+      "detail": "Root mean squared error 0.251bp over 12 maturities, with tau1 1 and tau2 15.5 years against the published 0.958 and 15.734."
     },
     {
       "name": "A curve for every TARGET business day",
       "status": "ok",
-      "detail": "No gaps from Nov 24, 2025 to Dec 23, 2026."
+      "detail": "No gaps from Nov 28, 2025 to Dec 24, 2026."
     },
     {
       "name": "One-day moves over 15bp",
@@ -103,46 +103,46 @@
     },
     {
       "name": "Prices and curve are for the same day",
-      "status": "warning",
-      "detail": "The holdings are for Dec 24, 2026 but the latest curve is for Dec 23, 2026, so the spreads include any move in rates between the two. Download again once the ECB has published the curve."
+      "status": "ok",
+      "detail": "Both are for Dec 24, 2026."
     },
     {
       "name": "Accrued interest matches the holdings file",
-      "status": "warning",
-      "detail": "DBR 6.25 01/30 is 0.0206 per 100 out. Check its coupon dates."
+      "status": "ok",
+      "detail": "Within 0.0096 per 100 for all 66 bonds, 10 of them with a long first coupon still to come. The largest gap is on DBR 5.63 01/28."
     },
     {
       "name": "Durations match the holdings file",
       "status": "ok",
-      "detail": "On average 0.007 years apart and never more than 0.019, on DBR 2.9 08/56, with both measured against zero rates compounded twice a year."
+      "detail": "On average 0.005 years apart and never more than 0.020, on DBR 2.9 08/56, with both measured against zero rates compounded twice a year."
     },
     {
       "name": "Every bond within 10bp of the curve",
       "status": "ok",
-      "detail": "Spreads run from -7.6bp on DBR 0 11/28 to +3.9bp on DBR 5.63 01/28."
+      "detail": "Spreads run from -6.9bp on DBR 0 05/36 to +3.5bp on DBR 2.9 08/56."
     },
     {
       "name": "Key rates add up",
       "status": "ok",
-      "detail": "Key-rate DV01s add up to EUR 184,296 against EUR 184,296 for a parallel move, a gap of less than 0.01%."
+      "detail": "Key-rate DV01s add up to EUR 184,243 against EUR 184,243 for a parallel move, a gap of less than 0.01%."
     },
     {
       "name": "Yields reprice the bonds",
       "status": "ok",
-      "detail": "The largest difference between a bond's curve price and its price from its yield is 4.86e-11 per 100."
+      "detail": "The largest difference between a bond's curve price and its price from its yield is 4.74e-11 per 100."
     }
   ],
   "market": {
     "quoted_market_value": 262008291.77,
-    "curve_market_value": 261799215.26959008,
-    "price_gap_rms": 0.21610122675938412,
-    "spread_min_bp": -7.580089994720684,
-    "spread_min_bond": "DBR 0 11/28",
-    "spread_max_bp": 3.9013803138638146,
-    "spread_max_bond": "DBR 5.63 01/28",
-    "accrued_gap_max": 0.02064325784193155,
-    "duration_gap_mean": 0.007301565048039451,
-    "duration_gap_max": 0.01894959970961807,
+    "curve_market_value": 261818315.96309456,
+    "price_gap_rms": 0.2276851071152817,
+    "spread_min_bp": -6.916767106759264,
+    "spread_min_bond": "DBR 0 05/36",
+    "spread_max_bp": 3.476120571237371,
+    "spread_max_bond": "DBR 2.9 08/56",
+    "accrued_gap_max": 0.009586585582469276,
+    "duration_gap_mean": 0.005368809228022935,
+    "duration_gap_max": 0.019909072240370307,
     "long_first_coupons": 10,
     "twin_pairs": 8,
     "twins_green_richer": 7
