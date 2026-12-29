@@ -1650,7 +1650,7 @@ def strip_items(live: dict[str, dict]) -> str:
 
     items = (
         ("euro-curve-risk", lambda s: ("Euro 10-year yield", f"{s['zero_rates']['10y']:.2f}%")),
-        ("global-value-screener", lambda s: ("Stocks that pass every check", f"{sum(r['picks'] for r in s['regions'].values())} of {s['scored']}")),
+        ("global-value-screener", lambda s: ("Stocks that pass every check", f"{sum(r['picks'] for r in s['regions'].values())} of {s['scored']:,}")),
         ("portfolio-backtest", weighting),
         ("portfolio-performance", lambda s: ("Washington's pension fund, estimate", usd_bn(s["estimate"]["value"]))),
         ("lp-secondaries-pricing", lambda s: ("Buyout funds on the secondary market", f"{pct(s['value'], 1)} of NAV")),
