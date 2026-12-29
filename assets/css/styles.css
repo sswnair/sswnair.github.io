@@ -774,7 +774,9 @@ h4 { font-size: 25px; }
 }
 
 .credential strong { display: block; color: var(--gold); font-size: 14px; }
-.credential span { color: rgba(255,255,255,0.65); font-size: 12px; }
+.credential span { display: block; margin-top: 4px; color: rgba(255,255,255,0.65); font-size: 12px; line-height: 1.5; }
+.credential .credential-mark { margin: 0 0 11px; color: var(--gold); }
+.credential-mark svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .experience-list {
   display: grid;
