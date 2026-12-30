@@ -1,32 +1,32 @@
 {
   "asset-allocation": {
-    "last_updated": "2026-12-29"
+    "last_updated": "2026-12-30"
   },
   "euro-curve-risk": {
-    "last_updated": "2026-12-29"
+    "last_updated": "2026-12-30"
   },
   "global-value-screener": {
-    "last_updated": "2026-12-29"
+    "last_updated": "2026-12-30"
   },
   "global-value-screener-small": {
-    "last_updated": "2026-12-29"
+    "last_updated": "2026-12-30"
   },
   "lp-secondaries-pricing": {
-    "last_updated": "2026-12-29"
+    "last_updated": "2026-12-30"
   },
   "manager-research": {
-    "last_updated": "2026-12-29"
+    "last_updated": "2026-12-30"
   },
   "portfolio-backtest": {
-    "last_updated": "2026-12-25"
+    "last_updated": "2026-12-30"
   },
   "portfolio-performance": {
-    "last_updated": "2026-12-29"
+    "last_updated": "2026-12-30"
   },
   "private-credit-valuation": {
-    "last_updated": "2026-12-29"
+    "last_updated": "2026-12-30"
   },
   "ucits-limit-monitor": {
-    "last_updated": "2026-12-29"
+    "last_updated": "2026-12-30"
   }
 }
