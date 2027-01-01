@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "companies": 1110,
   "scored": 1062,
-  "from_yahoo": 240,
+  "from_yahoo": 239,
   "picks": {
     "S&P 500": [
       "BAC",
@@ -22,12 +22,14 @@
       "CFG",
       "RF",
       "EXE",
+      "SNA",
       "LDOS",
       "KEY",
+      "SWK",
       "EG",
       "LULU",
-      "CPT",
       "DECK",
+      "CPT",
       "APTV",
       "AOS",
       "MGM"
@@ -49,7 +51,6 @@
       "SAN",
       "BNP",
       "IAG",
-      "DHL",
       "DBK",
       "GLE",
       "AD",
@@ -64,6 +65,8 @@
       "EN",
       "AGS",
       "FGR",
+      "RXL",
+      "SCR",
       "SBMO",
       "ELIS",
       "ADEN",
@@ -84,96 +87,96 @@
       "companies": 500,
       "scored": 464,
       "from_yahoo": 0,
-      "weight_scored": 0.9342785993891451,
-      "picks": 26
+      "weight_scored": 0.9342338142799848,
+      "picks": 28
     },
     "FTSE 100": {
       "companies": 101,
       "scored": 93,
       "from_yahoo": 5,
-      "weight_scored": 0.9723913636957116,
+      "weight_scored": 0.9724611978343877,
       "picks": 7
     },
     "STOXX Europe 600": {
       "companies": 600,
       "scored": 594,
-      "from_yahoo": 239,
-      "weight_scored": 0.9953196894191019,
-      "picks": 35
+      "from_yahoo": 238,
+      "weight_scored": 0.9953239518658279,
+      "picks": 36
     }
   },
   "regions": {
     "US": {
       "scored": 464,
-      "cheap": 52,
-      "sound": 40,
-      "picks": 26,
-      "growth_failed": 7,
-      "growth_unchecked": 7,
-      "growth_checked": 18,
-      "median_implied_growth": -0.05608508667986654,
-      "median_revenue_cagr": 0.06844514762903087,
+      "cheap": 53,
+      "sound": 41,
+      "picks": 28,
+      "growth_failed": 8,
+      "growth_unchecked": 5,
+      "growth_checked": 20,
+      "median_implied_growth": -0.052493187581806,
+      "median_revenue_cagr": 0.056602857402150986,
       "largest_gaps": [
         {
           "name": "Deckers Outdoor",
           "ticker": "DECK",
-          "implied_growth": -0.06610861836346504,
+          "implied_growth": -0.0678772124346519,
           "revenue_cagr": 0.1469097911350663
         },
         {
           "name": "Intuit",
           "ticker": "INTU",
-          "implied_growth": -0.06982801709693771,
+          "implied_growth": -0.071093746327333,
           "revenue_cagr": 0.14286998540558393
         },
         {
           "name": "Lululemon Athletica",
           "ticker": "LULU",
-          "implied_growth": -0.09575918987529487,
+          "implied_growth": -0.09580541945989073,
           "revenue_cagr": 0.11034694078962404
         }
       ]
     },
     "Europe": {
       "scored": 598,
-      "cheap": 72,
-      "sound": 59,
-      "picks": 36,
-      "growth_failed": 8,
-      "growth_unchecked": 15,
+      "cheap": 71,
+      "sound": 58,
+      "picks": 37,
+      "growth_failed": 7,
+      "growth_unchecked": 14,
       "growth_checked": 27,
-      "median_implied_growth": -0.07899753911409735,
+      "median_implied_growth": -0.07899756275261655,
       "median_revenue_cagr": 0.022319470231733085,
       "largest_gaps": [
         {
           "name": "Pan African Resources",
           "ticker": "PAF",
-          "implied_growth": -0.10873564388023556,
+          "implied_growth": -0.11076832459427714,
           "revenue_cagr": 0.5347628759681538
         },
         {
           "name": "Eiffage",
           "ticker": "FGR",
-          "implied_growth": -0.19205451883926974,
+          "implied_growth": -0.19183230189063916,
           "revenue_cagr": 0.07740987962191626
         },
         {
           "name": "Bilfinger",
           "ticker": "GBF",
-          "implied_growth": -0.17336350591678984,
+          "implied_growth": -0.17447127057280626,
           "revenue_cagr": 0.0796766021330233
         }
       ]
     }
   },
   "freshness": {
-    "holdings": "2026-12-29",
+    "holdings": "2026-12-30",
     "sec": "2026-12-30",
     "esef": "2026-12-17",
     "prices": "2026-11-30",
-    "fx": "2026-12-31",
+    "fx": "2027-01-01",
     "yields": {
-      "USD": "2026-12-29",
+      "USD": "2026-12-30",
       "EUR": "2026-11-01",
       "GBP": "2026-11-01",
       "CHF": "2026-11-01",
@@ -190,11 +193,11 @@
     "months": 143,
     "start": "2015-01",
     "end": "2026-11",
-    "picks_annual": 0.08958512081629366,
-    "scored_annual": 0.11512511393295388,
-    "value_annual": 0.10166551954378988,
+    "picks_annual": 0.0909421411570861,
+    "scored_annual": 0.11588078556819847,
+    "value_annual": 0.10157677230257045,
     "index_annual": 0.12695096707711917,
-    "ic": -0.003321931292448797,
-    "ic_t": -0.25285330523383664
+    "ic": -0.0033749537846081107,
+    "ic_t": -0.25668535844149304
   }
 }

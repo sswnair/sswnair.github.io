@@ -18,39 +18,39 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Ar
 <line x1="167.2" x2="167.2" y1="56" y2="70" stroke="#0b0b0b" stroke-width="2"/>
 <text x="177.2" y="67" class="legend-text">Key-rate estimate</text>
 <svg x="24" y="76" width="760" height="258" viewBox="0 0 760 258" class="chart" overflow="visible">
-<line x1="201.4" x2="201.4" y1="4" y2="232" class="grid"/>
-<text x="201.4" y="250" class="axis" text-anchor="middle">−40m</text>
-<line x1="302.7" x2="302.7" y1="4" y2="232" class="grid"/>
-<text x="302.7" y="250" class="axis" text-anchor="middle">−20m</text>
+<line x1="201.8" x2="201.8" y1="4" y2="232" class="grid"/>
+<text x="201.8" y="250" class="axis" text-anchor="middle">−40m</text>
+<line x1="302.9" x2="302.9" y1="4" y2="232" class="grid"/>
+<text x="302.9" y="250" class="axis" text-anchor="middle">−20m</text>
 <line x1="404.0" x2="404.0" y1="4" y2="232" class="grid"/>
 <text x="404.0" y="250" class="axis" text-anchor="middle">0m</text>
-<line x1="505.3" x2="505.3" y1="4" y2="232" class="grid"/>
-<text x="505.3" y="250" class="axis" text-anchor="middle">20m</text>
-<line x1="606.6" x2="606.6" y1="4" y2="232" class="grid"/>
-<text x="606.6" y="250" class="axis" text-anchor="middle">40m</text>
+<line x1="505.1" x2="505.1" y1="4" y2="232" class="grid"/>
+<text x="505.1" y="250" class="axis" text-anchor="middle">20m</text>
+<line x1="606.2" x2="606.2" y1="4" y2="232" class="grid"/>
+<text x="606.2" y="250" class="axis" text-anchor="middle">40m</text>
 <text x="128" y="27.0" class="value" text-anchor="end">Parallel up</text>
-<rect x="222.3" y="13.0" width="181.7" height="20" rx="2" fill="#eb6834"/>
+<rect x="222.2" y="13.0" width="181.8" height="20" rx="2" fill="#eb6834"/>
 <line x1="195.3" x2="195.3" y1="9.0" y2="37.0" stroke="#0b0b0b" stroke-width="2"/>
-<text x="754" y="27.0" class="value" text-anchor="end">−35.88m</text>
+<text x="754" y="27.0" class="value" text-anchor="end">−35.96m</text>
 <text x="128" y="65.0" class="value" text-anchor="end">Parallel down</text>
 <rect x="404.0" y="51.0" width="244.4" height="20" rx="2" fill="#2a78d6"/>
 <line x1="612.7" x2="612.7" y1="47.0" y2="75.0" stroke="#0b0b0b" stroke-width="2"/>
-<text x="754" y="65.0" class="value" text-anchor="end">+48.26m</text>
+<text x="754" y="65.0" class="value" text-anchor="end">+48.36m</text>
 <text x="128" y="103.0" class="value" text-anchor="end">Steepener</text>
-<rect x="307.2" y="89.0" width="96.8" height="20" rx="2" fill="#eb6834"/>
-<line x1="294.3" x2="294.3" y1="85.0" y2="113.0" stroke="#0b0b0b" stroke-width="2"/>
-<text x="754" y="103.0" class="value" text-anchor="end">−19.11m</text>
+<rect x="306.9" y="89.0" width="97.1" height="20" rx="2" fill="#eb6834"/>
+<line x1="294.0" x2="294.0" y1="85.0" y2="113.0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="754" y="103.0" class="value" text-anchor="end">−19.20m</text>
 <text x="128" y="141.0" class="value" text-anchor="end">Flattener</text>
-<rect x="404.0" y="127.0" width="64.1" height="20" rx="2" fill="#2a78d6"/>
-<line x1="459.1" x2="459.1" y1="123.0" y2="151.0" stroke="#0b0b0b" stroke-width="2"/>
-<text x="754" y="141.0" class="value" text-anchor="end">+12.66m</text>
+<rect x="404.0" y="127.0" width="64.4" height="20" rx="2" fill="#2a78d6"/>
+<line x1="459.4" x2="459.4" y1="123.0" y2="151.0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="754" y="141.0" class="value" text-anchor="end">+12.73m</text>
 <text x="128" y="179.0" class="value" text-anchor="end">Short rates up</text>
-<rect x="357.1" y="165.0" width="46.9" height="20" rx="2" fill="#eb6834"/>
-<line x1="354.8" x2="354.8" y1="161.0" y2="189.0" stroke="#0b0b0b" stroke-width="2"/>
-<text x="754" y="179.0" class="value" text-anchor="end">−9.25m</text>
+<rect x="357.3" y="165.0" width="46.7" height="20" rx="2" fill="#eb6834"/>
+<line x1="355.0" x2="355.0" y1="161.0" y2="189.0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="754" y="179.0" class="value" text-anchor="end">−9.23m</text>
 <text x="128" y="217.0" class="value" text-anchor="end">Short rates down</text>
-<rect x="404.0" y="203.0" width="48.9" height="20" rx="2" fill="#2a78d6"/>
-<line x1="453.2" x2="453.2" y1="199.0" y2="227.0" stroke="#0b0b0b" stroke-width="2"/>
-<text x="754" y="217.0" class="value" text-anchor="end">+9.65m</text>
+<rect x="404.0" y="203.0" width="48.7" height="20" rx="2" fill="#2a78d6"/>
+<line x1="453.0" x2="453.0" y1="199.0" y2="227.0" stroke="#0b0b0b" stroke-width="2"/>
+<text x="754" y="217.0" class="value" text-anchor="end">+9.63m</text>
 <line x1="404.0" x2="404.0" y1="2" y2="234" class="base"/>
 </svg></svg>

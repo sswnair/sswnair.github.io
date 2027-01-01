@@ -2,14 +2,14 @@
   "fund": "iShares Germany Govt Bond UCITS ETF",
   "curve": "ECB AAA euro area government bond curve",
   "valuation_date": "2026-12-29",
-  "holdings_date": "2026-12-29",
-  "bonds": 66,
-  "nominal": 287838500.0,
-  "market_value": 261624729.72933796,
-  "other_value": 277429.75,
-  "yield": 0.03239344761514852,
-  "dv01": 183120.5892466954,
-  "duration": 6.999360856909113,
+  "holdings_date": "2026-12-30",
+  "bonds": 65,
+  "nominal": 286154500.0,
+  "market_value": 259919574.01084855,
+  "other_value": 239843.71,
+  "yield": 0.03232444702366143,
+  "dv01": 183525.96771272013,
+  "duration": 7.060875211539862,
   "zero_rates": {
     "2y": 3.0259734332302646,
     "10y": 3.3380485511851195,
@@ -20,58 +20,58 @@
     "1y": 41.55077594397789
   },
   "key_rate_dv01": {
-    "1Y": 3520.4313394386777,
-    "2Y": 6949.063194466991,
-    "3Y": 14722.626033454815,
-    "5Y": 20141.009043005663,
-    "7Y": 27599.299289608574,
-    "10Y": 30905.283608720794,
-    "15Y": 19787.295624292812,
-    "20Y": 34298.82922435474,
-    "30Y": 25196.714540929854
+    "1Y": 3190.058794130823,
+    "2Y": 7104.892651982656,
+    "3Y": 14708.017379959525,
+    "5Y": 20486.45556771115,
+    "7Y": 27718.250697472424,
+    "10Y": 30925.46761262189,
+    "15Y": 19959.775205260168,
+    "20Y": 34228.90792909829,
+    "30Y": 25204.10461001134
   },
   "scenarios": [
     {
       "name": "parallel up",
       "label": "Parallel up",
-      "pnl": -35875402.48813258,
-      "pnl_pct": -0.13712542589244994,
-      "estimate": -41202124.1771114
+      "pnl": -35956806.13367543,
+      "pnl_pct": -0.1383382004626349,
+      "estimate": -41293334.350855865
     },
     {
       "name": "parallel down",
       "label": "Parallel down",
-      "pnl": 48255280.59285952,
-      "pnl_pct": 0.1844446457442371,
-      "estimate": 41202124.1771114
+      "pnl": 48357620.991978616,
+      "pnl_pct": 0.18604840045621288,
+      "estimate": 41293334.350855865
     },
     {
       "name": "steepener",
       "label": "Steepener",
-      "pnl": -19114326.628090013,
-      "pnl_pct": -0.07306009125308836,
-      "estimate": -21663844.23517532
+      "pnl": -19203747.753312826,
+      "pnl_pct": -0.07388342269486521,
+      "estimate": -21755064.647489548
     },
     {
       "name": "flattener",
       "label": "Flattener",
-      "pnl": 12662249.360966833,
-      "pnl_pct": 0.04839851864946588,
-      "estimate": 10884547.10483441
+      "pnl": 12730158.401151722,
+      "pnl_pct": 0.04897729787992185,
+      "estimate": 10951108.872739347
     },
     {
       "name": "short up",
       "label": "Short rates up",
-      "pnl": -9248666.681543356,
-      "pnl_pct": -0.03535088862246126,
-      "estimate": -9703679.232588548
+      "pnl": -9231878.536031932,
+      "pnl_pct": -0.03551821201294601,
+      "estimate": -9688002.43341914
     },
     {
       "name": "short down",
       "label": "Short rates down",
-      "pnl": 9650744.137127439,
-      "pnl_pct": 0.036887736671955856,
-      "estimate": 9703679.232588548
+      "pnl": 9634924.752692204,
+      "pnl_pct": 0.03706886943532025,
+      "estimate": 9688002.43341914
     }
   ],
   "worst": "parallel up",
@@ -103,46 +103,46 @@
     },
     {
       "name": "Prices and curve are for the same day",
-      "status": "ok",
-      "detail": "Both are for Dec 29, 2026."
+      "status": "warning",
+      "detail": "The holdings are for Dec 30, 2026 but the latest curve is for Dec 29, 2026, so the spreads include any move in rates between the two. Download again once the ECB has published the curve."
     },
     {
       "name": "Accrued interest matches the holdings file",
-      "status": "ok",
-      "detail": "Within 0.0097 per 100 for all 66 bonds, 10 of them with a long first coupon still to come. The largest gap is on DBR 5.63 01/28."
+      "status": "warning",
+      "detail": "DBR 4 01/37 is 0.1088 per 100 out. Check its coupon dates."
     },
     {
       "name": "Durations match the holdings file",
       "status": "ok",
-      "detail": "On average 0.005 years apart and never more than 0.026, on DBR 2.9 08/56, with both measured against zero rates compounded twice a year."
+      "detail": "On average 0.008 years apart and never more than 0.032, on DBR 2.9 08/56, with both measured against zero rates compounded twice a year."
     },
     {
       "name": "Every bond within 10bp of the curve",
-      "status": "ok",
-      "detail": "Spreads run from -7.5bp on DBR 0 05/36 to +2.2bp on DBR 2.9 08/56."
+      "status": "warning",
+      "detail": "Check the price and terms of DBR 0 11/28 -11.1bp."
     },
     {
       "name": "Key rates add up",
       "status": "ok",
-      "detail": "Key-rate DV01s add up to EUR 183,121 against EUR 183,121 for a parallel move, a gap of less than 0.01%."
+      "detail": "Key-rate DV01s add up to EUR 183,526 against EUR 183,526 for a parallel move, a gap of less than 0.01%."
     },
     {
       "name": "Yields reprice the bonds",
       "status": "ok",
-      "detail": "The largest difference between a bond's curve price and its price from its yield is 4.11e-11 per 100."
+      "detail": "The largest difference between a bond's curve price and its price from its yield is 5.30e-11 per 100."
     }
   ],
   "market": {
-    "quoted_market_value": 261625153.12,
-    "curve_market_value": 261243974.0002579,
-    "price_gap_rms": 0.2318961827495585,
-    "spread_min_bp": -7.512426513605116,
-    "spread_min_bond": "DBR 0 05/36",
-    "spread_max_bp": 2.1775209415529986,
-    "spread_max_bond": "DBR 2.9 08/56",
-    "accrued_gap_max": 0.009680887746476685,
-    "duration_gap_mean": 0.00496522100649079,
-    "duration_gap_max": 0.025796148639447125,
+    "quoted_market_value": 259930046.41,
+    "curve_market_value": 259555255.08540705,
+    "price_gap_rms": 0.24203905098103923,
+    "spread_min_bp": -11.08735061421607,
+    "spread_min_bond": "DBR 0 11/28",
+    "spread_max_bp": 3.9036060510829564,
+    "spread_max_bond": "DBR 5.63 01/28",
+    "accrued_gap_max": 0.10882479276036827,
+    "duration_gap_mean": 0.008258397068380849,
+    "duration_gap_max": 0.03162200930840342,
     "long_first_coupons": 10,
     "twin_pairs": 8,
     "twins_green_richer": 7

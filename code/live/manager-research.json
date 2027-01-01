@@ -3,7 +3,7 @@
   "data_as_of": {
     "filings": "2026q3",
     "filed_returns": "2026-07",
-    "prices": "2026-12-30",
+    "prices": "2026-12-31",
     "holdings": "2026-07-31"
   },
   "mandate_gbp_million": 653.8,
@@ -54,53 +54,53 @@
   },
   "scorecards": {
     "baillie": {
-      "quarter": "2026-09",
+      "quarter": "2026-12",
       "rating": "red",
-      "three_years": -7.0056,
-      "five_years": -13.0774,
-      "quarters_not_green": 13
+      "three_years": -8.6406,
+      "five_years": -11.1001,
+      "quarters_not_green": 14
     },
     "harris": {
-      "quarter": "2026-09",
+      "quarter": "2026-12",
       "rating": "red",
-      "three_years": -10.0551,
-      "five_years": -5.9339,
-      "quarters_not_green": 9
+      "three_years": -6.2029,
+      "five_years": -3.9749,
+      "quarters_not_green": 10
     },
     "victory": {
-      "quarter": "2026-09",
+      "quarter": "2026-12",
       "rating": "amber",
-      "three_years": -0.6906,
-      "five_years": 0.5771,
-      "quarters_not_green": 5
+      "three_years": -0.7818,
+      "five_years": 0.2501,
+      "quarters_not_green": 6
     },
     "franklin": {
-      "quarter": "2026-09",
+      "quarter": "2026-12",
       "rating": "green",
-      "three_years": 3.2899,
-      "five_years": 3.216,
+      "three_years": 4.0966,
+      "five_years": 3.1794,
       "quarters_not_green": 0
     },
     "janus": {
-      "quarter": "2026-09",
+      "quarter": "2026-12",
       "rating": "amber",
-      "three_years": 1.0755,
-      "five_years": 0.6305,
-      "quarters_not_green": 2
+      "three_years": 0.4761,
+      "five_years": 0.766,
+      "quarters_not_green": 3
     },
     "trowe": {
-      "quarter": "2026-09",
+      "quarter": "2026-12",
       "rating": "red",
-      "three_years": -0.0896,
-      "five_years": -1.5305,
-      "quarters_not_green": 12
+      "three_years": 0.2845,
+      "five_years": -1.3607,
+      "quarters_not_green": 13
     },
     "pimco": {
-      "quarter": "2026-09",
+      "quarter": "2026-12",
       "rating": "amber",
-      "three_years": 0.8268,
-      "five_years": 1.0433,
-      "quarters_not_green": 14
+      "three_years": 1.3808,
+      "five_years": 1.2053,
+      "quarters_not_green": 15
     }
   },
   "calls": [
@@ -132,16 +132,16 @@
       "date": "2026-03-31",
       "fund": "trowe",
       "call": "End the mandate",
-      "months": 8,
-      "gap": 4.4475,
+      "months": 9,
+      "gap": 4.1892,
       "so_far": "wrong"
     },
     {
       "date": "2026-03-31",
       "fund": "pimco",
       "call": "Keep, on the watch list",
-      "months": 8,
-      "gap": 1.5183,
+      "months": 9,
+      "gap": 2.0523,
       "so_far": "right"
     }
   ],

@@ -1,25 +1,25 @@
 {
   "as_of": "2026-09-30",
   "estimate": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "base": "2026-09-30",
-    "value": 194167390264.55624,
+    "value": 193460724840.14487,
     "base_value": 196249902697.0,
-    "change": -0.010612,
+    "change": -0.014212,
     "by_class": {
-      "Fixed Income": 0.020669,
+      "Fixed Income": 0.01261,
       "Tangible Assets": 0.0,
       "Real Estate": 0.0,
-      "Public Equity": -0.049529,
+      "Public Equity": -0.056949,
       "Private Equity": 0.0,
       "Innovation": 0.0,
-      "Cash": 0.010073
+      "Cash": 0.010515
     }
   },
   "latest_month": {
     "date": "2026-11-30",
     "reported": 195676573335.0,
-    "estimate": 194468224955.40424
+    "estimate": 194468224945.06064
   },
   "returns": {
     "fund": {
@@ -193,6 +193,6 @@
       "latest": "2026-06-30"
     },
     "oregon": "2026-06-30",
-    "prices": "2026-12-30"
+    "prices": "2026-12-31"
   }
 }
