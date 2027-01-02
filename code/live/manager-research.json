@@ -63,43 +63,43 @@
     "harris": {
       "quarter": "2026-12",
       "rating": "red",
-      "three_years": -6.2029,
-      "five_years": -3.9749,
+      "three_years": -6.4748,
+      "five_years": -4.1319,
       "quarters_not_green": 10
     },
     "victory": {
       "quarter": "2026-12",
       "rating": "amber",
-      "three_years": -0.7818,
-      "five_years": 0.2501,
+      "three_years": -1.0336,
+      "five_years": 0.106,
       "quarters_not_green": 6
     },
     "franklin": {
       "quarter": "2026-12",
       "rating": "green",
-      "three_years": 4.0966,
-      "five_years": 3.1794,
+      "three_years": 3.774,
+      "five_years": 2.9976,
       "quarters_not_green": 0
     },
     "janus": {
       "quarter": "2026-12",
       "rating": "amber",
-      "three_years": 0.4761,
-      "five_years": 0.766,
+      "three_years": 0.1294,
+      "five_years": 0.5689,
       "quarters_not_green": 3
     },
     "trowe": {
       "quarter": "2026-12",
       "rating": "red",
-      "three_years": 0.2845,
-      "five_years": -1.3607,
+      "three_years": 0.5144,
+      "five_years": -1.2257,
       "quarters_not_green": 13
     },
     "pimco": {
       "quarter": "2026-12",
       "rating": "amber",
-      "three_years": 1.3808,
-      "five_years": 1.2053,
+      "three_years": 1.1965,
+      "five_years": 1.098,
       "quarters_not_green": 15
     }
   },
@@ -133,7 +133,7 @@
       "fund": "trowe",
       "call": "End the mandate",
       "months": 9,
-      "gap": 4.1892,
+      "gap": 4.8962,
       "so_far": "wrong"
     },
     {
@@ -141,7 +141,7 @@
       "fund": "pimco",
       "call": "Keep, on the watch list",
       "months": 9,
-      "gap": 2.0523,
+      "gap": 1.5248,
       "so_far": "right"
     }
   ],

@@ -1,11 +1,12 @@
 {
-  "as_of": "2026-12-30",
-  "companies": 2841,
-  "scored": 2633,
-  "from_yahoo": 334,
+  "as_of": "2026-12-31",
+  "companies": 2840,
+  "scored": 2632,
+  "from_yahoo": 335,
   "picks": {
     "Russell 2000": [
       "PBF",
+      "CNX",
       "PARR",
       "SKYW",
       "VCYT",
@@ -20,22 +21,22 @@
       "INSP",
       "ANIP",
       "NRIX",
-      "EFOR",
       "CENTA / CENT",
-      "ICFI",
+      "EFOR",
       "OMCL",
+      "ICFI",
       "INVA",
       "CNMD",
-      "CRI",
       "PRGS",
+      "CRI",
       "AMN",
       "ASTH",
       "MBIN",
       "PGY",
       "GIII",
       "IART",
-      "AMPH",
       "YELP",
+      "AMPH",
       "MLKN",
       "UPWK",
       "NUTX",
@@ -51,13 +52,13 @@
       "PBYI",
       "OXM",
       "FRST",
-      "VMD",
       "ODD",
+      "VMD",
       "CAL",
       "PCB",
       "RM",
-      "OPBK",
       "ALTO",
+      "OPBK",
       "OPFI",
       "HBB",
       "VEL",
@@ -100,8 +101,8 @@
       "BETS B",
       "PROX",
       "JUN3",
-      "LIAB",
       "GEN",
+      "LIAB",
       "SHUR",
       "NAS",
       "SNI",
@@ -127,49 +128,49 @@
   },
   "coverage": {
     "Russell 2000": {
-      "companies": 1949,
-      "scored": 1761,
+      "companies": 1948,
+      "scored": 1760,
       "from_yahoo": 0,
-      "weight_scored": 0.9354289721306587,
-      "picks": 67
+      "weight_scored": 0.9355005521657436,
+      "picks": 68
     },
     "FTSE SmallCap": {
       "companies": 81,
       "scored": 78,
       "from_yahoo": 15,
-      "weight_scored": 0.9363544921949986,
+      "weight_scored": 0.9369361927740469,
       "picks": 2
     },
     "MSCI Europe Small Cap": {
       "companies": 811,
       "scored": 794,
-      "from_yahoo": 319,
-      "weight_scored": 0.9759166508762785,
+      "from_yahoo": 320,
+      "weight_scored": 0.9758949061092992,
       "picks": 45
     }
   },
   "regions": {
     "US": {
-      "scored": 1761,
-      "cheap": 128,
-      "sound": 91,
-      "picks": 67,
-      "growth_failed": 10,
-      "growth_unchecked": 14,
-      "growth_checked": 47,
-      "median_implied_growth": -0.126362765647793,
-      "median_revenue_cagr": 0.01710081620521975,
+      "scored": 1760,
+      "cheap": 127,
+      "sound": 90,
+      "picks": 68,
+      "growth_failed": 9,
+      "growth_unchecked": 13,
+      "growth_checked": 48,
+      "median_implied_growth": -0.12859418508348924,
+      "median_revenue_cagr": 0.020041433582651758,
       "largest_gaps": [
         {
           "name": "Nutex Health",
           "ticker": "NUTX",
-          "implied_growth": -0.1589945377005842,
+          "implied_growth": -0.16262945922263972,
           "revenue_cagr": 0.5862418819760218
         },
         {
           "name": "ANI Pharmaceuticals",
           "ticker": "ANIP",
-          "implied_growth": -0.12047964735777675,
+          "implied_growth": -0.12067906829033316,
           "revenue_cagr": 0.40812626154985066
         },
         {
@@ -188,19 +189,19 @@
       "growth_failed": 2,
       "growth_unchecked": 0,
       "growth_checked": 2,
-      "median_implied_growth": -0.26755590228568804,
+      "median_implied_growth": -0.2656829604807551,
       "median_revenue_cagr": 0.028202342461441432,
       "largest_gaps": [
         {
           "name": "Vistry Group",
           "ticker": "VTY",
-          "implied_growth": -0.3976732459700687,
+          "implied_growth": -0.3944883519301865,
           "revenue_cagr": 0.09250353608653317
         },
         {
           "name": "Future plc",
           "ticker": "FUTR",
-          "implied_growth": -0.13743855860130735,
+          "implied_growth": -0.1368775690313238,
           "revenue_cagr": -0.0360988511636503
         }
       ]
@@ -208,10 +209,10 @@
     "Europe": {
       "scored": 794,
       "cheap": 81,
-      "sound": 63,
+      "sound": 64,
       "picks": 45,
       "growth_failed": 3,
-      "growth_unchecked": 15,
+      "growth_unchecked": 16,
       "growth_checked": 39,
       "median_implied_growth": -0.1259952395360291,
       "median_revenue_cagr": 0.04403595736480326,
@@ -225,24 +226,24 @@
         {
           "name": "Vistry Group",
           "ticker": "VTY",
-          "implied_growth": -0.39710064628523284,
+          "implied_growth": -0.3948675274999703,
           "revenue_cagr": 0.09250353608653317
         },
         {
           "name": "Aker Solutions",
           "ticker": "AKSO",
-          "implied_growth": -0.16325344685557597,
+          "implied_growth": -0.16372984024485196,
           "revenue_cagr": 0.31584063997856604
         }
       ]
     }
   },
   "freshness": {
-    "holdings": "2026-12-30",
-    "sec": "2026-12-23",
+    "holdings": "2026-12-31",
+    "sec": "2026-12-31",
     "esef": "2026-12-17",
     "prices": "2026-11-30",
-    "fx": "2027-01-01",
+    "fx": "2027-01-02",
     "yields": {
       "USD": "2026-12-30",
       "EUR": "2026-11-01",
@@ -255,7 +256,7 @@
     },
     "erp": "2026-12-01",
     "country_risk": "2026-07-01",
-    "yahoo_accounts": "2026-12-29"
+    "yahoo_accounts": "2027-01-02"
   },
   "investment_trusts": 61
 }

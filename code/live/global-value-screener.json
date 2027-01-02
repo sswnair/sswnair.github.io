@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "companies": 1110,
   "scored": 1062,
   "from_yahoo": 239,
@@ -8,8 +8,8 @@
       "BAC",
       "ACN",
       "CRM",
-      "BMY",
       "MDT",
+      "BMY",
       "CVS",
       "CMCSA",
       "ELV",
@@ -22,10 +22,8 @@
       "CFG",
       "RF",
       "EXE",
-      "SNA",
       "LDOS",
       "KEY",
-      "SWK",
       "EG",
       "LULU",
       "DECK",
@@ -41,6 +39,7 @@
       "PRU",
       "IAG",
       "SBRY",
+      "ICG",
       "JD."
     ],
     "STOXX Europe 600": [
@@ -48,17 +47,16 @@
       "NWG",
       "HLN",
       "PRU",
-      "SAN",
       "BNP",
       "IAG",
       "DBK",
       "GLE",
       "AD",
       "SBRY",
-      "ERIC B",
       "MBG",
+      "ERIC B",
+      "ICG",
       "CAP",
-      "RYA",
       "FRE",
       "ACA",
       "BAMI",
@@ -66,7 +64,6 @@
       "AGS",
       "FGR",
       "RXL",
-      "SCR",
       "SBMO",
       "ELIS",
       "ADEN",
@@ -87,22 +84,22 @@
       "companies": 500,
       "scored": 464,
       "from_yahoo": 0,
-      "weight_scored": 0.9342338142799848,
-      "picks": 28
+      "weight_scored": 0.9341602772552976,
+      "picks": 26
     },
     "FTSE 100": {
       "companies": 101,
       "scored": 93,
       "from_yahoo": 5,
-      "weight_scored": 0.9724611978343877,
-      "picks": 7
+      "weight_scored": 0.9726772614292366,
+      "picks": 8
     },
     "STOXX Europe 600": {
       "companies": 600,
       "scored": 594,
       "from_yahoo": 238,
-      "weight_scored": 0.9953239518658279,
-      "picks": 36
+      "weight_scored": 0.9953481724074004,
+      "picks": 34
     }
   },
   "regions": {
@@ -110,29 +107,29 @@
       "scored": 464,
       "cheap": 53,
       "sound": 41,
-      "picks": 28,
-      "growth_failed": 8,
-      "growth_unchecked": 5,
-      "growth_checked": 20,
-      "median_implied_growth": -0.052493187581806,
-      "median_revenue_cagr": 0.056602857402150986,
+      "picks": 26,
+      "growth_failed": 7,
+      "growth_unchecked": 8,
+      "growth_checked": 18,
+      "median_implied_growth": -0.0580064759872895,
+      "median_revenue_cagr": 0.06844514762903087,
       "largest_gaps": [
         {
           "name": "Deckers Outdoor",
           "ticker": "DECK",
-          "implied_growth": -0.0678772124346519,
+          "implied_growth": -0.06985531381923459,
           "revenue_cagr": 0.1469097911350663
         },
         {
           "name": "Intuit",
           "ticker": "INTU",
-          "implied_growth": -0.071093746327333,
+          "implied_growth": -0.07145243598088033,
           "revenue_cagr": 0.14286998540558393
         },
         {
           "name": "Lululemon Athletica",
           "ticker": "LULU",
-          "implied_growth": -0.09580541945989073,
+          "implied_growth": -0.09450635364091615,
           "revenue_cagr": 0.11034694078962404
         }
       ]
@@ -140,41 +137,41 @@
     "Europe": {
       "scored": 598,
       "cheap": 71,
-      "sound": 58,
-      "picks": 37,
+      "sound": 59,
+      "picks": 35,
       "growth_failed": 7,
-      "growth_unchecked": 14,
-      "growth_checked": 27,
-      "median_implied_growth": -0.07899756275261655,
-      "median_revenue_cagr": 0.022319470231733085,
+      "growth_unchecked": 17,
+      "growth_checked": 26,
+      "median_implied_growth": -0.08196075345728962,
+      "median_revenue_cagr": 0.021331309789906272,
       "largest_gaps": [
         {
           "name": "Pan African Resources",
           "ticker": "PAF",
-          "implied_growth": -0.11076832459427714,
+          "implied_growth": -0.11119368743384128,
           "revenue_cagr": 0.5347628759681538
         },
         {
           "name": "Eiffage",
           "ticker": "FGR",
-          "implied_growth": -0.19183230189063916,
+          "implied_growth": -0.19199900887003654,
           "revenue_cagr": 0.07740987962191626
         },
         {
-          "name": "Bilfinger",
-          "ticker": "GBF",
-          "implied_growth": -0.17447127057280626,
-          "revenue_cagr": 0.0796766021330233
+          "name": "ICG",
+          "ticker": "ICG",
+          "implied_growth": -0.09191027948483232,
+          "revenue_cagr": 0.17477031999860082
         }
       ]
     }
   },
   "freshness": {
-    "holdings": "2026-12-30",
+    "holdings": "2026-12-31",
     "sec": "2026-12-30",
     "esef": "2026-12-17",
     "prices": "2026-11-30",
-    "fx": "2027-01-01",
+    "fx": "2027-01-02",
     "yields": {
       "USD": "2026-12-30",
       "EUR": "2026-11-01",
@@ -193,11 +190,11 @@
     "months": 143,
     "start": "2015-01",
     "end": "2026-11",
-    "picks_annual": 0.0909421411570861,
-    "scored_annual": 0.11588078556819847,
-    "value_annual": 0.10157677230257045,
+    "picks_annual": 0.08728862815388361,
+    "scored_annual": 0.11555739572121815,
+    "value_annual": 0.09964639312939028,
     "index_annual": 0.12695096707711917,
-    "ic": -0.0033749537846081107,
-    "ic_t": -0.25668535844149304
+    "ic": -0.004152746756370963,
+    "ic_t": -0.3140176620922797
   }
 }
